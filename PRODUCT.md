@@ -194,6 +194,39 @@ not a source of fantasy imagery, characters, page compositions, or prose.
 Watershed's hydrology imagery, survey-sheet identity, and field-atlas naming
 do not belong to this publication.
 
+### Story vocabulary
+
+The structure lessons tell one continuing story. Alice, Bob, and Carol are
+hikers who keep their own notebooks and exchange notes. Each story term has
+one technical meaning. Do not use a story term for a different meaning.
+
+| Story term | Technical meaning |
+|---|---|
+| Hiker (Alice, Bob, Carol) | A replica: a client that keeps its own copy of the data. |
+| Notebook | The local state of one hiker. |
+| Note | A message that carries an update from one hiker to the others. |
+| Trail | The network. Notes can arrive late, out of order, or more than once. |
+| Checkpoint | A place on the trail where a hiker leaves notes for others to collect. |
+| Relay | A delivery service in a demo. It carries notes. It does not assign sequence numbers. |
+| Ranger station | The sequencer: the central service that numbers each change and broadcasts it. |
+| Ranger | The person at the ranger station who assigns the numbers. |
+| Ledger | The ranger's numbered record of changes. Only the ranger keeps a ledger. |
+
+- Use "station" only for the ranger station. Do not use it for a hiker, a
+  hiker's copy, or a relay.
+- The ranger station appears only in lessons for structures that need a
+  sequencer. When a structure works without one, say so: the absence of the
+  ranger is part of the lesson.
+- When a demo uses a relay that the structure does not need, say that the
+  relay only carries notes.
+- Use "checkpoint" only for a place on the trail. For a moment in the story,
+  use "step".
+
+Open decision: the reference sheets use "station A" and "station B" for
+replicas, in the signal-observatory setting. Decide during the atlas review
+whether the sheets adopt the hiker terms or keep their own setting with a
+clear boundary.
+
 ## Evidence on Hand
 
 - `src/content/sheets/`: eight published reference articles and their primary
