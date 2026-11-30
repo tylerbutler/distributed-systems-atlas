@@ -65,7 +65,7 @@ export function createRegisterDemo(kind: RegisterKind): RegisterDemoState {
     queuedOperations: [],
     history: [],
     result: kind === "register-map"
-      ? "Race two unconfirmed trail reports while Carol updates another field."
+      ? "Race two unconfirmed trail reports while Carol updates another line."
       : "Race Alice's open report against Bob's closed report.",
   };
 }
@@ -126,7 +126,7 @@ export function stageRegisterRace(state: RegisterDemoState): RegisterDemoResult 
         ...staged,
         queuedOperations: [...registerRaceOperations(state.kind)],
         result: state.kind === "register-map"
-          ? "Alice and Bob submitted the same field from sequence 0. Carol updated radio-channel independently. All three writes await sequence numbers."
+          ? "Alice and Bob submitted the same line from sequence 0. Carol updated radio-channel independently. All three writes await sequence numbers."
           : "Alice wrote \"Trail open\" while Bob wrote \"Trail closed\". Both writes are in transit.",
       },
     };
@@ -144,7 +144,7 @@ export function deliverRegisterOperations(
   try {
     const delivered = value(deliverRegisterDemo(state.room));
     const result = state.kind === "lww-register"
-      ? `Both writes were delivered. Bob's sequence number 2 is greater than Alice's 1, so every hiker reads "${delivered.view.replicas[0]?.values[0]}".`
+      ? `Both writes were delivered. Bob's timestamp 2 is greater than Alice's 1, so every hiker reads "${delivered.view.replicas[0]?.values[0]}".`
       : state.kind === "mv-register"
         ? "Both writes were delivered. Every hiker keeps Trail closed and Trail open as concurrent alternatives."
         : state.queuedOperations.length === 3

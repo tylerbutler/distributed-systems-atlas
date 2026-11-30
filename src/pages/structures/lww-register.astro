@@ -15,8 +15,8 @@ import "../../styles/set-lesson.css";
   illustrationId="structures-lww-register"
 >
     <Fragment slot="summary">
-      The ranger needs one trail status before the morning bulletin. Alice
-      reports open while Bob reports closed. Carol may receive either report
+      Alice, Bob, and Carol need one trail status for the morning bulletin.
+      Alice reports open while Bob reports closed. Carol may receive either report
       first, but every notebook must choose the same answer.
     </Fragment>
 
@@ -43,17 +43,16 @@ import "../../styles/set-lesson.css";
       </p>
       <TermCallout {...lwwRegisterTerm} />
       <p>
-        Carol only needs to know which timestamp is greater. For this race,
-        the ranger can use his numbered ledger instead of the hikers' watches:
-        Alice's report gets <code>1</code> and Bob's gets <code>2</code>.
-        Those numbers act as timestamps. They tell Carol the order in the
-        ranger's ledger, not when the hikers wrote their reports or whether
+        Carol only needs to know which timestamp is greater. The demo
+        shortens the watch times to <code>1</code> and <code>2</code>: Alice's
+        report gets <code>1</code> and Bob's gets <code>2</code>. Each number
+        shows when a hiker wrote the report by their own watch, not whether
         Bob had seen Alice's report.
       </p>
       <figure>
         <table aria-label="LWWRegister timestamp race">
           <thead>
-            <tr><th scope="col">Writer</th><th scope="col">Value</th><th scope="col">Ledger number (timestamp)</th></tr>
+            <tr><th scope="col">Writer</th><th scope="col">Value</th><th scope="col">Timestamp</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Alice · A</th><td>Trail open</td><td>1</td></tr>
@@ -64,8 +63,8 @@ import "../../styles/set-lesson.css";
         <figcaption>Carol gets the same winner even if the network delivers Alice's report last.</figcaption>
       </figure>
       <p>
-        An LWW register does not require a ranger or a shared sequencer.
-        Writers can attach their own timestamps. If two writes have the same
+        An LWW register needs no sequencer. Writers attach their own
+        timestamps. If two writes have the same
         timestamp, the greater writer ID breaks the tie, so every notebook
         chooses the same value. A fast watch could also make an earlier report
         look later; the chosen clock determines what "last" means.
@@ -74,16 +73,16 @@ import "../../styles/set-lesson.css";
 
     <RegisterStructureDemo
       kind="lww-register"
-      title="Choose one field report"
-      description="The ranger assigns Alice's report sequence 1 and Bob's report sequence 2. Later delivery cannot replace a greater sequence number."
-      rule="Use the greatest sequence number."
-      raceLabel="Sequence and share the reports"
+      title="Choose one trail report"
+      description="Alice stamps her report 1 and Bob stamps his 2. Later delivery cannot replace a greater timestamp."
+      rule="Use the greatest timestamp."
+      raceLabel="Stamp and share the reports"
     />
 
     <section aria-labelledby="limit-title">
       <h2 id="limit-title">The losing report disappears</h2>
       <p>
-        The rule gives the ranger one answer, but it cannot show whether Alice
+        The rule gives every notebook one answer, but it cannot show whether Alice
         and Bob disagreed. If both reports are valid evidence, choosing a winner
         is too destructive. The next register keeps both concurrent values.
       </p>

@@ -211,6 +211,8 @@ one technical meaning. Do not use a story term for a different meaning.
 | Ranger station | The sequencer: the central service that numbers each change and broadcasts it. |
 | Ranger | The person at the ranger station who assigns the numbers. |
 | Ledger | The ranger's numbered record of changes. Only the ranger keeps a ledger; a hiker keeps a notebook. |
+| Line | A named place in a notebook that holds one value: a register. A map is a page of named lines. |
+| Row | One hiker's entry in a notebook table, such as their count. |
 
 - Use "station" only for the ranger station. Do not use it for a hiker, a
   hiker's copy, or a relay.

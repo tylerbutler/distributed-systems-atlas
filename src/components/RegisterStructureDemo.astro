@@ -39,7 +39,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
   if (kind === "lww-register") {
     return {
       body,
-      evidence: `sequence ${replica === "A" ? "1" : "2"} · writer ${replica}`,
+      evidence: `timestamp ${replica === "A" ? "1" : "2"} · writer ${replica}`,
     };
   }
   if (kind === "mv-register") {
@@ -58,7 +58,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
     <header class="register-heading">
       <div>
         <p class="instrument-kicker">
-          {kind === "register-map" ? "Several named station fields" : "One trail-status field"}
+          {kind === "register-map" ? "Several named station lines" : "One trail-status line"}
         </p>
         <h2 id={`${kind}-demo-title`}>{title}</h2>
         <p>{description}</p>
@@ -84,7 +84,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
             </div>
           </header>
           <div class="register-values" data-register-values={replica.id}>
-            <em>{kind === "register-map" ? "No fields" : "No status"}</em>
+            <em>{kind === "register-map" ? "No lines" : "No status"}</em>
           </div>
           <p class="paper-note">
             <span>Field note</span>
@@ -94,7 +94,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
           <form class="register-write" data-register-form data-replica={replica.id}>
             {kind === "register-map" && (
               <label>
-                <span>Field</span>
+                <span>Line</span>
                 <select data-register-key={replica.id} disabled>
                   <option value="trail-status">trail-status</option>
                   <option value="radio-channel">radio-channel</option>
@@ -103,7 +103,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
               </label>
             )}
             <label>
-              <span>{kind === "register-map" ? "Field value" : "Trail status"}</span>
+              <span>{kind === "register-map" ? "Line value" : "Trail status"}</span>
               <select
                 data-register-input={replica.id}
                 disabled
@@ -120,11 +120,11 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
 
       <div class="relay-channel">
         <section class="register-relay" data-relay-node aria-label="Register message relay">
-          <span>{kind === "mv-register" ? "Trail exchange" : "Ranger sequencer"}</span>
+          <span>{kind === "register-map" ? "Ranger sequencer" : "Trail exchange"}</span>
           <strong>
-            {kind === "mv-register"
-              ? "Does not choose by arrival order"
-              : "Assigns sequence numbers"}
+            {kind === "register-map"
+              ? "Assigns sequence numbers"
+              : "Does not choose by arrival order"}
           </strong>
           <output data-message-count>0 writes shared</output>
         </section>
@@ -133,7 +133,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
             <span>Decision evidence</span>
             <strong data-evidence>
               {kind === "lww-register"
-                ? "No sequenced write yet."
+                ? "No stamped write yet."
                 : kind === "mv-register"
                   ? "No alternatives yet."
                   : "No sequenced versions yet."}

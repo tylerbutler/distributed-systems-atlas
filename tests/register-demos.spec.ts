@@ -4,9 +4,9 @@ for (const example of [
   {
     path: "/structures/lww-register/",
     testId: "lww-register-demo",
-    race: "Sequence and share the reports",
+    race: "Stamp and share the reports",
     values: [["Trail closed"], ["Trail closed"], ["Trail closed"]],
-    evidence: "Sequence 2 · Bob's write wins.",
+    evidence: "Timestamp 2 · Bob's write wins.",
     inputLabel: "Trail status",
     writeLabel: "Write status",
   },
@@ -29,7 +29,7 @@ for (const example of [
       ["radio-channel: Channel 4", "trail-status: Trail open"],
     ],
     evidence: "Atomic: Trail open · Latest: Trail closed · 2 versions retained.",
-    inputLabel: "Field value",
+    inputLabel: "Line value",
     writeLabel: "Submit write",
   },
 ]) {
@@ -209,10 +209,10 @@ test("reset restores an empty register room", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/structures/lww-register/");
   const demo = page.getByTestId("lww-register-demo");
-  await demo.getByRole("button", { name: "Sequence and share the reports" }).click();
+  await demo.getByRole("button", { name: "Stamp and share the reports" }).click();
   await demo.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(demo.locator("[data-register-values] span")).toHaveCount(0);
   await expect(demo.locator("[data-evidence]")).toHaveText(
-    "No sequenced write yet.",
+    "No stamped write yet.",
   );
 });

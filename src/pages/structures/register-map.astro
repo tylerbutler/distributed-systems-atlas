@@ -14,11 +14,11 @@ import "../../styles/set-lesson.css";
   illustrationId="structures-register-map"
 >
     <Fragment slot="summary">
-      The ranger keeps a record for each station field: trail status, radio
+      The ranger keeps a line for each station record: trail status, radio
       channel, gate code, and more. Alice and Bob submit conflicting trail
       reports without seeing each other. Carol updates the radio channel at
       the same time. The ranger sequences all three writes without letting
-      the conflict on one field disturb the others.
+      the conflict on one line disturb the others.
     </Fragment>
 
     <StructureFacts
@@ -33,7 +33,7 @@ import "../../styles/set-lesson.css";
     />
 
     <section aria-labelledby="use-title">
-      <h2 id="use-title">One shared record, several independent fields</h2>
+      <h2 id="use-title">One shared record, several independent lines</h2>
       <p>
         A <dfn><a href="/glossary/#registermap">RegisterMap</a></dfn>
         {" "}stores a register under each key. A station application can keep
@@ -100,7 +100,7 @@ import "../../styles/set-lesson.css";
 
     <RegisterStructureDemo
       kind="register-map"
-      title="Protect one field while another changes"
+      title="Protect one line while another changes"
       description="Alice and Bob race stale trail reports while Carol updates radio-channel. Then Carol submits a caught-up trail-status write."
       rule="Atomic changes when a writer has seen its current winner; latest uses the greatest sequence number."
       raceLabel="Sequence the three station writes"

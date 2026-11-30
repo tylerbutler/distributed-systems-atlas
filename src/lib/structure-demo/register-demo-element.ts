@@ -261,7 +261,7 @@ class RegisterStructureDemoElement extends HTMLElement {
     )!;
     values.replaceChildren(...(replica.values.length
       ? replica.values.map((value) => node("span", value))
-      : [node("em", this.kind === "register-map" ? "No fields" : "No status")]));
+      : [node("em", this.kind === "register-map" ? "No lines" : "No status")]));
     this.querySelector<HTMLElement>(`[data-replica-state="${replica.id}"]`)!.textContent =
       this.state.view.pending > 0
         ? this.kind === "register-map"
@@ -269,7 +269,7 @@ class RegisterStructureDemoElement extends HTMLElement {
           : "Local view · write in transit"
         : replica.values.length > 1
           ? this.kind === "register-map"
-            ? `${replica.values.length} named fields`
+            ? `${replica.values.length} named lines`
             : `${replica.values.length} concurrent alternatives`
           : replica.values.length === 1
             ? "One visible value"
@@ -286,7 +286,7 @@ class RegisterStructureDemoElement extends HTMLElement {
       ? [...this.state.history].reverse().map((operation, index) =>
         node(
           "li",
-          `SN ${this.state.view.sequenceNumber - index} · ${registerUserName(operation.author)} wrote ${operation.key}: ${operation.value}`,
+          `${this.kind === "register-map" ? `SN ${this.state.view.sequenceNumber - index} · ` : ""}${registerUserName(operation.author)} wrote ${operation.key}: ${operation.value}`,
         ))
       : [node("li", this.state.view.pending > 0
         ? `${this.state.queuedOperations.length} writes are in transit.`
@@ -295,10 +295,10 @@ class RegisterStructureDemoElement extends HTMLElement {
     const evidence = this.querySelector<HTMLElement>("[data-evidence]")!;
     if (this.kind === "lww-register") {
       evidence.textContent = this.state.view.winnerAuthor
-        ? `Sequence ${this.state.view.timestamp} · ${registerUserName(
+        ? `Timestamp ${this.state.view.timestamp} · ${registerUserName(
           this.state.view.winnerAuthor as ReplicaId,
         )}'s write wins.`
-        : "No sequenced write yet.";
+        : "No stamped write yet.";
     } else if (this.kind === "mv-register") {
       const count = this.state.view.replicas[0]?.values.length ?? 0;
       evidence.textContent = count

@@ -14,10 +14,10 @@ import "../../styles/set-lesson.css";
   illustrationId="structures-multi-value-register"
 >
     <Fragment slot="summary">
-      The ranger needs one trail status for the morning bulletin. Alice
-      reports that Eagle Creek is open while Bob reports that it is closed.
-      Neither hiker has seen the other's note, so the ranger cannot treat
-      either report as a correction.
+      The hikers still need one trail status for the morning bulletin.
+      Alice reports that Eagle Creek is open while Bob reports that it is
+      closed. Neither hiker has seen the other's note, so neither report
+      corrects the other.
     </Fragment>
 
     <StructureFacts
@@ -27,7 +27,7 @@ import "../../styles/set-lesson.css";
       updates="Causally tagged string writes"
       merge="Keep writes that are concurrent; replace only observed history."
       delivery="Safe under repeated and out-of-order delivery"
-      bestFor="One field where valid concurrent answers need explicit resolution"
+      bestFor="One line where valid concurrent answers need explicit resolution"
       cost="Surviving values, write identities, and causal context"
     />
 
