@@ -41,7 +41,7 @@ export const structureGroups: StructureGroup[] = [
   {
     title: "Maps",
     href: "/structures/maps/",
-    summary: "Store named values and decide what happens when people change the same one.",
+    summary: remainingFamilies.maps.tagline,
     lessons: [
       ["SharedMap", "shared-map"],
       ["LWWMap", "lww-map"],
@@ -53,24 +53,15 @@ export const structureGroups: StructureGroup[] = [
   ...(["sequences", "coordination"] as const).map((family) => ({
     title: remainingFamilies[family].name,
     href: `/structures/${family}/`,
-    summary: {
-      sequences: "Keep lists and text in order while several people edit them.",
-      coordination: "Choose one owner, worker, assignee, or accepted value.",
-    }[family],
+    summary: remainingFamilies[family].tagline,
     lessons: structuresForFamily(family).map(({ name, id }): [string, string] => [name, id]),
   })),
 ];
 
-export function structureGroup(slug: string): StructureGroup {
-  const group = structureGroups.find(({ href }) => href === `/structures/${slug}/`);
-  if (!group) throw new Error(`Unknown structure family: ${slug}`);
-  return group;
-}
-
 export function structureLocation(path: string) {
   const slug = path.match(/^\/structures\/([^/]+)\/?$/)?.[1];
   if (!slug) return undefined;
-  if (slug === "models") return { title: "CRDT, DDS, and JSON-OT" };
+  if (slug === "models") return { title: "CRDT, DDS, and OT" };
   for (const [index, group] of structureGroups.entries()) {
     if (group.href === `/structures/${slug}/`) return { group, index };
     const lessonIndex = group.lessons.findIndex(([, id]) => id === slug);

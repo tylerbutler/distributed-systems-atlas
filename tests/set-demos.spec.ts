@@ -155,7 +155,7 @@ test("set lessons retain useful no-JavaScript states", async ({ browser }) => {
     const page = await context.newPage();
     for (const [path, heading, testId, notebookTable] of [
       ["/structures/g-set/", "GSet", "g-set-demo", "Eagle Creek GSet delivery"],
-      ["/structures/two-p-set/", "TwoPSet", "two-p-set-demo", "TwoPSet notebook contents at three checkpoints"],
+      ["/structures/two-p-set/", "TwoPSet", "two-p-set-demo", "TwoPSet notebook contents at three steps"],
       ["/structures/observed-remove-set/", "Observed-remove set", "or-set-demo", "Observed-remove notebooks before records meet"],
     ]) {
       await page.goto(path);

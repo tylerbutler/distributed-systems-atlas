@@ -538,13 +538,7 @@ test("the landing page leads with data structures", async ({ page }) => {
     name: "Open the reference atlas",
     exact: true,
   })).toHaveAttribute("href", "/atlas/");
-  await expect(page.locator("main").getByRole("heading", { level: 2 })).toHaveText([
-    "Learn the behavior before the bookkeeping",
-    "Go deeper when a merge rule raises a question",
-    "Open the machinery when you need it",
-  ]);
-  await expect(page.getByRole("list", { name: "Causal evidence trail" })).toHaveCount(0);
-  await expect(page.getByText("See the seven-sheet causal evidence trail", { exact: true })).toHaveCount(0);
+  await expect(page.locator("main dt")).toHaveText(structureGroups.map(({ title }) => title));
 });
 
 test("the counter family page links each counter lesson", async ({ page }) => {
@@ -589,8 +583,7 @@ test("the sets family compares its three removal rules", async ({ page }) => {
 
 test("the structures index and landing route readers through published families", async ({ page }) => {
   await page.goto("/structures/");
-  await expect(page.getByRole("link", { name: "Compare CRDT, DDS, and OT structures" }))
-    .toHaveAttribute("href", "/structures/models/");
+  await expect(page.getByRole("main").locator('a[href="/structures/models/"]')).toBeVisible();
   const familyLinks = page.getByRole("list", { name: "Structure lessons" }).getByRole("link");
   await expect(familyLinks).toHaveCount(6);
   await expect(familyLinks.filter({ has: page.getByRole("heading", { name: "Registers", exact: true }) }))

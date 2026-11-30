@@ -59,7 +59,7 @@ test("lessons expose contextual reference sheets without JavaScript", async ({ b
   }
 });
 
-test("navigation labels describe pages and optional starting points accurately", async ({ browser }) => {
+test("navigation labels describe pages accurately", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();
@@ -73,10 +73,6 @@ test("navigation labels describe pages and optional starting points accurately",
       await expect(position.locator('[aria-current="page"]')).toHaveCount(1);
       await expect(page.getByRole("navigation", { name: "Sheet position", exact: true })).toHaveCount(0);
     }
-    await page.goto("/structures/");
-    const guide = page.getByRole("navigation", { name: "Common starting points", exact: true });
-    await expect(guide.getByRole("heading")).toHaveText("Common starting points");
-    await expect(guide.getByRole("link")).toHaveText(["Compare counters", "Compare sets", "Compare registers"]);
     await page.goto("/atlas/");
     await expect(page.getByRole("navigation", { name: "Reference topics", exact: true })
       .getByRole("link")).toHaveText(["Structures", "Mechanisms", "Failure modes", "Systems"]);

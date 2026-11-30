@@ -138,7 +138,7 @@ test("register facts leave room for the demo", async ({ page }) => {
 
 test("MvRegister notebook values show superscript write identities", async ({ page }) => {
   await page.goto("/structures/multi-value-register/");
-  const table = page.getByRole("table", { name: "MvRegister notebook checkpoints" });
+  const table = page.getByRole("table", { name: "MvRegister notebooks at each step" });
   await expect(table.locator("tbody sup")).toHaveText([
     "A:1", "A:1", "B:1",
     "B:1", "A:1", "B:1",

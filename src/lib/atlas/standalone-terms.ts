@@ -137,7 +137,7 @@ export const taskManagerTerm: GlossaryTerm = {
 
 export const pactMapTerm: GlossaryTerm = {
   term: "PactMap",
-  definition: "A list of proposed changes where every station on the connected roster must sign off before anyone uses the new answer.",
+  definition: "A list of proposed changes where every client on the connected roster must sign off before anyone uses the new answer.",
 };
 
 export const jsonOtTerm: GlossaryTerm = {

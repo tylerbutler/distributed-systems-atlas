@@ -226,8 +226,8 @@ export const remainingStructures: RemainingStructure[] = [
     module: "pact_map_kernel",
     tagline: "Keep the accepted plan readable until a frozen roster clears its replacement.",
     rule: "A sequenced proposal freezes the connected roster. The replacement becomes readable after every required signer accepts or leaves.",
-    story: "The current closure directs hikers to north-gate. Alice proposes ridge-pass instead, but the ranger must keep north-gate in force until every station that was connected when the proposal arrived has cleared the change.",
-    localVisibility: "A proposal does not replace the accepted value. After the sequencer freezes the required roster, each station can queue one signoff. The accepted value changes only when no required signers remain.",
+    story: "The current closure directs hikers to north-gate. Alice proposes ridge-pass instead, but the ranger must keep north-gate in force until every hiker who was connected when the proposal arrived has cleared the change.",
+    localVisibility: "A proposal does not replace the accepted value. After the sequencer freezes the required roster, each hiker can queue one signoff. The accepted value changes only when no required signers remain.",
     raceLabel: "Run roster-change example",
     recordLabel: "Closure agreement",
     messageLabel: "Agreement slip",
@@ -338,17 +338,17 @@ export const remainingFamilies: Record<RemainingFamily, {
 }> = {
   maps: {
     name: "Maps",
-    tagline: "Store named values and transform concurrent document changes.",
+    tagline: "Store named values and decide what happens when people change the same one.",
     intro: "Maps organize values by name. Some choose one value for each key; JsonOt instead transforms concurrent edits to different paths in one JSON document.",
   },
   sequences: {
     name: "Sequences",
-    tagline: "Keep lists, plain text, and formatted text in order.",
+    tagline: "Keep lists and text in order while several people edit them.",
     intro: "Alice and Bob edit separate copies of the ranger's route and reports. Sequence structures preserve ordered items, written symbols, and formatting when their changes meet.",
   },
   coordination: {
     name: "Coordination",
-    tagline: "Choose one owner, one worker, or one accepted value.",
+    tagline: "Let one central service pick the owner, worker, assignee, or accepted value.",
     intro: "Every structure in this family is a distributed data structure. The ranger's sequencer numbers accepted operations, so every replica applies one shared order before it chooses an owner, worker, queue position, or agreed value.",
   },
 };

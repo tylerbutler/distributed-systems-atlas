@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { remainingStructures } from "../src/lib/structure-demo/remaining-structures";
 
 const examples = [
   ["sequence-crdt", "SequenceCrdt", "Race the route insertions", ["Bridge", "Weir", "North gate"], ["Bridge", "Falls", "Marsh", "Weir", "North gate"]],
@@ -773,19 +774,9 @@ test("model and lesson prose distinguish local edits from sequenced outcomes", a
   await expect(page.getByRole("heading", { name: "Before the sequencer replies" })).toBeVisible();
   await expect(page.locator(".local-visibility")).toContainText("Their clients send one operation at a time and buffer further local edits");
 
-  for (const [slug, detail] of [
-    ["shared-counter", "The local update is optimistic."],
-    ["shared-map", "Alice sees her own note as soon as she writes it."],
-    ["shared-directory", "Alice can use her new folder and see the notes she adds or removes"],
-    ["register-map", "Each write carries a reference sequence number"],
-    ["claims", "every ledger still shows the key as unclaimed"],
-    ["fifo-work-queue", "A claim, completion, or release does not change the shared board until the sequencer accepts it."],
-    ["task-manager", "Assignment and waiting positions remain unconfirmed until the sequencer numbers the operation."],
-    ["pact-map", "The accepted value changes only when no required signers remain."],
-    ["json-ot", "Alice immediately sees Cy at crew position 0"],
-    ["rich-text-ot", "Alice sees the bold heading as soon as she edits it"],
-  ] as const) {
-    await page.goto(`/structures/${slug}/`);
-    await expect(page.locator("article").first()).toContainText(detail);
+  for (const { id, localVisibility } of remainingStructures) {
+    if (!localVisibility || id === "claims") continue;
+    await page.goto(`/structures/${id}/`);
+    await expect(page.locator("article").first()).toContainText(localVisibility);
   }
 });

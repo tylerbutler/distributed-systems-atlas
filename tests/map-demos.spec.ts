@@ -285,7 +285,7 @@ test("OR-map shows each hiker's notebook before and after the removal", async ({
     await page.goto("/structures/or-map/");
     await expect(page.getByRole("region", { name: "Cross out only what you have seen" }))
       .toContainText("Alice had not seen Bob's update");
-    const notebooks = page.getByRole("table", { name: "OR-map notebooks at three checkpoints" });
+    const notebooks = page.getByRole("table", { name: "OR-map notebooks at three steps" });
     await expect(notebooks.locator("thead th")).toHaveText([
       "Hiker", "Before either note", "Notes not yet shared", "After sharing",
     ]);
@@ -335,7 +335,7 @@ test("worked map notebooks remain readable and keyboard-scrollable on mobile", a
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [path, name] of [
     ["/structures/lww-map/", "LWWMap notebook lines before gate notes are shared"],
-    ["/structures/or-map/", "OR-map notebooks at three checkpoints"],
+    ["/structures/or-map/", "OR-map notebooks at three steps"],
   ]) {
     await page.goto(path);
     const figure = page.getByRole("table", { name }).locator("..");

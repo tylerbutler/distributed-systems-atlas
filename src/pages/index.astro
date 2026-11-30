@@ -3,16 +3,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import LandingSignal from "../components/LandingSignal.astro";
 ---
 
-<BaseLayout description="Compare counters, sets, registers, and maps. Use illustrated essays and deterministic labs to see which causal machinery each replicated data structure needs.">
+<BaseLayout description="Compare counters, sets, registers, maps, sequences, and coordination structures. Run each demo, then open a reference sheet to see the mechanism behind the result.">
   <LandingSignal />
 
   <div class="landing-reading">
     <section aria-labelledby="structure-title">
-      <h2 id="structure-title">Learn the behavior before the bookkeeping</h2>
+      <h2 id="structure-title">Learn the behavior before the mechanism</h2>
       <p>
-        A counter, set, register, and map each makes a different promise when
-        updates are delivered late or in a different order. Start with that promise.
-        Then open the metadata that makes it possible.
+        Each structure makes a different promise when updates arrive late or
+        in a different order. Start with that promise. Then open the mechanism
+        that keeps it.
+      </p>
+      <p>
+        The lessons follow three hikers who keep separate notebooks and
+        compare notes later. Some structures also need a ranger station that
+        numbers every change. Simpler ones work without it.
       </p>
       <dl>
         <div>
@@ -31,28 +36,25 @@ import LandingSignal from "../components/LandingSignal.astro";
           <dt>Maps</dt>
           <dd>Each key composes one of those conflict rules into a larger state model.</dd>
         </div>
+        <div>
+          <dt>Sequences</dt>
+          <dd>Concurrent inserts need stable positions, because a list index changes when someone else edits first.</dd>
+        </div>
+        <div>
+          <dt>Coordination</dt>
+          <dd>Some decisions cannot merge, so one central service picks the owner or the accepted value.</dd>
+        </div>
       </dl>
     </section>
 
-    <section aria-labelledby="trail-title">
-      <h2 id="trail-title">Go deeper when a merge rule raises a question</h2>
-      <p>
-        The reference atlas connects structures to dots, histories, orders,
-        and clocks. Each sheet includes an article and a deterministic lab.
-      </p>
-    </section>
-
-    <section aria-labelledby="read-title">
-      <h2 id="read-title">Open the machinery when you need it</h2>
+    <section aria-labelledby="atlas-title">
+      <h2 id="atlas-title">Open the mechanism when a result surprises you</h2>
       <p>
         When a structure keeps a concurrent value or rejects a stale replay,
-        inspect the dots, causal context, and clocks behind that result. The
-        mechanism is attached to a concrete question instead of presented as
-        vocabulary to memorize first.
-      </p>
-      <p>
-        Use the browser labs to delay messages, make concurrent updates, and
-        inspect the replica state behind the merge result.
+        the reference atlas explains why. Its sheets cover dots, histories,
+        orders, clocks, and failure modes. Most sheets include a lab: delay
+        messages, make concurrent updates, and inspect the state behind the
+        merge.
       </p>
     </section>
 

@@ -1,30 +1,23 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { structureGroup, structureGroups } from "../../lib/structure-demo/structure-navigation";
+import { structureGroups } from "../../lib/structure-demo/structure-navigation";
 ---
 
 <BaseLayout
   title="Structures"
-  description="Learn how shared data can handle changes from several people."
+  description="Compare six families of replicated data structures and the rules each uses to combine concurrent changes."
   sheetTitle="Structures"
 >
   <header class="page-intro">
     <h1>Structures</h1>
     <p>
-      Compare replicated data structures by the updates they support and the
-      rules they use to combine shared state.
+      Each family solves one kind of shared-data problem. The lessons follow
+      one story in order, so start with counters if the topic is new.
     </p>
     <a class="atlas-entry" href="/structures/models/">
-      Compare CRDT, DDS, and OT structures
+      Compare the three ways shared data can agree: CRDT, DDS, and OT
     </a>
   </header>
-
-  <nav class="structure-guide" aria-label="Common starting points">
-    <h2>Common starting points</h2>
-    <p>A changing total? <a href={structureGroup("counters").href}>Compare counters</a>.
-      Membership with removals? <a href={structureGroup("sets").href}>Compare sets</a>.
-      Several answers to one question? <a href={structureGroup("registers").href}>Compare registers</a>.</p>
-  </nav>
 
   <ul class="structure-index" aria-label="Structure lessons">
     {structureGroups.map((group) => (
@@ -38,26 +31,9 @@ import { structureGroup, structureGroups } from "../../lib/structure-demo/struct
 
 <style>
   .page-intro,
-  .structure-guide,
   .structure-index {
     max-width: var(--measure-reading);
     margin-inline: auto;
-  }
-
-  .structure-guide {
-    padding-block: var(--space-4);
-    border-block: var(--rule-width) solid var(--line);
-  }
-
-  .structure-guide h2,
-  .structure-guide p {
-    margin-block: 0 var(--space-2);
-  }
-
-  .structure-guide a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
   }
 
   .structure-index {

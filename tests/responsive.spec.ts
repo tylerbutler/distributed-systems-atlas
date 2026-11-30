@@ -328,10 +328,10 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     const summary = hero.locator("header p");
     const primary = page.getByRole("link", { name: "Browse structures", exact: true });
     const secondary = page.getByRole("link", { name: "Open the reference atlas", exact: true });
-    const sectionTwo = page.getByRole("region", { name: "Learn the behavior before the bookkeeping", exact: true });
+    const firstReading = page.getByRole("main").getByRole("region").nth(1);
     await expect(hero).toBeVisible();
 
-    const sectionBox = await sectionTwo.boundingBox();
+    const sectionBox = await firstReading.boundingBox();
     expect(sectionBox).not.toBeNull();
     for (const element of [headline, summary, primary, secondary]) {
       await expect(element).toBeVisible();
@@ -414,16 +414,13 @@ test("structure browsing fits narrow and wide screens", async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     for (const [route, navName] of [
-      ["/structures/", "Common starting points"],
       ["/structures/g-counter/", "Browse structures"],
       ["/structures/json-ot/", "Browse structures"],
     ]) {
       await page.goto(route);
       const nav = page.getByRole("navigation", { name: navName });
       await expect(nav).toBeVisible();
-      if (navName === "Browse structures") {
-        await expect(nav).toHaveCSS("display", "flex");
-      }
+      await expect(nav).toHaveCSS("display", "flex");
       for (const link of await nav.getByRole("link").all()) {
         const box = await link.boundingBox();
         expect(box).not.toBeNull();
