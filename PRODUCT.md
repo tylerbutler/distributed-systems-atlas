@@ -210,13 +210,16 @@ one technical meaning. Do not use a story term for a different meaning.
 | Relay | A delivery service in a demo. It carries notes. It does not assign sequence numbers. |
 | Ranger station | The sequencer: the central service that numbers each change and broadcasts it. |
 | Ranger | The person at the ranger station who assigns the numbers. |
-| Ledger | The ranger's numbered record of changes. Only the ranger keeps a ledger. |
+| Ledger | The ranger's numbered record of changes. Only the ranger keeps a ledger; a hiker keeps a notebook. |
 
 - Use "station" only for the ranger station. Do not use it for a hiker, a
   hiker's copy, or a relay.
-- The ranger station appears only in lessons for structures that need a
-  sequencer. When a structure works without one, say so: the absence of the
-  ranger is part of the lesson.
+- The ranger and the ranger station appear only with the sequencer: in
+  lessons for structures that need one, or in a passage that compares a
+  structure with a sequenced one. In other lessons, the hikers set their own
+  goals; the ranger does not assign tasks or receive reports. When a
+  structure works without a sequencer, say so: the absence of the ranger is
+  part of the lesson.
 - When a demo uses a relay that the structure does not need, say that the
   relay only carries notes.
 - Use "checkpoint" only for a place on the trail. For a moment in the story,
