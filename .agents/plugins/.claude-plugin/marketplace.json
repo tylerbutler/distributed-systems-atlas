@@ -1,0 +1,12 @@
+{
+  "name": "apm-p-ecce9a8c",
+  "owner": {
+    "name": "APM"
+  },
+  "plugins": [
+    {
+      "name": "impeccable",
+      "source": "./impeccable"
+    }
+  ]
+}
