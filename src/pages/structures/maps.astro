@@ -13,7 +13,7 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
 
 <BaseLayout
   title="Maps"
-  description="Compare ways to store named values when people edit them at the same time."
+  description="Compare five maps of named values and what each does when two hikers change the same name."
   territory="Structures"
   sheetTitle="Maps"
 >
@@ -22,10 +22,13 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
       <p class="territory-label">Structure family</p>
       <h1>Maps</h1>
       <p>
-        The ranger gives each hiker a notebook with a line for the gate status
-        and another for the stockpile count. When they write different answers
-        or cross out a line, how do their notebooks agree? They also need to
-        agree when two hikers make a folder with the same name.
+        Registers kept one line each. Maps keep a page of named lines: the
+        gate status, the bridge status, and the stockpile count. SharedMap lets
+        the ranger station number every change, as RegisterMap did. LWWMap and
+        OR-map drop the ranger: one compares the time beside each line, the
+        other keeps new work that a removal did not see. SharedDirectory brings
+        the ranger back to keep folders apart when names repeat. JsonOt
+        rewrites concurrent edits so they fit one JSON document.
       </p>
       <LessonIllustration id="structures-maps" />
     </header>
@@ -41,9 +44,9 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
             that line. Their bridge-status line is unchanged.
           </p>
           <h3>Best for</h3>
-          <ul><li>Shared JSON settings managed by one service</li><li>Named lines where the ranger can number every change</li></ul>
+          <ul><li>Shared JSON settings numbered by the ranger station</li><li>Named lines where the ranger can number every change</li></ul>
         </div>
-        <dl><div><dt>Values</dt><dd>JSON and supported handles</dd></div><div><dt>When answers differ</dt><dd>Use the last numbered change for each line</dd></div><div><dt>Removal</dt><dd>Cross out one line or clear the notebook</dd></div></dl>
+        <dl><div><dt>Values</dt><dd>JSON values and links to other shared data</dd></div><div><dt>When answers differ</dt><dd>Use the last numbered change for each line</dd></div><div><dt>Removal</dt><dd>Cross out one line or clear the notebook</dd></div></dl>
       </div>
       <a class="structure-link" href="/structures/shared-map/">Open the SharedMap lesson</a>
     </section>
@@ -53,9 +56,9 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
       <div class="structure-body">
         <div>
           <p>
-            Each hiker dates the change beside a named line. They use the
-            latest date for that line, even if an older note arrives later.
-            They keep the date and writer's name with the answer or crossed-out line.
+            Each hiker writes the time beside a changed line. They use the
+            latest time for that line, even if an older note arrives later.
+            They keep the time and writer's name with the answer or crossed-out line.
           </p>
           <h3>Best for</h3>
           <ul><li>Offline text settings that need one predictable winner</li><li>Maps where clocks, not delivery order, define "last"</li></ul>
@@ -66,7 +69,7 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
     </section>
 
     <section aria-labelledby="or-map-title">
-      <header><div><StructureKindTag kind="CRDT" /><ComplexityBadge complexity={structureComplexity("or-map")} /><h2 id="or-map-title">OR-map</h2><p>New work can survive a removal made at the same time.</p></div><code>or_map_kernel</code></header>
+      <header><div><StructureKindTag kind="CRDT" /><ComplexityBadge complexity={structureComplexity("or-map")} /><h2 id="or-map-title">OR-map</h2><p>New work survives a removal that did not see it.</p></div><code>or_map_kernel</code></header>
       <div class="structure-body">
         <div>
           <p>
@@ -95,7 +98,7 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
           <h3>Best for</h3>
           <ul><li>Shared project and document folders</li><li>Folder trees where names can be reused</li></ul>
         </div>
-        <dl><div><dt>Values</dt><dd>Folders and named entries</dd></div><div><dt>When answers differ</dt><dd>Use shared order and track each folder separately</dd></div><div><dt>Removal</dt><dd>Delete one specific folder</dd></div></dl>
+        <dl><div><dt>Values</dt><dd>Folders and named entries</dd></div><div><dt>When answers differ</dt><dd>Use the ranger's order and track each folder separately</dd></div><div><dt>Removal</dt><dd>Delete one specific folder</dd></div></dl>
       </div>
       <a class="structure-link" href="/structures/shared-directory/">Open the SharedDirectory lesson</a>
     </section>
@@ -114,7 +117,7 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
         <div>
           <p>
             Alice and Bob both insert a name at the front of one crew list
-            while Carol changes a nested gauge reading. Each client transforms
+            while Carol changes a nested gauge reading. Each hiker's client transforms
             incoming and pending operations so all three changes fit the shared
             document.
           </p>
@@ -127,7 +130,7 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
         <dl>
           <div><dt>Values</dt><dd>JSON objects, arrays, and scalar values</dd></div>
           <div><dt>When edits overlap</dt><dd>Transform each operation against concurrent work</dd></div>
-          <div><dt>Ordering</dt><dd>A sequencer confirms the shared operation order</dd></div>
+          <div><dt>Ordering</dt><dd>The ranger station confirms the order of operations</dd></div>
         </dl>
       </div>
       <a class="structure-link" href="/structures/json-ot/">Open the JsonOt lesson</a>
@@ -136,9 +139,9 @@ if (!jsonOt) throw new Error("Missing JsonOt structure");
     <section class="family-comparison" aria-labelledby="map-choice-title">
       <h2 id="map-choice-title">Choose what happens when answers differ</h2>
       <table aria-label="Map comparison">
-        <thead><tr><th scope="col">Need</th><th scope="col">Choose</th><th scope="col">Main cost</th></tr></thead>
+        <thead><tr><th scope="col">Need</th><th scope="col">Choose</th><th scope="col">Cost</th></tr></thead>
         <tbody>
-          <tr><th scope="row">One service orders JSON changes</th><td>SharedMap</td><td>The service must stay available</td></tr>
+          <tr><th scope="row">The ranger station numbers JSON changes</th><td>SharedMap</td><td>The ranger station must stay available</td></tr>
           <tr><th scope="row">Use clock times to select text values</th><td>LWWMap</td><td>Remember clocks and removals</td></tr>
           <tr><th scope="row">New work survives removal</th><td>OR-map</td><td>Remember which work each person saw</td></tr>
           <tr><th scope="row">Folders can reuse names</th><td>SharedDirectory</td><td>Track each folder separately</td></tr>
