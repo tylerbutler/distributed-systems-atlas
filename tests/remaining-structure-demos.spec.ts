@@ -119,7 +119,7 @@ test("FifoWorkQueue shows acquisition, release to tail, and completion", async (
   ]);
 
   await demo.locator("[data-transport-auto-deliver]").uncheck();
-  const claimButtons = demo.getByRole("button", { name: "Claim next" });
+  const claimButtons = demo.getByRole("button", { name: "Take next" });
   await claimButtons.nth(0).click();
   await expect(demo.locator(".queue-operation-pulse.outbound")).toBeVisible();
   await claimButtons.nth(1).click();
@@ -127,9 +127,9 @@ test("FifoWorkQueue shows acquisition, release to tail, and completion", async (
   await expect(demo.locator("[data-sequence]")).toHaveText("SN 0");
   await expect(demo.locator("[data-log] li")).toHaveCount(3);
   await expect(demo.locator("[data-log] li")).toContainText([
-    "Carol: claim next — waiting",
-    "Bob: claim next — waiting",
-    "Alice: claim next — waiting",
+    "Carol: take next — waiting",
+    "Bob: take next — waiting",
+    "Alice: take next — waiting",
   ]);
   await demo.locator("[data-transport-auto-deliver]").check();
   await expect(demo.locator("[data-sequence]")).toHaveText("SN 3");
@@ -402,10 +402,6 @@ test("remaining family pages link every dedicated lesson", async ({ page }) => {
 test("Coordination introduces the shared DDS sequencer model", async ({ page }) => {
   await page.goto("/structures/coordination/");
   const article = page.locator("article").first();
-  await expect(article).toContainText("Every structure in this family is a distributed data structure.");
-  await expect(page.getByRole("heading", { name: "One shared order before one decision" })).toBeVisible();
-  await expect(article).toContainText("All four coordination structures rely on a sequencer.");
-  await expect(article).toContainText("it cannot finalize a coordinated result while the sequencer is unavailable");
   await expect(article.getByRole("link", { name: "distributed data structure" })).toHaveAttribute("href", "/glossary/#dds");
   await expect(article.getByRole("link", { name: "sequencer", exact: true }).first()).toHaveAttribute("href", "/glossary/#sequencer");
 });

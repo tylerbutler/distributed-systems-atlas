@@ -12,7 +12,7 @@ import "../styles/structure-demo-shell.css";
     <header>
       <div>
         <h2 id="fifo-work-queue-demo-title">Dispatch the trail jobs</h2>
-        <p>Claim the oldest queued job. Complete it, or release it to the back of the queue.</p>
+        <p>Take the oldest queued job. Complete it, or release it to the back of the queue.</p>
       </div>
       <p class="queue-rule"><span>Queue rule</span><strong>First in, first out</strong></p>
     </header>
@@ -46,7 +46,7 @@ import "../styles/structure-demo-shell.css";
             <header><StationMark station={id} size="lg" /><h3>{demoReplicaName(id)}</h3></header>
             <p><span>Held job</span><strong data-held>None</strong></p>
             <div>
-              <button type="button" data-queue-action="acquire" disabled>Claim next</button>
+              <button type="button" data-queue-action="acquire" disabled>Take next</button>
               <button type="button" data-queue-action="complete" disabled>Complete</button>
               <button type="button" data-queue-action="release" disabled>Release</button>
             </div>
@@ -72,7 +72,7 @@ import "../styles/structure-demo-shell.css";
     <div class="queue-controls">
       <div>
         <h3>Run the worked example</h3>
-        <p>Alice and Bob claim work. Alice releases hers. Carol then gets the next FIFO job, and Bob completes his.</p>
+        <p>Alice and Bob take work. Alice releases hers. Carol then gets the next FIFO job, and Bob completes his.</p>
       </div>
       <button type="button" data-worked-example disabled>Run release-to-tail example</button>
       <button type="button" data-reset disabled>Reset</button>
@@ -159,7 +159,7 @@ import "../styles/structure-demo-shell.css";
           this.state = completeQueueJob(this.state, replica);
         }
         this.operations.unshift({ action, author: replica, held, delivered: false });
-        const verb = action === "acquire" ? "claim next" : action;
+        const verb = action === "acquire" ? "take next" : action;
         this.outboundArrivals.push(this.animateOperation(
           this.querySelector<HTMLElement>(`[data-worker="${replica}"]`)!,
           this.querySelector<HTMLElement>("[data-relay-node]")!,
@@ -322,7 +322,7 @@ import "../styles/structure-demo-shell.css";
           return item;
         }
         const action = operation.action === "acquire"
-          ? "claim next"
+          ? "take next"
           : `${operation.action} ${operation.held}`;
         const stamp = operation.sequenceNumber === undefined ? "" : `SN ${operation.sequenceNumber} · `;
         item.textContent = `${stamp}${demoReplicaName(operation.author)}: ${action} — ${operation.delivered ? "delivered" : "waiting"}`;

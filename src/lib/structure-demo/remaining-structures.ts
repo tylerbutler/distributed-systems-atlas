@@ -146,9 +146,9 @@ export const remainingStructures: RemainingStructure[] = [
     name: "FifoWorkQueue",
     module: "ordered_collection_kernel",
     tagline: "Dispatch trail jobs in the order they entered the queue.",
-    rule: "A claim takes the oldest queued job. A release returns held work to the queue tail.",
+    rule: "A worker takes the oldest queued job. A release returns held work to the queue tail.",
     story: "The ranger lists three jobs in arrival order: inspect the bridge, clear a fallen branch, and restock the first-aid cache. Alice, Bob, and Carol take work from the same dispatch queue.",
-    localVisibility: "A claim, completion, or release does not change the shared board until the sequencer accepts it. The queue can therefore give one active holder a job without making a client-side request look final too early.",
+    localVisibility: "A take, completion, or release does not change the shared board until the sequencer accepts it. The queue can therefore give one active holder a job without making a client-side request look final too early.",
     raceLabel: "Run release-to-tail example",
     recordLabel: "Work queue card",
     messageLabel: "Request slip",
@@ -224,7 +224,7 @@ export const remainingStructures: RemainingStructure[] = [
     kind: "DDS",
     name: "PactMap",
     module: "pact_map_kernel",
-    tagline: "Keep the accepted plan readable until a frozen roster clears its replacement.",
+    tagline: "Keep the current plan until everyone connected at the proposal approves the replacement or leaves.",
     rule: "A sequenced proposal freezes the connected roster. The replacement becomes readable after every required signer accepts or leaves.",
     story: "The current closure directs hikers to north-gate. Alice proposes ridge-pass instead, but the ranger must keep north-gate in force until every hiker who was connected when the proposal arrived has cleared the change.",
     localVisibility: "A proposal does not replace the accepted value. After the sequencer freezes the required roster, each hiker can queue one signoff. The accepted value changes only when no required signers remain.",
@@ -349,7 +349,7 @@ export const remainingFamilies: Record<RemainingFamily, {
   coordination: {
     name: "Coordination",
     tagline: "Let one central service pick the owner, worker, assignee, or accepted value.",
-    intro: "Every structure in this family is a distributed data structure. The ranger's sequencer numbers accepted operations, so every replica applies one shared order before it chooses an owner, worker, queue position, or agreed value.",
+    intro: "Some decisions cannot merge. Two hikers cannot both hold the only gate key, and one job cannot go to two workers. Every structure in this family therefore needs the ranger station: it numbers each request, and every hiker applies the requests in that order. Each structure then uses the order for a different rule: the first claim wins, the oldest job goes first, the next volunteer takes over, or everyone approves a change.",
   },
 };
 
