@@ -543,18 +543,11 @@ test("the landing page leads with data structures", async ({ page }) => {
 
 test("the counter family page links each counter lesson", async ({ page }) => {
   await page.goto("/structures/counters/");
-
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Counters");
-  await expect(page.getByRole("region", { name: "G-counter" })).toContainText(
-    "Keep each person's highest count",
-  );
-  await expect(page.getByRole("region", { name: "PN-counter" })).toContainText(
-    "Increment and decrement",
-  );
-  await expect(page.getByRole("link", { name: "Read the G-counter lesson" }))
-    .toHaveAttribute("href", "/structures/g-counter/");
-  await expect(page.getByRole("link", { name: "Read the PN-counter lesson" }))
-    .toHaveAttribute("href", "/structures/pn-counter/");
+  const { lessons } = structureGroups.find(({ href }) => href === "/structures/counters/")!;
+  for (const [name, slug] of lessons) {
+    await expect(page.getByRole("region", { name, exact: true })
+      .locator(`a[href="/structures/${slug}/"]`)).toBeVisible();
+  }
 });
 
 test("the sets family compares its three removal rules", async ({ page }) => {

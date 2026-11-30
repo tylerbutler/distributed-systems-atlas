@@ -9,7 +9,7 @@ import { structureComplexity } from "../../lib/learning-complexity";
 
 <BaseLayout
   title="Counters"
-  description="Compare counters that count up, count both ways, or use one shared order."
+  description="Compare three counters: one that only goes up, one that also goes down, and one that sends every change through a sequencer."
   territory="Structures"
   sheetTitle="Counters"
 >
@@ -18,9 +18,12 @@ import { structureComplexity } from "../../lib/learning-complexity";
       <p class="territory-label">Structure family</p>
       <h1>Counters</h1>
       <p>
-        A shared number gets tricky when several people change it at the same
-        time. Some counters only go up, some also go down, and some use one
-        shared order for every change.
+        Alice, Bob, and Carol count birds on separate trails. Their notes reach
+        each other late, out of order, or more than once. If a note carried
+        only a running total, a late note could hide another hiker's birds.
+        The three counters below solve that in three steps: keep a count for
+        each hiker, add a second table for corrections, then let a ranger
+        station number every change.
       </p>
       <LessonIllustration id="structures-counters" />
     </header>
@@ -45,8 +48,8 @@ import { structureComplexity } from "../../lib/learning-complexity";
           </p>
           <h3>Best for</h3>
           <ul>
-            <li>Totals that never need to decrease</li>
-            <li>Messages that may arrive late or more than once</li>
+            <li>Totals that only increase</li>
+            <li>Offline work and unreliable delivery</li>
           </ul>
         </div>
         <dl>
@@ -55,7 +58,7 @@ import { structureComplexity } from "../../lib/learning-complexity";
           <div><dt>What it remembers</dt><dd>One number per person</dd></div>
         </dl>
       </div>
-      <a class="structure-link" href="/structures/g-counter/">Read the G-counter lesson</a>
+      <a class="structure-link" href="/structures/g-counter/">Open the G-counter lesson</a>
     </section>
 
     <section aria-labelledby="pn-counter-title">
@@ -77,17 +80,17 @@ import { structureComplexity } from "../../lib/learning-complexity";
           </p>
           <h3>Best for</h3>
           <ul>
-            <li>Offline counters that must increase and decrease</li>
-            <li>Corrections that may arrive late or more than once</li>
+            <li>Totals that need corrections</li>
+            <li>Offline work and unreliable delivery</li>
           </ul>
         </div>
         <dl>
           <div><dt>Updates</dt><dd>Increment and decrement</dd></div>
-          <div><dt>How copies combine</dt><dd>Combine both counters separately</dd></div>
+          <div><dt>How copies combine</dt><dd>Keep each person's highest count in both tables</dd></div>
           <div><dt>What it remembers</dt><dd>Two numbers per person</dd></div>
         </dl>
       </div>
-      <a class="structure-link" href="/structures/pn-counter/">Read the PN-counter lesson</a>
+      <a class="structure-link" href="/structures/pn-counter/">Open the PN-counter lesson</a>
     </section>
 
     <section aria-labelledby="shared-counter-title">
@@ -96,30 +99,33 @@ import { structureComplexity } from "../../lib/learning-complexity";
           <StructureKindTag kind="DDS" />
           <ComplexityBadge complexity={structureComplexity("shared-counter")} />
           <h2 id="shared-counter-title">SharedCounter</h2>
-          <p>A counter that puts every change in one shared order.</p>
+          <p>A counter that sends every change through a sequencer.</p>
         </div>
         <code>counter_kernel</code>
       </header>
       <div class="structure-body">
         <div>
           <p>
-            Everyone sends their increases and decreases to one service. The
-            service numbers each change and sends the same ordered list back
-            to everyone. Each numbered change is used once.
+            This is the first structure that needs the ranger station. Each
+            hiker sends every change there. The station numbers each change
+            and sends the same numbered list to every hiker. Each hiker applies
+            each number once, so a repeated note cannot count twice. Because
+            every change arrives through one list, each hiker keeps only the
+            total, not a count for every hiker.
           </p>
           <h3>Best for</h3>
           <ul>
-            <li>Shared totals that already pass through one service</li>
-            <li>Small summaries where everyone must use the same order</li>
+            <li>Apps that already have a sequencer</li>
+            <li>Many writers, where a count for every writer would grow large</li>
           </ul>
         </div>
         <dl>
-          <div><dt>Updates</dt><dd>Increase or decrease by a number</dd></div>
-          <div><dt>How changes apply</dt><dd>Use each numbered change once</dd></div>
-          <div><dt>What it remembers</dt><dd>The total and any changes still waiting</dd></div>
+          <div><dt>Updates</dt><dd>Increment and decrement</dd></div>
+          <div><dt>How changes apply</dt><dd>Apply each numbered change once, in order</dd></div>
+          <div><dt>What it remembers</dt><dd>The total, the last applied number, and any changes still waiting</dd></div>
         </dl>
       </div>
-      <a class="structure-link" href="/structures/shared-counter/">Read the SharedCounter lesson</a>
+      <a class="structure-link" href="/structures/shared-counter/">Open the SharedCounter lesson</a>
     </section>
 
     <StructureNext />

@@ -43,7 +43,7 @@
       "title": "Counters",
       "source": "src/pages/structures/counters.astro",
       "asset": "/illustrations/lessons/structures-counters.svg",
-      "alt": "Three kinds of field record sit beside binoculars: an open notebook, a paired-page ledger, and a curled sequence log.",
+      "alt": "Three kinds of field record sit beside binoculars: an open notebook, a two-page notebook, and a curled sequence log.",
       "scenePrompt": "At a trailhead table, arrange an open birdwatching notebook, a two-page sightings-and-corrections notebook, and the ranger's narrow sequential receipt roll as three clearly different recording tools. A pair of binoculars and a small flock beyond the table establish the shared bird-counting problem. Use a close three-quarter view; the different records are the subject.",
       "semanticGuardrails": "These are alternative ways to record the same kind of count, not three processing stages or one combined protocol. The receipt roll belongs to the sequenced alternative only. Do not use an abacus that suggests all counters share one mutable total.",
       "altDraft": "Birdwatching equipment beside three kinds of count records."
