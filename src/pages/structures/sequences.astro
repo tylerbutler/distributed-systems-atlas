@@ -31,10 +31,25 @@ const structures = structuresForFamily("sequences");
           </div>
           <code>{structure.module}</code>
         </header>
+        <p class="structure-story">{structure.story}</p>
         <p class="structure-rule"><strong>Rule:</strong> {structure.rule}</p>
         <a class="structure-link" href={`/structures/${structure.id}/`}>Open the {structure.name} lesson</a>
       </section>
     ))}
+
+    <section class="family-comparison" aria-labelledby="sequence-choice-title">
+      <h2 id="sequence-choice-title">Choose how order survives</h2>
+      <table aria-label="Sequence comparison">
+        <thead>
+          <tr><th scope="col">Need</th><th scope="col">Choose</th><th scope="col">Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">An ordered list, no ranger</th><td>SequenceCrdt</td><td>An ID for each item</td></tr>
+          <tr><th scope="row">Plain text, no ranger</th><td>TextCrdt</td><td>An ID for each character</td></tr>
+          <tr><th scope="row">Formatted text, with the ranger station</th><td>RichTextOt</td><td>The ranger station must stay available</td></tr>
+        </tbody>
+      </table>
+    </section>
     <StructureNext />
   </article>
 </BaseLayout>

@@ -11,7 +11,7 @@
   font-size: 1.2rem;
 }
 
-.structure-family > section {
+.structure-family > section:not(.family-comparison) {
   margin-top: var(--space-7);
   padding: var(--space-5);
   border: var(--rule-width) solid var(--line);
@@ -41,8 +41,34 @@
   white-space: nowrap;
 }
 
+.structure-family .structure-story {
+  margin-block: var(--space-5) 0;
+}
+
 .structure-family .structure-rule {
   margin-block: var(--space-5);
+}
+
+.structure-family .family-comparison {
+  margin-top: var(--space-7);
+  overflow-x: auto;
+}
+
+.structure-family .family-comparison table {
+  width: 100%;
+  margin-block: var(--space-4);
+  border-collapse: collapse;
+}
+
+.structure-family .family-comparison :is(th, td) {
+  padding: var(--space-3);
+  border-block: var(--rule-width) solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.structure-family .family-comparison th {
+  font-family: var(--font-ui);
 }
 
 .structure-family .structure-link {
@@ -51,7 +77,7 @@
 }
 
 @media (width < 42rem) {
-  .structure-family > section {
+  .structure-family > section:not(.family-comparison) {
     padding: var(--space-4);
   }
 
