@@ -25,7 +25,7 @@ function connectionControls(frame: TraceFrame): PresentedControl[] {
 
 export const dotsPresentation: LabPresentation = immutable({
   title: "Causal lab",
-  instructions: "Add or remove beacon, then choose which delta to deliver. The stations only learn from messages you deliver.",
+  instructions: "Add or remove camera, then choose which delta to deliver. The stations only learn from messages you deliver.",
   comparisonHeading: "Vector comparison",
   inspectorNote: "Engine-private removal records are not exposed by this trace.",
   invariantLabels: {
@@ -39,9 +39,9 @@ export const dotsPresentation: LabPresentation = immutable({
     const controls: PresentedControl[] = ordered.flatMap((replica) =>
       (["add", "remove"] as const).map((type) => ({
         kind: "action" as const,
-        label: `${type === "add" ? "Add" : "Remove"} beacon at ${replica.id}`,
-        action: { type, replica: replica.id, value: "beacon" },
-        reason: type === "remove" && !replica.value.includes("beacon") ? "No beacon is visible at this replica." : "",
+        label: `${type === "add" ? "Add" : "Remove"} camera at ${replica.id}`,
+        action: { type, replica: replica.id, value: "camera" },
+        reason: type === "remove" && !replica.value.includes("camera") ? "No camera is visible at this replica." : "",
       })));
     controls.push(...connectionControls(frame));
     return controls;
@@ -68,18 +68,18 @@ export const dotsPresentation: LabPresentation = immutable({
     const observedRemove = history.slice(1).some((entry, index) => {
       const replica = atA(entry);
       const previous = atA(history[index]);
-      return entry.action?.type === "remove" && entry.action.value === "beacon" && entry.action.replica === "A"
+      return entry.action?.type === "remove" && entry.action.value === "camera" && entry.action.replica === "A"
         && replica?.observation === "dots" && replica.context.B === 0
         && previous?.observation === "dots" && previous.dots.some((dot) => dot.replica === "A" && dot.counter === 1);
     });
     const unobservedRemovalAtAdd = history.some((entry) =>
-      entry.action?.type === "add" && entry.action.value === "beacon" && entry.action.replica === "B"
+      entry.action?.type === "add" && entry.action.value === "camera" && entry.action.replica === "B"
       && entry.replicas.some((replica) => replica.id === "B" && replica.observation === "dots" && replica.clock.B === 1
         && replica.dots.some((dot) => dot.replica === "A" && dot.counter === 1)));
     // Healing alone does not earn the lesson; both states must retain only B:1.
     return observedRemove && unobservedRemovalAtAdd && frame.invariants.converged
       && frame.replicas.every((replica) =>
-        replica.observation === "dots" && replica.value.includes("beacon") && replica.dots.length === 1
+        replica.observation === "dots" && replica.value.includes("camera") && replica.dots.length === 1
         && replica.dots[0].replica === "B" && replica.dots[0].counter === 1)
       ? {
         heading: "The new B dot survives",
@@ -322,9 +322,9 @@ const structureScenarios: LabScenario[] = [acceptanceFixtures[5], acceptanceFixt
             });
           } else {
             for (const type of ["add", "remove"] as const) controls.push({
-              kind: "action", label: `${type === "add" ? "Add" : "Remove"} beacon at ${replica.id}`,
-              action: { type, replica: replica.id, value: "beacon" },
-              reason: type === "remove" && !replica.value.includes("beacon") ? "No beacon is visible at this replica." : "",
+              kind: "action", label: `${type === "add" ? "Add" : "Remove"} camera at ${replica.id}`,
+              action: { type, replica: replica.id, value: "camera" },
+              reason: type === "remove" && !replica.value.includes("camera") ? "No camera is visible at this replica." : "",
             });
           }
         }
@@ -348,7 +348,7 @@ const structureScenarios: LabScenario[] = [acceptanceFixtures[5], acceptanceFixt
         }
         if (!register && frame.replicas.every((replica) =>
           replica.observation === "or-set" && replica.members.length === 1
-          && replica.members[0].value === "beacon" && replica.members[0].dots.length === 1
+          && replica.members[0].value === "camera" && replica.members[0].dots.length === 1
           && replica.members[0].dots[0].replica === "B" && replica.members[0].dots[0].counter === 2
           && replica.members[0].removed.some((dot) => dot.replica === "A" && dot.counter === 1))) {
           return {
@@ -372,11 +372,11 @@ const scenarioDefinitions: readonly LabScenario[] = [
     initialValues: [],
     complexity: "advanced",
     actions: [
-      { type: "add", replica: "A", value: "beacon" },
+      { type: "add", replica: "A", value: "camera" },
       { type: "deliver", message: "m1:A:B" },
       { type: "partition", left: "A", right: "B" },
-      { type: "remove", replica: "A", value: "beacon" },
-      { type: "add", replica: "B", value: "beacon" },
+      { type: "remove", replica: "A", value: "camera" },
+      { type: "add", replica: "B", value: "camera" },
       { type: "heal", left: "A", right: "B" },
       { type: "deliver", message: "m2:A:B" },
       { type: "deliver", message: "m3:B:A" },

@@ -22,7 +22,7 @@ interface Props {
 const { kind, title, description, rule, raceLabel } = Astro.props;
 const initial = presentSetDemo(createSetDemo(kind));
 const replicaIds = REPLICA_IDS;
-const beaconByReplica: Record<ReplicaId, string> = {
+const cameraByReplica: Record<ReplicaId, string> = {
   A: "Eagle Creek",
   B: "Ridge Pass",
   C: "Marsh Loop",
@@ -35,7 +35,7 @@ function raceNote(replica: ReplicaId): string {
   if (kind === "g-set") {
     return replica === "C"
       ? "No note in this race"
-      : `Additions page: ${beaconByReplica[replica]}`;
+      : `Additions page: ${cameraByReplica[replica]}`;
   }
   if (kind === "two-p-set") {
     return replica === "A"
@@ -97,7 +97,7 @@ function raceNote(replica: ReplicaId): string {
               </p>
             </div>
           )}
-          <p class="notebook-label">Visible beacon list</p>
+          <p class="notebook-label">Visible camera list</p>
           <div class="member-list" data-member-list={replica.id}>
             {replica.values.length
               ? replica.values.map((value) => (
@@ -124,10 +124,10 @@ function raceNote(replica: ReplicaId): string {
                   type="button"
                   data-replica={replica.id}
                   data-set-action="add"
-                  data-element={beaconByReplica[replica.id]}
+                  data-element={cameraByReplica[replica.id]}
                   disabled
                 >
-                  Report {beaconByReplica[replica.id]}
+                  Report {cameraByReplica[replica.id]}
                 </button>
               )
               : (

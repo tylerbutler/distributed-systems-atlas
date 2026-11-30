@@ -250,12 +250,12 @@ for (const lesson of lessons) {
         }
         if (lesson.id === "observed-remove-sets" && index === 6) {
           await detail(replica("A"), "Visible value", "Empty set");
-          await detail(replica("B"), "Set membership", "beacon [A:1, B:2]");
+          await detail(replica("B"), "Set membership", "camera [A:1, B:2]");
           await expect(lab.locator(".lab-message")).toHaveCount(3);
           await expect(lab.getByRole("region", { name: "Observation complete" })).toHaveCount(0);
         }
         if (lesson.id === "observed-remove-sets" && index === 8) {
-          for (const id of ["A", "B"]) await detail(replica(id), "Set membership", "beacon [B:2]");
+          for (const id of ["A", "B"]) await detail(replica(id), "Set membership", "camera [B:2]");
           await expect(lab.locator(".lab-message")).toHaveCount(1);
           await expect(lab.getByRole("region", { name: "Observation complete" })).toHaveCount(0);
         }
@@ -289,8 +289,8 @@ for (const lesson of lessons) {
         }
       } else {
         for (const id of ["A", "B"]) {
-          await detail(replica(id), "Set membership", "beacon [B:2]");
-          await detail(replica(id), "Removed dots", "beacon [A:1]");
+          await detail(replica(id), "Set membership", "camera [B:2]");
+          await detail(replica(id), "Removed dots", "camera [A:1]");
           await detail(replica(id), "Causal context", "A:1, B:2");
         }
       }

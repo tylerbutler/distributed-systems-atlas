@@ -52,8 +52,8 @@ test("concurrent add and remove have identical observation outcomes with reduced
     await page.goto("/atlas/dots-and-causal-context/");
     const lab = page.getByTestId("causal-lab");
     for (const name of [
-      "Add beacon at A", "Add beacon at B", "Partition A and B",
-      "Remove beacon at A", "Add beacon at B",
+      "Add camera at A", "Add camera at B", "Partition A and B",
+      "Remove camera at A", "Add camera at B",
     ]) {
       await lab.getByRole("button", { name, exact: true }).click();
       await expect(lab).not.toHaveAttribute("aria-busy", "true");
@@ -67,7 +67,7 @@ test("concurrent add and remove have identical observation outcomes with reduced
       await expect(deliver).toBeDisabled();
     }
     await expect(lab.getByRole("navigation", { name: "Trace history" }).locator('[aria-current="step"]'))
-      .toHaveText("Frame 5: add beacon at B");
+      .toHaveText("Frame 5: add camera at B");
     await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: no");
     outcomes.push(await lab.locator(
       ".lab-replicas, .lab-messages, .lab-comparison, .lab-trace nav, .lab-inspector, .lab-invariants, [role=status]",
@@ -150,7 +150,7 @@ test("causal lab assigns data and prose their computed font roles", async ({ pag
   await expect(lab.getByText("Frame 0 of 0", { exact: true }))
     .toHaveCSS("font-family", /Azeret Mono Variable/);
 
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   const messageId = lab.getByText("Message ID", { exact: true })
     .locator("xpath=following-sibling::dd[1]");
   await expect(messageId).toHaveCSS("font-family", /Azeret Mono Variable/);

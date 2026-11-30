@@ -9,13 +9,13 @@ import "../../styles/set-lesson.css";
 
 <StructureLessonLayout
   title="GSet"
-  description="Alice starts the ranger's trail-beacon survey with an add-only replicated set."
+  description="Alice starts the hikers' camera survey with an add-only replicated set."
   articleClass="set-lesson"
   illustrationId="structures-g-set"
 >
     <Fragment slot="summary">
-      The ranger sends Alice, Bob, and Carol onto separate trails to list
-      every beacon they find. Their first rule is simple: they can add names
+      Alice, Bob, and Carol hike separate trails and list every wildlife
+      camera they find. Their first rule is simple: they can add names
       to the survey, but they cannot remove them.
     </Fragment>
 
@@ -30,10 +30,10 @@ import "../../styles/set-lesson.css";
       cost="One retained entry for each distinct member"
     />
 
-    <section aria-labelledby="first-beacon-title">
-      <h2 id="first-beacon-title">Alice reports Eagle Creek</h2>
+    <section aria-labelledby="first-camera-title">
+      <h2 id="first-camera-title">Alice reports Eagle Creek</h2>
       <p>
-        Alice finds the Eagle Creek beacon and adds its name to her notebook.
+        Alice finds the Eagle Creek camera and adds its name to her notebook.
         Bob and Carol are out of radio range. They still have empty lists.
       </p>
       <p>
@@ -65,17 +65,17 @@ import "../../styles/set-lesson.css";
     <SetStructureDemo
       kind="g-set"
       title="Combine the hikers' reports"
-      description="Alice and Bob report different beacons while Carol waits. Exchange the records and watch every notebook keep the same union."
+      description="Alice and Bob report different cameras while Carol waits. Exchange the records and watch every notebook keep the same union."
       rule="Keep every distinct reported name."
       raceLabel="Race Alice and Bob's reports"
     />
 
     <section aria-labelledby="gset-limit-title">
-      <h2 id="gset-limit-title">Then the ranger needs an active list</h2>
+      <h2 id="gset-limit-title">Then the hikers need an active list</h2>
       <p>
-        Alice returns to Eagle Creek and finds that the old beacon has been
-        taken down. The ranger no longer wants a record of every beacon ever
-        observed. The ranger needs the beacons that are active now, but Alice
+        Alice returns to Eagle Creek and finds that the old camera has been
+        taken down. The hikers no longer want a record of every camera ever
+        observed. They need the cameras that are active now, but Alice
         has no valid GSet entry she can write to mean “remove Eagle Creek.”
       </p>
       <p>

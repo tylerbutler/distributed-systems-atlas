@@ -11,12 +11,12 @@ function presentFrame(frame: TraceFrame, history: readonly TraceFrame[] = []) {
 function frame(left: VersionVector = { A: 2 }, right: VersionVector = { A: 1, B: 1 }): TraceFrame<DotsObservation> {
   return {
     index: 4,
-    action: { type: "add", replica: "B", value: "beacon" },
-    actionLabel: "B added beacon",
+    action: { type: "add", replica: "B", value: "camera" },
+    actionLabel: "B added camera",
     explanation: "B created dot B:1",
     replicas: [
-      { observation: "dots", id: "A", value: ["beacon"], clock: left, dots: [{ replica: "A", counter: 2 }], context: { A: 1 } },
-      { observation: "dots", id: "B", value: ["beacon"], clock: right, dots: [{ replica: "B", counter: 1 }], context: { A: 1 } },
+      { observation: "dots", id: "A", value: ["camera"], clock: left, dots: [{ replica: "A", counter: 2 }], context: { A: 1 } },
+      { observation: "dots", id: "B", value: ["camera"], clock: right, dots: [{ replica: "B", counter: 1 }], context: { A: 1 } },
     ],
     messages: [],
     partitions: ["A:B"],
@@ -28,11 +28,11 @@ describe("presentFrame", () => {
   test("presents the earned add-wins conclusion only after both deltas arrive", () => {
     const engine = createCausalEngine({ id: "lesson", replicas: ["A", "B"], initialValues: [] });
     const actions: LabAction[] = [
-      { type: "add", replica: "A", value: "beacon" },
+      { type: "add", replica: "A", value: "camera" },
       { type: "deliver", message: "m1:A:B" },
       { type: "partition", left: "A", right: "B" },
-      { type: "remove", replica: "A", value: "beacon" },
-      { type: "add", replica: "B", value: "beacon" },
+      { type: "remove", replica: "A", value: "camera" },
+      { type: "add", replica: "B", value: "camera" },
       { type: "heal", left: "A", right: "B" },
       { type: "deliver", message: "m2:A:B" },
       { type: "deliver", message: "m3:B:A" },
@@ -56,11 +56,11 @@ describe("presentFrame", () => {
   test("a sequential re-add does not earn a concurrent-add conclusion", () => {
     const engine = createCausalEngine({ id: "sequential", replicas: ["A", "B"], initialValues: [] });
     const actions: LabAction[] = [
-      { type: "add", replica: "A", value: "beacon" },
+      { type: "add", replica: "A", value: "camera" },
       { type: "deliver", message: "m1:A:B" },
-      { type: "remove", replica: "A", value: "beacon" },
+      { type: "remove", replica: "A", value: "camera" },
       { type: "deliver", message: "m2:A:B" },
-      { type: "add", replica: "B", value: "beacon" },
+      { type: "add", replica: "B", value: "camera" },
       { type: "deliver", message: "m3:B:A" },
     ];
     for (const action of actions) expect(engine.dispatch(action)).not.toHaveProperty("message");
@@ -123,8 +123,8 @@ describe("presentFrame", () => {
     ]);
     expect(presented.replicas[1].emptyLabel).toBe("No events observed");
     expect(presented.controls).toContainEqual({
-      kind: "action", label: "Remove beacon at B",
-      action: { type: "remove", replica: "B", value: "beacon" }, reason: "No beacon is visible at this replica.",
+      kind: "action", label: "Remove camera at B",
+      action: { type: "remove", replica: "B", value: "camera" }, reason: "No camera is visible at this replica.",
     });
     expect(presented.replicas[2].details.map(({ value }) => value))
       .toEqual(["Empty set", "No live dots", "Empty vector", "Empty vector"]);
@@ -153,25 +153,25 @@ describe("presentFrame", () => {
   });
 
   test("presents real engine frames without dispatching or changing history", () => {
-    const engine = createCausalEngine({ id: "seeded", replicas: ["B", "A"], initialValues: ["beacon"] });
+    const engine = createCausalEngine({ id: "seeded", replicas: ["B", "A"], initialValues: ["camera"] });
     const initial = engine.current();
     const presented = presentFrame(initial);
     expect(presented.replicas[0].details.map(({ value }) => value))
-      .toEqual(["beacon", "A:1", "A:1, B:0", "A:1, B:0"]);
+      .toEqual(["camera", "A:1", "A:1, B:0", "A:1, B:0"]);
     expect(presented.replicas[0].emptyLabel).toBeNull();
     expect(presented.controls).toContainEqual({
-      kind: "action", label: "Remove beacon at A",
-      action: { type: "remove", replica: "A", value: "beacon" }, reason: "",
+      kind: "action", label: "Remove camera at A",
+      action: { type: "remove", replica: "A", value: "camera" }, reason: "",
     });
     expect(presented.messages).toEqual([]);
     expect(engine.current()).toBe(initial);
     expect(engine.history()).toEqual([initial]);
-    engine.dispatch({ type: "add", replica: "B", value: "beacon" });
+    engine.dispatch({ type: "add", replica: "B", value: "camera" });
     const added = presentFrame(engine.current());
     expect(added.announcement).toContain("B created dot B:1");
     expect(added.messages[0].blocked).toBe(false);
     expect(added.messages[0].details).toContainEqual({ label: "Live dots", value: "A:1, B:1" });
-    engine.dispatch({ type: "remove", replica: "A", value: "beacon" });
+    engine.dispatch({ type: "remove", replica: "A", value: "camera" });
     expect(presentFrame(engine.current()).messages[1]).toMatchObject({
       payloadLabel: "delta; live dots: No live dots; causal context: A:1, B:0",
     });

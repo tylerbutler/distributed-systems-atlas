@@ -80,7 +80,7 @@ function value<T>(result: Result<T>): T {
 
 function initialResult(kind: SetDemoKind): string {
   if (kind === "g-set") {
-    return "Run the survey race, or let any hiker report a beacon.";
+    return "Run the survey race, or let any hiker report a camera.";
   }
   return kind === "two-p-set"
     ? "Eagle Creek is active. Race Alice's retirement against Bob's replacement report."
@@ -238,7 +238,7 @@ export function stageSetDemoRace(state: SetDemoState): SetDemoResult {
         queuedOperations: operations,
         orSetNotebooks,
         result: state.kind === "g-set"
-          ? "Alice and Bob reported different beacons. Both records are in transit."
+          ? "Alice and Bob reported different cameras. Both records are in transit."
           : state.kind === "two-p-set"
             ? "Alice retired Eagle Creek while Bob reported it again. The records are in transit."
             : "Alice removed the old installation while Bob reported a fresh replacement. The records are in transit.",

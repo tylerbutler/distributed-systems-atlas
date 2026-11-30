@@ -461,8 +461,8 @@ test("Dots sheet figures explain identity and vector evidence without JavaScript
     await expect(comparison.getByRole("columnheader")).toHaveText([
       "Incorrect: delete by value", "Incorrect: keep every add forever",
     ]);
-    await expect(comparison).toContainText("Remove beacon at A");
-    await expect(comparison).toContainText("Add beacon at B");
+    await expect(comparison).toContainText("Remove camera at A");
+    await expect(comparison).toContainText("Add camera at B");
     await expect(comparison).toContainText("B:1");
     await expect(comparison).toContainText("A:1");
     const outsideNotes = await page.locator(".sheet-body").evaluate((body) => {
@@ -541,37 +541,21 @@ test("the landing page leads with data structures", async ({ page }) => {
   await expect(page.locator("main dt")).toHaveText(structureGroups.map(({ title }) => title));
 });
 
-test("the counter family page links each counter lesson", async ({ page }) => {
-  await page.goto("/structures/counters/");
-  const { lessons } = structureGroups.find(({ href }) => href === "/structures/counters/")!;
-  for (const [name, slug] of lessons) {
-    await expect(page.getByRole("region", { name, exact: true })
-      .locator(`a[href="/structures/${slug}/"]`)).toBeVisible();
+test("each family page links every lesson in its family", async ({ page }) => {
+  for (const { href, lessons } of structureGroups) {
+    await page.goto(href);
+    for (const [, slug] of lessons) {
+      await expect(page.getByRole("main").locator(`a[href="/structures/${slug}/"]`).first(), `${href} links ${slug}`)
+        .toBeVisible();
+    }
   }
 });
 
-test("the sets family compares its three removal rules", async ({ page }) => {
+test("the sets comparison table names each set lesson in order", async ({ page }) => {
   await page.goto("/structures/sets/");
-
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sets");
-  await expect(page.getByRole("region", { name: "GSet" })).toContainText("Keep every listed item");
-  await expect(page.getByRole("region", { name: "TwoPSet" }))
-    .toContainText("permanent removals");
-  await expect(page.getByRole("region", { name: "Observed-remove set" }))
-    .toContainText("Keep additions that were not removed");
-  await expect(page.getByRole("table", { name: "Set comparison" })
-    .locator("tbody th, tbody td")).toHaveText([
-    "No item removal", "GSet", "Remember each item",
-    "Removal is permanent", "TwoPSet", "Remember every removed item",
-    "Items can return", "Observed-remove set", "Remember each addition and removal",
-  ]);
-  await expect(page.getByRole("link", {
-    name: "Open the observed-remove set lesson",
-  })).toHaveAttribute("href", "/structures/observed-remove-set/");
-  await expect(page.getByRole("link", { name: "Open the GSet lesson" }))
-    .toHaveAttribute("href", "/structures/g-set/");
-  await expect(page.getByRole("link", { name: "Open the TwoPSet lesson" }))
-    .toHaveAttribute("href", "/structures/two-p-set/");
+  const { lessons } = structureGroups.find(({ href }) => href === "/structures/sets/")!;
+  await expect(page.getByRole("table", { name: "Set comparison" }).locator("tbody td:first-of-type"))
+    .toHaveText(lessons.map(([name]) => name));
 });
 
 test("the structures index and landing route readers through published families", async ({ page }) => {

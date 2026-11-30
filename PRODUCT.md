@@ -62,12 +62,12 @@ that family. Each implemented structure also has its own lesson page.
 
 The structure catalogue lists Counters, Sets, Registers, Maps, Sequences,
 and Coordination.
-A ranger sends Alice, Bob, and Carol along separate trails to survey
-beacons in their own field notebooks. Their story moves from a permanent record
-of every beacon observed, through an irreversible retirement, to a replacement
-beacon that needs a fresh identity. The lessons show each hiker's local members,
-addition records, and removal evidence before records merge. The ranger does
-not sequence these CRDT updates. The page compares Watershed's GSet, TwoPSet,
+Alice, Bob, and Carol hike separate trails and record wildlife cameras
+in their own field notebooks. Their story moves from a permanent record
+of every camera observed, through an irreversible retirement, to a replacement
+camera that needs a fresh identity. The lessons show each hiker's local members,
+addition records, and removal evidence before records merge. No ranger
+appears, because these CRDT updates need no sequencer. The page compares Watershed's GSet, TwoPSet,
 and observed-remove set through that progression. Each structure has a
 dedicated three-client lesson and focused demo. The observed-remove page also
 links to the deeper deterministic lab.

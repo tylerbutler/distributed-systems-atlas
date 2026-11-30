@@ -204,10 +204,10 @@ test("initial values are authored once with the package and shared without messa
   expect(register.current().replicas.map((replica) => replica.value)).toEqual([["seed"], ["seed"]]);
   expect(register.current().invariants.converged).toBe(true);
   expect(() => create("mv-register", ["A", "B"], ["one", "two"])).toThrow(/initial value/i);
-  const set = create("or-set", ["B", "A"], ["zebra", "beacon", "beacon"]);
-  expect(set.current().replicas.map((replica) => replica.value)).toEqual([["beacon", "zebra"], ["beacon", "zebra"]]);
+  const set = create("or-set", ["B", "A"], ["zebra", "camera", "camera"]);
+  expect(set.current().replicas.map((replica) => replica.value)).toEqual([["camera", "zebra"], ["camera", "zebra"]]);
   expect(set.current().messages).toEqual([]);
-  dispatch(set, { type: "remove", replica: "B", value: "beacon" });
+  dispatch(set, { type: "remove", replica: "B", value: "camera" });
   expect(dispatch(set, { type: "deliver", message: "m1:B:A" }).replicas.map((replica) => replica.value))
     .toEqual([["zebra"], ["zebra"]]);
 });

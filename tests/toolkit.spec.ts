@@ -23,10 +23,10 @@ test("toolkit kernels run in a browser without clocks, randomness, network, or t
       const blue = unwrap(write(unwrap(createMvRegister("B")), "blue"));
       const siblings = unwrap(merge(red.state, blue.operation));
       const green = unwrap(write(siblings, "green"));
-      const first = unwrap(add(unwrap(createOrSet("A")), "beacon"));
+      const first = unwrap(add(unwrap(createOrSet("A")), "camera"));
       const peer = unwrap(merge(unwrap(createOrSet("B")), first.operation));
-      const removal = unwrap(remove(first.state, "beacon"));
-      const concurrent = unwrap(add(peer, "beacon"));
+      const removal = unwrap(remove(first.state, "camera"));
+      const concurrent = unwrap(add(peer, "camera"));
       const set = unwrap(merge(unwrap(merge(concurrent.state, removal.operation)), first.operation));
       return {
         siblings: unwrap(inspect(siblings)).values,
@@ -43,6 +43,6 @@ test("toolkit kernels run in a browser without clocks, randomness, network, or t
     }
   });
   expect(result).toEqual({
-    siblings: ["blue", "red"], resolved: ["green"], set: ["beacon"], nodeGlobals: false,
+    siblings: ["blue", "red"], resolved: ["green"], set: ["camera"], nodeGlobals: false,
   });
 });

@@ -165,19 +165,19 @@ export const acceptanceFixtures = [
     id: "dots-concurrent-add-remove",
     topic: "Dots concurrent add/remove",
     actions: [
-      { id: "add-a", type: "add", input: { replica: "A", value: "beacon" } },
+      { id: "add-a", type: "add", input: { replica: "A", value: "camera" } },
       { id: "deliver-m1", type: "deliver", input: { message: "m1:A:B" } },
       { id: "partition", type: "partition", input: { left: "A", right: "B" } },
-      { id: "remove-a", type: "remove", input: { replica: "A", value: "beacon" } },
-      { id: "add-b", type: "add", input: { replica: "B", value: "beacon" } },
+      { id: "remove-a", type: "remove", input: { replica: "A", value: "camera" } },
+      { id: "add-b", type: "add", input: { replica: "B", value: "camera" } },
       { id: "heal", type: "heal", input: { left: "A", right: "B" } },
       { id: "deliver-m2", type: "deliver", input: { message: "m2:A:B" } },
       { id: "deliver-m3", type: "deliver", input: { message: "m3:B:A" } },
     ],
     expected: {
       visibleState: {
-        A: { values: ["beacon"], liveDots: ["B:1"] },
-        B: { values: ["beacon"], liveDots: ["B:1"] },
+        A: { values: ["camera"], liveDots: ["B:1"] },
+        B: { values: ["camera"], liveDots: ["B:1"] },
       },
       causalMetadata: {
         A: { context: { A: 1, B: 1 }, removedDots: ["A:1"] },
@@ -245,12 +245,12 @@ export const acceptanceFixtures = [
     id: "or-set-concurrent-add-remove-stale-replay",
     topic: "observed-remove set concurrent add/remove and stale replay",
     actions: [
-      { id: "add-a", type: "add", input: { replica: "A", value: "beacon", dot: "A:1" } },
+      { id: "add-a", type: "add", input: { replica: "A", value: "camera", dot: "A:1" } },
       { id: "copy-m1", type: "duplicate", input: { message: "m1:A:B", copy: "m1:A:B:copy1" } },
       { id: "deliver-m1", type: "deliver", input: { message: "m1:A:B" } },
       { id: "partition", type: "partition", input: { left: "A", right: "B" } },
-      { id: "remove-a", type: "remove", input: { replica: "A", value: "beacon", observed: ["A:1"] } },
-      { id: "add-b", type: "add", input: { replica: "B", value: "beacon", dot: "B:1" } },
+      { id: "remove-a", type: "remove", input: { replica: "A", value: "camera", observed: ["A:1"] } },
+      { id: "add-b", type: "add", input: { replica: "B", value: "camera", dot: "B:1" } },
       { id: "heal", type: "heal", input: { left: "A", right: "B" } },
       { id: "deliver-remove", type: "deliver", input: { message: "m2:A:B" } },
       { id: "deliver-add", type: "deliver", input: { message: "m3:B:A" } },
@@ -258,8 +258,8 @@ export const acceptanceFixtures = [
     ],
     expected: {
       visibleState: {
-        A: { values: ["beacon"], liveDots: ["B:1"] },
-        B: { values: ["beacon"], liveDots: ["B:1"] },
+        A: { values: ["camera"], liveDots: ["B:1"] },
+        B: { values: ["camera"], liveDots: ["B:1"] },
       },
       causalMetadata: {
         A: { context: { A: 1, B: 1 }, additions: ["A:1", "B:1"], removedDots: ["A:1"] },

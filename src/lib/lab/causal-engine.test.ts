@@ -20,19 +20,19 @@ describe("causal engine", () => {
       initialValues: [],
     });
 
-    engine.dispatch({ type: "add", replica: "A", value: "beacon" });
+    engine.dispatch({ type: "add", replica: "A", value: "camera" });
     engine.dispatch({ type: "deliver", message: "m1:A:B" });
     engine.dispatch({ type: "partition", left: "A", right: "B" });
-    engine.dispatch({ type: "remove", replica: "A", value: "beacon" });
-    engine.dispatch({ type: "add", replica: "B", value: "beacon" });
+    engine.dispatch({ type: "remove", replica: "A", value: "camera" });
+    engine.dispatch({ type: "add", replica: "B", value: "camera" });
     engine.dispatch({ type: "heal", left: "A", right: "B" });
     engine.dispatch({ type: "deliver", message: "m2:A:B" });
     const frame = engine.dispatch({ type: "deliver", message: "m3:B:A" });
 
     if ("message" in frame) throw new Error(frame.message);
     expect(frame.replicas.map((replica) => replica.value)).toEqual([
-      ["beacon"],
-      ["beacon"],
+      ["camera"],
+      ["camera"],
     ]);
     expect(frame.invariants.converged).toBe(true);
   });
@@ -43,7 +43,7 @@ describe("causal engine", () => {
       replicas: ["A", "B"],
       initialValues: [],
     });
-    engine.dispatch({ type: "add", replica: "A", value: "beacon" });
+    engine.dispatch({ type: "add", replica: "A", value: "camera" });
     engine.dispatch({ type: "partition", left: "A", right: "B" });
 
     const result = engine.dispatch({ type: "deliver", message: "m1:A:B" });
@@ -54,7 +54,7 @@ describe("causal engine", () => {
   });
 
   test("seeds sorted, shared initial dots without queued operations", () => {
-    const frame = createEngine(["B", "A"], ["zebra", "beacon", "beacon"]).current();
+    const frame = createEngine(["B", "A"], ["zebra", "camera", "camera"]).current();
     expect(frame.index).toBe(0);
     expect(frame.messages).toEqual([]);
     expect(frame.partitions).toEqual([]);
@@ -62,7 +62,7 @@ describe("causal engine", () => {
       ["A", "B"].map((id) => ({
         observation: "dots",
         id,
-        value: ["beacon", "zebra"],
+        value: ["camera", "zebra"],
         clock: { A: 2, B: 0 },
         dots: [
           { replica: "A", counter: 1 },
@@ -80,7 +80,7 @@ describe("causal engine", () => {
 
   test("numbers only local operations and queues targets in lexical order", () => {
     const engine = createEngine(["C", "B", "A"]);
-    const added = dispatch(engine, { type: "add", replica: "B", value: "beacon" });
+    const added = dispatch(engine, { type: "add", replica: "B", value: "camera" });
     expect(added.messages).toEqual([
       {
         id: "m1:B:A", from: "B", to: "A", kind: "delta",
@@ -96,7 +96,7 @@ describe("causal engine", () => {
     dispatch(engine, { type: "partition", left: "C", right: "B" });
     dispatch(engine, { type: "duplicate", message: "m1:B:A" });
     dispatch(engine, { type: "deliver", message: "m1:B:A" });
-    const removed = dispatch(engine, { type: "remove", replica: "B", value: "beacon" });
+    const removed = dispatch(engine, { type: "remove", replica: "B", value: "camera" });
     expect(removed.messages.map((message) => message.id)).toEqual([
       "m1:B:C", "m1:B:A:copy1", "m2:B:A", "m2:B:C",
     ]);
@@ -134,10 +134,10 @@ describe("causal engine", () => {
 
   test("an observed remove covers earlier additions even when their messages arrive last", () => {
     const engine = createEngine();
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
     dispatch(engine, { type: "deliver", message: "m2:A:B" });
-    dispatch(engine, { type: "remove", replica: "B", value: "beacon" });
+    dispatch(engine, { type: "remove", replica: "B", value: "camera" });
     dispatch(engine, { type: "deliver", message: "m3:B:A" });
     const frame = dispatch(engine, { type: "deliver", message: "m1:A:B" });
     for (const replica of frame.replicas) {
@@ -150,18 +150,18 @@ describe("causal engine", () => {
 
   test("carries causal dependencies across values and peers without removing a concurrent B addition", () => {
     const engine = createEngine(["A", "B", "C"]);
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
     dispatch(engine, { type: "add", replica: "A", value: "other" });
     dispatch(engine, { type: "deliver", message: "m2:A:C" });
-    dispatch(engine, { type: "remove", replica: "C", value: "beacon" });
-    dispatch(engine, { type: "add", replica: "B", value: "beacon" });
+    dispatch(engine, { type: "remove", replica: "C", value: "camera" });
+    dispatch(engine, { type: "add", replica: "B", value: "camera" });
     dispatch(engine, { type: "deliver", message: "m3:C:B" });
     dispatch(engine, { type: "deliver", message: "m3:C:A" });
     for (const message of engine.current().messages) {
       dispatch(engine, { type: "deliver", message: message.id });
     }
     for (const replica of engine.current().replicas) {
-      expect(replica.value).toEqual(["beacon", "other"]);
+      expect(replica.value).toEqual(["camera", "other"]);
       expect(replica.dots).toEqual([
         { replica: "A", counter: 2 }, { replica: "B", counter: 1 },
       ]);
@@ -171,8 +171,8 @@ describe("causal engine", () => {
 
   test("an unrelated later addition carries observed removal knowledge to a third peer", () => {
     const engine = createEngine(["A", "B", "C"]);
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
-    dispatch(engine, { type: "remove", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
+    dispatch(engine, { type: "remove", replica: "A", value: "camera" });
     dispatch(engine, { type: "deliver", message: "m2:A:B" });
     dispatch(engine, { type: "add", replica: "B", value: "other" });
     dispatch(engine, { type: "deliver", message: "m3:B:C" });
@@ -183,9 +183,9 @@ describe("causal engine", () => {
 
   test("never resurrects a removed dot when removal arrives before the add", () => {
     const engine = createEngine();
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
     dispatch(engine, { type: "duplicate", message: "m1:A:B" });
-    dispatch(engine, { type: "remove", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "remove", replica: "A", value: "camera" });
     dispatch(engine, { type: "deliver", message: "m2:A:B" });
     dispatch(engine, { type: "deliver", message: "m1:A:B:copy1" });
     const frame = dispatch(engine, { type: "deliver", message: "m1:A:B" });
@@ -202,24 +202,24 @@ describe("causal engine", () => {
 
   test("removing an unobserved value does not remove a concurrent add", () => {
     const engine = createEngine();
-    dispatch(engine, { type: "remove", replica: "A", value: "beacon" });
-    dispatch(engine, { type: "add", replica: "B", value: "beacon" });
+    dispatch(engine, { type: "remove", replica: "A", value: "camera" });
+    dispatch(engine, { type: "add", replica: "B", value: "camera" });
     dispatch(engine, { type: "deliver", message: "m2:B:A" });
     const frame = dispatch(engine, { type: "deliver", message: "m1:A:B" });
-    expect(frame.replicas.map((replica) => replica.value)).toEqual([["beacon"], ["beacon"]]);
+    expect(frame.replicas.map((replica) => replica.value)).toEqual([["camera"], ["camera"]]);
     expect(frame.invariants.converged).toBe(true);
   });
 
   test("a re-add uses a fresh dot that survives old removal messages", () => {
     const engine = createEngine();
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
-    dispatch(engine, { type: "remove", replica: "A", value: "beacon" });
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
+    dispatch(engine, { type: "remove", replica: "A", value: "camera" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
     dispatch(engine, { type: "deliver", message: "m3:A:B" });
     dispatch(engine, { type: "deliver", message: "m2:A:B" });
     const frame = dispatch(engine, { type: "deliver", message: "m1:A:B" });
     for (const replica of frame.replicas) {
-      expect(replica.value).toEqual(["beacon"]);
+      expect(replica.value).toEqual(["camera"]);
       expect(replica.dots).toEqual([{ replica: "A", counter: 2 }]);
     }
     expect(frame.invariants.converged).toBe(true);
@@ -227,11 +227,11 @@ describe("causal engine", () => {
 
   test("removes every observed dot of only the selected value", () => {
     const engine = createEngine();
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
-    dispatch(engine, { type: "add", replica: "B", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
+    dispatch(engine, { type: "add", replica: "B", value: "camera" });
     dispatch(engine, { type: "add", replica: "A", value: "keep" });
     dispatch(engine, { type: "deliver", message: "m2:B:A" });
-    dispatch(engine, { type: "remove", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "remove", replica: "A", value: "camera" });
     for (const message of engine.current().messages) {
       dispatch(engine, { type: "deliver", message: message.id });
     }
@@ -245,7 +245,7 @@ describe("causal engine", () => {
 
   test("duplicates queued messages with monotonic suffixes and idempotent payloads", () => {
     const engine = createEngine();
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
     dispatch(engine, { type: "duplicate", message: "m1:A:B" });
     dispatch(engine, { type: "duplicate", message: "m1:A:B" });
     const copied = dispatch(engine, { type: "duplicate", message: "m1:A:B:copy1" });
@@ -274,7 +274,7 @@ describe("causal engine", () => {
 
   test("partitions are symmetric and healing unblocks only the selected link", () => {
     const engine = createEngine(["C", "A", "B"]);
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
     dispatch(engine, { type: "partition", left: "C", right: "A" });
     dispatch(engine, { type: "partition", left: "B", right: "A" });
     const partitioned = dispatch(engine, { type: "partition", left: "A", right: "B" });
@@ -292,14 +292,14 @@ describe("causal engine", () => {
     const delivered = dispatch(engine, action);
     expect(delivered.partitions).toEqual(["A:C"]);
     expect(delivered.messages.map((message) => message.id)).toEqual(["m1:A:C"]);
-    expect(delivered.replicas[1].value).toEqual(["beacon"]);
+    expect(delivered.replicas[1].value).toEqual(["camera"]);
     dispatch(engine, { type: "heal", left: "A", right: "B" });
     expect(engine.current().partitions).toEqual(["A:C"]);
   });
 
   test.each<LabAction>([
-    { type: "add", replica: "missing", value: "beacon" },
-    { type: "remove", replica: "missing", value: "beacon" },
+    { type: "add", replica: "missing", value: "camera" },
+    { type: "remove", replica: "missing", value: "camera" },
     { type: "deliver", message: "missing" },
     { type: "duplicate", message: "missing" },
     { type: "partition", left: "missing", right: "B" },
@@ -319,7 +319,7 @@ describe("causal engine", () => {
     expect(result.lastFrame).toBe(last);
     expect(engine.current()).toBe(last);
     expect(engine.history()).toBe(history);
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
     const frame = dispatch(engine, { type: "duplicate", message: "m1:A:B" });
     expect(frame.messages.map((message) => message.id)).toEqual(["m1:A:B", "m1:A:B:copy1"]);
   });
@@ -347,8 +347,8 @@ describe("causal engine", () => {
 
   test("does not equate matching values with convergence while deltas remain", () => {
     const engine = createEngine();
-    dispatch(engine, { type: "add", replica: "A", value: "beacon" });
-    const concurrent = dispatch(engine, { type: "add", replica: "B", value: "beacon" });
+    dispatch(engine, { type: "add", replica: "A", value: "camera" });
+    const concurrent = dispatch(engine, { type: "add", replica: "B", value: "camera" });
     expect(concurrent.replicas[0].value).toEqual(concurrent.replicas[1].value);
     expect(concurrent.invariants.converged).toBe(false);
     dispatch(engine, { type: "deliver", message: "m1:A:B" });
@@ -363,12 +363,12 @@ describe("causal engine", () => {
     const engine = createEngine();
     const initialHistory = engine.history();
     const actions: LabAction[] = [
-      { type: "add", replica: "A", value: "beacon" },
+      { type: "add", replica: "A", value: "camera" },
       { type: "duplicate", message: "m1:A:B" },
       { type: "partition", left: "A", right: "B" },
       { type: "heal", left: "B", right: "A" },
       { type: "deliver", message: "m1:A:B" },
-      { type: "remove", replica: "B", value: "beacon" },
+      { type: "remove", replica: "B", value: "camera" },
     ];
     const snapshots: string[] = [JSON.stringify(engine.current())];
     for (const [index, action] of actions.entries()) {
@@ -403,7 +403,7 @@ describe("causal engine", () => {
     config.initialValues.push("not-a-seed");
     config.id = "changed";
     const actions: LabAction[] = [
-      { type: "add", replica: "A", value: "beacon" },
+      { type: "add", replica: "A", value: "camera" },
       { type: "duplicate", message: "m1:A:B" },
       { type: "remove", replica: "B", value: "seed" },
       { type: "partition", left: "A", right: "B" },
@@ -423,12 +423,12 @@ describe("causal engine", () => {
   });
 
   test("replays identical traces independent of input array order", () => {
-    const left = createEngine(["C", "B", "A"], ["zebra", "beacon"]);
-    const right = createEngine(["A", "B", "C"], ["beacon", "zebra"]);
+    const left = createEngine(["C", "B", "A"], ["zebra", "camera"]);
+    const right = createEngine(["A", "B", "C"], ["camera", "zebra"]);
     const actions: LabAction[] = [
       { type: "add", replica: "C", value: "new" },
       { type: "duplicate", message: "m1:C:A" },
-      { type: "remove", replica: "B", value: "beacon" },
+      { type: "remove", replica: "B", value: "camera" },
       { type: "partition", left: "C", right: "B" },
       { type: "deliver", message: "m2:B:C" },
       { type: "heal", left: "B", right: "C" },

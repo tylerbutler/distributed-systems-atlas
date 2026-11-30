@@ -1,13 +1,13 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const labs = [
-  { route: "dots-and-causal-context", edit: "Add beacon at A", queue: "Add beacon at A" },
+  { route: "dots-and-causal-context", edit: "Add camera at A", queue: "Add camera at A" },
   { route: "local-history", edit: "Local event at A", queue: "Send from A to B" },
   { route: "partial-order", edit: "Local event at A", queue: "Send from A to B" },
   { route: "lamport-clocks", edit: "Local event at A", queue: "Send from A to B" },
   { route: "vector-clocks", edit: "Local event at A", queue: "Send from A to B" },
   { route: "multi-value-registers", edit: "Write red at A", queue: "Write red at A" },
-  { route: "observed-remove-sets", edit: "Add beacon at A", queue: "Add beacon at A" },
+  { route: "observed-remove-sets", edit: "Add camera at A", queue: "Add camera at A" },
 ] as const;
 
 test("station identity and causal state do not rely on color", async ({ page }) => {
@@ -29,8 +29,8 @@ test("station identity and causal state do not rely on color", async ({ page }) 
     else expect(mark.transform).not.toBe("none");
   }
   await expect(lab.getByText("circle station")).toHaveCount(0);
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
-  await lab.getByRole("button", { name: "Add beacon at B", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at B", exact: true }).click();
   await expect(lab.getByRole("region", { name: "Vector comparison" })).toContainText("A and B are concurrent");
   await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: no");
   await lab.getByRole("button", { name: "Partition A and B", exact: true }).click();
@@ -51,8 +51,8 @@ for (const width of [390, 1440]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/atlas/dots-and-causal-context/");
     const lab = page.getByTestId("causal-lab");
-    await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
-    await lab.getByRole("button", { name: "Add beacon at B", exact: true }).click();
+    await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
+    await lab.getByRole("button", { name: "Add camera at B", exact: true }).click();
     const stops = lab.locator("button:enabled:visible, summary:visible");
     const sections: string[] = [];
     await stops.first().focus();
@@ -91,8 +91,8 @@ test("replicas and messages do not rely on color alone", async ({ page }) => {
     await expect(lab.getByRole("region", { name: `Replica ${id}`, exact: true })
       .getByRole("heading", { name: `Replica ${id}`, exact: true })).toBeVisible();
   }
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
-  await lab.getByRole("button", { name: "Add beacon at B", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at B", exact: true }).click();
   const messages = lab.getByRole("list", { name: "Messages in flight", exact: true });
   await expect(messages.getByRole("listitem")).toHaveCount(2);
   for (const [index, from, to] of [[0, "A", "B"], [1, "B", "A"]] as const) {
@@ -166,7 +166,7 @@ async function tabTo(page: Page, target: Locator): Promise<void> {
 test("history delivery descriptions explain the return-to-latest restriction", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Partition A and B", exact: true }).click();
   await lab.getByRole("button", { name: "Heal A and B", exact: true }).click();
   const deliver = lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true });
@@ -183,7 +183,7 @@ test("history delivery descriptions explain the return-to-latest restriction", a
 
 test("lab controls work by keyboard and keep focus through updates", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
-  const add = page.getByRole("button", { name: "Add beacon at A", exact: true });
+  const add = page.getByRole("button", { name: "Add camera at A", exact: true });
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
@@ -196,7 +196,7 @@ test("lab controls work by keyboard and keep focus through updates", async ({ pa
   await expect(add).toHaveCSS("outline-style", "solid");
   await expect(add).toHaveCSS("outline-width", "3px");
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Remove beacon at A", exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Remove camera at A", exact: true })).toBeFocused();
   await page.keyboard.press("Space");
   await expect(page.getByRole("status")).toContainText("Removed 1 observed dots");
   const deliver = page.getByRole("button", { name: "Deliver m1 from A to B", exact: true });
@@ -337,7 +337,7 @@ for (const lesson of labs.filter(({ route }) => route !== "dots-and-causal-conte
 test("replicas reflow without overflow and message paths do not depend on color", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   const path = lab.locator(".lab-message");
   await expect(path).toHaveCSS("border-top-style", "solid");
   await lab.getByRole("button", { name: "Partition A and B", exact: true }).click();

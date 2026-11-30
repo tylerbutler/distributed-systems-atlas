@@ -39,7 +39,7 @@ describe("generalized observation and presentation contract", () => {
       { value: "red", version: { A: 1 } }, { value: "red", version: { B: 1 } },
     ], context: { A: 1, B: 1 } },
     { observation: "or-set", members: [
-      { value: "beacon", dots: [{ replica: "B", counter: 1 }], removed: [{ replica: "A", counter: 1 }] },
+      { value: "camera", dots: [{ replica: "B", counter: 1 }], removed: [{ replica: "A", counter: 1 }] },
     ], context: { A: 1, B: 1 } },
   ])("presents and freezes $observation without fabricated Dots fields", (observation) => {
     const input = frame(observation);
@@ -88,12 +88,12 @@ describe("generalized observation and presentation contract", () => {
   test("retains per-member live and removed dots in replica and message fields", () => {
     const view = presentFrame(frame({
       observation: "or-set",
-      members: [{ value: "beacon", dots: [{ replica: "B", counter: 1 }], removed: [{ replica: "A", counter: 1 }] }],
+      members: [{ value: "camera", dots: [{ replica: "B", counter: 1 }], removed: [{ replica: "A", counter: 1 }] }],
       context: { B: 1, A: 1 },
     }), [], presentation);
     const metadata = [
-      { label: "Set membership", value: "beacon [B:1]" },
-      { label: "Removed dots", value: "beacon [A:1]" },
+      { label: "Set membership", value: "camera [B:1]" },
+      { label: "Removed dots", value: "camera [A:1]" },
       { label: "Causal context", value: "A:1, B:1" },
     ];
     expect(view.replicas[0].details.slice(1)).toEqual(metadata);
@@ -121,7 +121,7 @@ describe("engine registry", () => {
     const scenario = scenarioById("dots-concurrent-add-remove");
     expect(scenario.kind).toBe("dots");
     const engine = createEngine(scenario);
-    const action: LabAction = { type: "add", replica: "A", value: "beacon" };
+    const action: LabAction = { type: "add", replica: "A", value: "camera" };
     const result = engine.dispatch(action);
     expect(result).toHaveProperty("action", action);
     expect(engine.current().replicas[0]).toHaveProperty("observation", "dots");
@@ -129,7 +129,7 @@ describe("engine registry", () => {
     expect(Object.isFrozen(action)).toBe(false);
     expect(engine.current().action).not.toBe(action);
     Reflect.set(action, "value", "changed");
-    expect(engine.current().action).toEqual({ type: "add", replica: "A", value: "beacon" });
+    expect(engine.current().action).toEqual({ type: "add", replica: "A", value: "camera" });
   });
 
   test.each(["mv-register", "or-set"] as const)("creates a distinct %s engine", (kind) => {

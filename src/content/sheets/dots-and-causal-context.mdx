@@ -32,12 +32,12 @@ import VectorComparison from "../../components/VectorComparison.astro";
 
 ## One event needs one name
 
-Two stations keep a set of signals to watch. Station A adds `beacon`. Station B
-receives that update, so both stations list the same signal. Then the link
-breaks. A removes `beacon` while B adds it again, without hearing about A's
-removal. Once messages can pass between them, should the signal stay in the set?
+Two stations keep a set of cameras to watch. Station A adds `camera`. Station B
+receives that update, so both stations list the same camera. Then the link
+breaks. A removes `camera` while B adds it again, without hearing about A's
+removal. Once messages can pass between them, should the camera stay in the set?
 
-You can't answer from the word `beacon`. Both additions use it. Nor can you ask
+You can't answer from the word `camera`. Both additions use it. Nor can you ask
 which station clicked last: the stations have no shared clock, and the network
 can delay either message. Even perfect wall-clock readings wouldn't tell you
 whether A had seen B's addition before removing the signal.
@@ -166,10 +166,10 @@ Use this order to reproduce the concurrent add/remove case:
 
 ### Reproduce the concurrent add and remove
 
-1. Choose **Add beacon at A**, then **Deliver m1 from A to B**. Let B observe
+1. Choose **Add camera at A**, then **Deliver m1 from A to B**. Let B observe
    A's addition before you interrupt communication.
-2. Choose **Partition A and B**. Then choose **Remove beacon at A** and
-   **Add beacon at B**. Don't deliver either queued update.
+2. Choose **Partition A and B**. Then choose **Remove camera at A** and
+   **Add camera at B**. Don't deliver either queued update.
 3. Choose **Heal A and B**. Inspect the replicas and the queued messages
    before doing anything else. Healing permits delivery; it doesn't deliver.
 4. Choose **Deliver m2 from A to B**, then **Deliver m3 from B to A**.
@@ -199,12 +199,12 @@ state; the controls require JavaScript.
 ## Remove only what you saw
 
 After you complete both final deliveries in the guided run, each replica shows
-`beacon` with the concurrent dot `B:1` still live. The removed addition is
+`camera` with the concurrent dot `B:1` still live. The removed addition is
 `A:1`. Both replicas retain knowledge of both additions, even though only one
 contributes to visible membership.
 
 A had seen `A:1` but had received no message about B's new addition, `B:1`.
-A's removal targets only dots for `beacon` in A's observed context. When B
+A's removal targets only dots for `camera` in A's observed context. When B
 receives that removal, `B:1` remains live.
 Delivering B's addition at A gives A the surviving dot too.
 
@@ -221,7 +221,7 @@ new dot; after delivery of the addition to A, both replicas agree. Restoring a
 link isn't evidence of convergence.
 
 Change the observations and you change what removal can do. If A receives B's
-addition before removing `beacon`, A can remove both dots. If B receives A's
+addition before removing `camera`, A can remove both dots. If B receives A's
 removal and then adds the value, B's re-add is causally later, not concurrent.
 Its fresh dot survives that earlier removal, but calling the sequence
 concurrent would teach the wrong reason.
@@ -237,7 +237,7 @@ also compares that metadata and requires an empty message queue.
 
 **Warning:** Discarding event identity changes what a remove can mean.
 
-Keep **Add beacon at A**, **Remove beacon at A**, and **Add beacon at B**.
+Keep **Add camera at A**, **Remove camera at A**, and **Add camera at B**.
 Now discard the record of which addition the removal observed. Two tempting
 rules give different wrong answers:
 
@@ -245,19 +245,19 @@ rules give different wrong answers:
   <table>
     <thead><tr><th scope="col">Incorrect: delete by value</th><th scope="col">Incorrect: keep every add forever</th></tr></thead>
     <tbody><tr>
-      <td><p>After <strong>Add beacon at B</strong> creates <code>B:1</code>,
-      deliver the update from <strong>Remove beacon at A</strong> to B.
-      Deleting by the string <code>beacon</code> erases B's concurrent
+      <td><p>After <strong>Add camera at B</strong> creates <code>B:1</code>,
+      deliver the update from <strong>Remove camera at A</strong> to B.
+      Deleting by the string <code>camera</code> erases B's concurrent
       addition, even though A never observed it.</p></td>
-      <td><p><strong>Add beacon at A</strong> created <code>A:1</code>.
-      <strong>Remove beacon at A</strong> removed that observed addition.
+      <td><p><strong>Add camera at A</strong> created <code>A:1</code>.
+      <strong>Remove camera at A</strong> removed that observed addition.
       Unioning all additions without removal knowledge restores <code>A:1</code>
       from B's copy. No new add justifies its return.</p></td>
     </tr></tbody>
   </table>
   <figcaption>Both rules violate observed removal. Delete by value loses
   <code>B:1</code>; keeping every add resurrects <code>A:1</code>. Seeing
-  <code>beacon</code> at both stations does not show which mistake you made.</figcaption>
+  <code>camera</code> at both stations does not show which mistake you made.</figcaption>
 </figure>
 
 The correct model retains `B:1` and rejects the removed `A:1`. In the guided
@@ -265,9 +265,9 @@ run, the second rule's mistake might not be visible because the value remains:
 you need the live
 dots to distinguish a valid concurrent addition from a resurrected one.
 
-Retaining a permanent “beacon was deleted” flag avoids that resurrection at the
+Retaining a permanent “camera was deleted” flag avoids that resurrection at the
 cost of forbidding a legitimate re-add. Recording the removed dot instead lets
-you reject the old `A:1` and accept a fresh addition of `beacon`. The distinction
+you reject the old `A:1` and accept a fresh addition of `camera`. The distinction
 is between events, even when the value text doesn't change.
 
 The lab doesn't offer a broken-algorithm switch. You can test the delayed-message

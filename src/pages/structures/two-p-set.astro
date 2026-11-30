@@ -15,12 +15,12 @@ const tombstoneTerm = {
 
 <StructureLessonLayout
   title="TwoPSet"
-  description="Alice retires the old Eagle Creek beacon, but its permanent removal record blocks Bob's replacement."
+  description="Alice retires the old Eagle Creek camera, but its permanent removal record blocks Bob's replacement."
   articleClass="set-lesson"
   illustrationId="structures-two-p-set"
 >
     <Fragment slot="summary">
-      A GSet can record every beacon the hikers find, but it cannot remove
+      A GSet can record every camera the hikers find, but it cannot remove
       one. The hikers add a second GSet for permanent removals. Together,
       those two grow-only sets form a TwoPSet.
     </Fragment>
@@ -28,16 +28,16 @@ const tombstoneTerm = {
     <section aria-labelledby="notebook-setup-title">
       <h2 id="notebook-setup-title">Each hiker carries the same two-page notebook</h2>
       <p>
-        Each page is a separate GSet. The additions page records every beacon
+        Each page is a separate GSet. The additions page records every camera
         name a hiker has received. The removals page records every name that a
         hiker knows is permanently retired. Both pages only grow, and the
         hikers merge each page by union.
       </p>
       <p>
-        Before the ranger sends them out again, Alice's Eagle Creek report has
+        Before they set out again, Alice's Eagle Creek report has
         reached all three hikers. Alice, Bob, and Carol each have{" "}
         <code>Eagle Creek</code> on the additions page and an empty removals
-        page, so all three still show the beacon on their visible lists.
+        page, so all three still show the camera on their visible lists.
       </p>
     </section>
 
@@ -52,10 +52,10 @@ const tombstoneTerm = {
       cost="Retain additions and permanent removal records"
     />
 
-    <section aria-labelledby="retire-beacon-title">
-      <h2 id="retire-beacon-title">Alice and Bob write on different pages</h2>
+    <section aria-labelledby="retire-camera-title">
+      <h2 id="retire-camera-title">Alice and Bob write on different pages</h2>
       <p>
-        Alice finds that the old Eagle Creek beacon is gone, so she writes
+        Alice finds that the old Eagle Creek camera is gone, so she writes
         <code>Eagle Creek</code> on her removals page. Bob has not received
         Alice's record. He finds a replacement with the same name and writes
         <code>Eagle Creek</code> on his additions page, where the name is
@@ -64,7 +64,7 @@ const tombstoneTerm = {
       <p>
         That retained removal record is a{" "}
         <dfn><a href="/glossary/#tombstone">tombstone</a></dfn>. It prevents a
-        delayed or repeated addition record from making the retired beacon
+        delayed or repeated addition record from making the retired camera
         visible again.
       </p>
       <TermCallout {...tombstoneTerm} />
@@ -175,11 +175,11 @@ const tombstoneTerm = {
     <section aria-labelledby="replacement-title">
       <h2 id="replacement-title">The replacement cannot return</h2>
       <p>
-        The name means <strong>two-phase set</strong>. Each beacon name can
+        The name means <strong>two-phase set</strong>. Each camera name can
         move from never added, to present, to permanently removed. A TwoPSet
         cannot distinguish two installations that use the same name. The next
         set gives every addition its own identity, so Alice can remove the old
-        beacon while Bob's replacement survives.
+        camera while Bob's replacement survives.
       </p>
     </section>
 

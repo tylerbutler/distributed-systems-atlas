@@ -11,8 +11,8 @@ const specimens: Array<{ record: Observation; label: string; value: string }> = 
     { value: "red", version: { A: 1 } }, { value: "red", version: { B: 1 } },
   ], context: { A: 1, B: 1 } }, label: "Register siblings", value: "red [A:1]; red [B:1]" },
   { record: { observation: "or-set", members: [
-    { value: "beacon", dots: [{ replica: "B", counter: 1 }], removed: [{ replica: "A", counter: 1 }] },
-  ], context: { A: 1, B: 1 } }, label: "Set membership", value: "beacon [B:1]" },
+    { value: "camera", dots: [{ replica: "B", counter: 1 }], removed: [{ replica: "A", counter: 1 }] },
+  ], context: { A: 1, B: 1 } }, label: "Set membership", value: "camera [B:1]" },
 ];
 
 for (const { record, label, value } of specimens) {
@@ -37,7 +37,7 @@ for (const { record, label, value } of specimens) {
       const action: LabAction = observation.observation === "mv-register"
         ? { type: "write", replica: "A", value: "green" }
         : observation.observation === "or-set"
-          ? { type: "add", replica: "A", value: "beacon" }
+          ? { type: "add", replica: "A", value: "camera" }
           : { type: "local-event", replica: "A" };
       const presentation: LabPresentation = {
         title: "Specimen lab", instructions: "Inspect algorithm metadata.",

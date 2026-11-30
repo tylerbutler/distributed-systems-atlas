@@ -7,7 +7,7 @@ test("guided run leads to the completed observation and keeps evidence optional 
   const lab = page.getByTestId("causal-lab");
   const guide = lab.getByRole("region", { name: "Guided run" });
   await expect(guide).toContainText("Step 1 of 8");
-  await expect(guide.getByRole("button", { name: "Next: Add beacon at A", exact: true })).toBeVisible();
+  await expect(guide.getByRole("button", { name: "Next: Add camera at A", exact: true })).toBeVisible();
   await expect(lab.locator(".lab-advanced")).not.toHaveAttribute("open", "");
   await expect(lab.getByRole("region", { name: "Trace navigation" })).toBeHidden();
   await expect(lab.getByRole("button", { name: "Reset lab", exact: true })).toBeVisible();
@@ -26,7 +26,7 @@ test("guided run leads to the completed observation and keeps evidence optional 
 test("one frame updates every observation view", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await expect(lab.getByRole("region", { name: "Replica A", exact: true })).toContainText("A:1");
   const queue = lab.getByRole("list", { name: "Messages in flight" });
   await expect(queue).toContainText("m1:A:B");
@@ -56,7 +56,7 @@ test("one frame updates every observation view", async ({ page }) => {
 test("selected message inspector preserves disclosure state after duplication", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   const select = lab.getByRole("button", { name: "Inspect m1:A:B", exact: true });
   const disclosure = lab.locator('details[data-inspector="message"]');
   const duplicate = lab.getByRole("button", { name: "Duplicate m1 from A to B", exact: true });
@@ -82,7 +82,7 @@ test("playback visits recorded frames only, pauses on manual actions, and resets
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
   for (let index = 0; index < 3; index++) {
-    await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+    await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   }
   await lab.getByRole("button", { name: "Frame 0: initial", exact: true }).click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -115,10 +115,10 @@ test("playback visits recorded frames only, pauses on manual actions, and resets
 test("control reasons, partition breaks, and message copies are visible without color", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await expect(lab.getByRole("button", { name: "Remove beacon at A", exact: true }))
-    .toHaveAccessibleDescription("No beacon is visible at this replica.");
-  await expect(lab.getByText("No beacon is visible at this replica.", { exact: true })).toHaveCount(2);
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await expect(lab.getByRole("button", { name: "Remove camera at A", exact: true }))
+    .toHaveAccessibleDescription("No camera is visible at this replica.");
+  await expect(lab.getByText("No camera is visible at this replica.", { exact: true })).toHaveCount(2);
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Duplicate m1 from A to B", exact: true }).click();
   const copy = lab.getByRole("list", { name: "Messages in flight" }).getByRole("listitem").nth(1);
   await expect(copy).toContainText("Copy · copy1");
@@ -134,7 +134,7 @@ test("signal motion is bounded and delivery commits every view together", async 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  for (const name of ["Add beacon at A", "Deliver m1 from A to B"]) {
+  for (const name of ["Add camera at A", "Deliver m1 from A to B"]) {
     const duration = await lab.getByRole("button", { name, exact: true }).evaluate((button: HTMLButtonElement) => {
       const lab = button.closest("causal-lab")!;
       button.click();
@@ -164,7 +164,7 @@ test("inspector interaction cannot unlock controls during a pending frame", asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).evaluate((button: HTMLButtonElement) => {
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).evaluate((button: HTMLButtonElement) => {
     const lab = button.closest("causal-lab")!;
     button.click();
     lab.getAnimations({ subtree: true }).forEach((animation) => animation.pause());
@@ -236,11 +236,11 @@ test("steps through concurrent add and remove", async ({ page }) => {
   const a = lab.getByRole("region", { name: "Replica A", exact: true });
   const b = lab.getByRole("region", { name: "Replica B", exact: true });
 
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true }).click();
   await lab.getByRole("button", { name: "Partition A and B", exact: true }).click();
-  await lab.getByRole("button", { name: "Remove beacon at A", exact: true }).click();
-  await lab.getByRole("button", { name: "Add beacon at B", exact: true }).click();
+  await lab.getByRole("button", { name: "Remove camera at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at B", exact: true }).click();
   await lab.getByRole("button", { name: "Heal A and B", exact: true }).click();
 
   // Heal restores the link; it does not deliver either queued delta.
@@ -253,7 +253,7 @@ test("steps through concurrent add and remove", async ({ page }) => {
   await lab.getByRole("button", { name: "Deliver m2 from A to B", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m3 from B to A", exact: true }).click();
   for (const replica of [a, b]) {
-    await expect(replica.getByText("beacon", { exact: true })).toBeVisible();
+    await expect(replica.getByText("camera", { exact: true })).toBeVisible();
     await expect(replica.getByText("B:1", { exact: true })).toBeVisible();
     await expect(replica.getByText("A:1, B:1", { exact: true })).toHaveCount(2);
   }
@@ -267,8 +267,8 @@ test("reordered additions cannot survive a causally later observed removal", asy
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
   for (const name of [
-    "Add beacon at A", "Add beacon at A", "Deliver m2 from A to B",
-    "Remove beacon at B", "Deliver m3 from B to A", "Deliver m1 from A to B",
+    "Add camera at A", "Add camera at A", "Deliver m2 from A to B",
+    "Remove camera at B", "Deliver m3 from B to A", "Deliver m1 from A to B",
   ]) {
     await lab.getByRole("button", { name, exact: true }).click();
   }
@@ -280,9 +280,9 @@ test("reordered additions cannot survive a causally later observed removal", asy
   }
   await expect(lab.getByRole("region", { name: "Queued messages" })).toContainText("No queued messages");
   await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: yes");
-  await lab.getByRole("button", { name: "Frame 2: add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Frame 2: add camera at A", exact: true }).click();
   await expect(lab.getByRole("region", { name: "Replica A", exact: true }).locator("dd")).toHaveText([
-    "beacon", "A:1, A:2", "A:2, B:0", "A:2, B:0",
+    "camera", "A:1, A:2", "A:2, B:0", "A:2, B:0",
   ]);
   await expect(lab.getByRole("region", { name: "Replica B", exact: true }).locator("dd")).toHaveText([
     "Empty set", "No live dots", "A:0, B:0", "A:0, B:0",
@@ -292,11 +292,11 @@ test("reordered additions cannot survive a causally later observed removal", asy
 test("does not describe a sequential re-add as concurrent", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true }).click();
-  await lab.getByRole("button", { name: "Remove beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Remove camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m2 from A to B", exact: true }).click();
-  await lab.getByRole("button", { name: "Add beacon at B", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at B", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m3 from B to A", exact: true }).click();
 
   await expect(lab.getByText("Converged: yes", { exact: true })).toBeVisible();
@@ -352,14 +352,14 @@ test("static initial state agrees with the live initial presentation", async ({ 
     await expect(fallback.getByRole("button")).toHaveCount(0);
     await expect(fallback.getByText(/controls need JavaScript/)).toBeVisible();
     await expect(live.getByText(/controls need JavaScript/)).toHaveCount(0);
-    const add = live.getByRole("button", { name: "Add beacon at A", exact: true });
+    const add = live.getByRole("button", { name: "Add camera at A", exact: true });
     await add.focus();
     await page.keyboard.press("Enter");
     await expect(add).toBeFocused();
     await expect(live.getByRole("status")).toContainText("A created dot A:1");
     await expect(live.getByRole("region", { name: "Vector comparison" })).toContainText("A is after B");
     await expect(live.getByRole("status")).toContainText("A is after B");
-    await live.getByRole("button", { name: "Add beacon at B", exact: true }).click();
+    await live.getByRole("button", { name: "Add camera at B", exact: true }).click();
     await expect(live.getByRole("region", { name: "Vector comparison" })).toContainText("A and B are concurrent");
     await live.getByRole("button", { name: "Back", exact: true }).click();
     await expect(live.getByRole("status")).toContainText("A is after B");
@@ -373,7 +373,7 @@ test("static initial state agrees with the live initial presentation", async ({ 
 test("duplicates and reorders queued messages, browses history, and resets", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Duplicate m1 from A to B", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m1 copy1 from A to B", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true }).click();
@@ -381,7 +381,7 @@ test("duplicates and reorders queued messages, browses history, and resets", asy
   await lab.getByRole("button", { name: "Back", exact: true }).click();
   await expect(lab.getByText("Frame 3 of 4", { exact: true })).toBeVisible();
   await expect(lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true })).toBeDisabled();
-  await expect(lab.getByRole("button", { name: "Add beacon at A", exact: true })).toBeDisabled();
+  await expect(lab.getByRole("button", { name: "Add camera at A", exact: true })).toBeDisabled();
   await expect(lab.getByRole("region", { name: "Trace navigation" })
     .getByText(/Return to the latest frame to change state/)).toBeVisible();
   await lab.getByRole("button", { name: "Forward", exact: true }).click();
@@ -390,14 +390,14 @@ test("duplicates and reorders queued messages, browses history, and resets", asy
   await expect(lab.getByText("Frame 0 of 0", { exact: true })).toBeVisible();
   await expect(lab.getByText("No events observed", { exact: true })).toHaveCount(2);
   await expect(lab.getByRole("navigation", { name: "Trace history" }).getByRole("listitem")).toHaveCount(1);
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await expect(lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true })).toBeEnabled();
 });
 
 test("engine error disables blocked delivery and preserves the last valid views", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Partition A and B", exact: true }).click();
   const deliver = lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true });
   await expect(deliver).toBeDisabled();
@@ -461,14 +461,14 @@ test("reports invalid and missing scenarios without a success-shaped fallback", 
 test("reconnecting the element retains its trace without duplicate handlers", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.evaluate((element) => {
     const parent = element.parentElement!;
     element.remove();
     parent.append(element);
   });
   await expect(lab.getByText("Frame 1 of 1", { exact: true })).toBeVisible();
-  await lab.getByRole("button", { name: "Add beacon at A", exact: true }).click();
+  await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await expect(lab.getByText("Frame 2 of 2", { exact: true })).toBeVisible();
   await expect(lab.getByRole("region", { name: "Replica A", exact: true }).getByText("A:1, A:2", { exact: true })).toBeVisible();
 });

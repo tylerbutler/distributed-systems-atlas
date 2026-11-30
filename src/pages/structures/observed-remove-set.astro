@@ -114,15 +114,15 @@ const notebookCheckpoints: Array<{
 
 <StructureLessonLayout
   title="Observed-remove set"
-  description="Alice removes an old beacon while Bob concurrently adds its replacement under a fresh identity."
+  description="Alice removes an old camera while Bob concurrently adds its replacement under a fresh identity."
   articleClass="set-lesson"
   illustrationId="structures-observed-remove-set"
 >
     <Fragment slot="summary">
-      Alice must remove the old Eagle Creek beacon while Bob reports its
+      Alice must remove the old Eagle Creek camera while Bob reports its
       replacement from another trail. Carol still has an older notebook and
-      may receive their records in either order. The ranger needs the
-      replacement to remain without restoring the old installation.
+      may receive their records in either order. All three notebooks must keep
+      the replacement without restoring the old camera.
     </Fragment>
 
     <StructureFacts
@@ -139,11 +139,11 @@ const notebookCheckpoints: Array<{
     <section aria-labelledby="identity-title">
       <h2 id="identity-title">A replacement needs a new identity</h2>
       <p>
-        Alice's original report gave the old beacon a{" "}
+        Alice's original report gave the old camera a{" "}
         <dfn><a href="/glossary/#dot">dot</a></dfn>: <code>A:1</code>. A dot
         combines the writer's replica ID with a local counter. After Alice
         observes that installation, her removal targets <code>A:1</code>. It
-        does not remove every future beacon called Eagle Creek.
+        does not remove every future camera called Eagle Creek.
       </p>
       <TermCallout
         term="dot"
@@ -171,7 +171,7 @@ const notebookCheckpoints: Array<{
         definition="A replicated set whose remove operation targets only addition dots observed by the removing replica."
       />
       <p>
-        Each additions-page row pairs a beacon name with its dot. Each
+        Each additions-page row pairs a camera name with its dot. Each
         removals-page row copies the same pair, so an old note cannot restore
         that installation. The notebook also keeps the highest dot counter seen.
         The counter is shared across the dots in this set, not restarted for
@@ -229,7 +229,7 @@ const notebookCheckpoints: Array<{
 
     <SetStructureDemo
       kind="or-set"
-      title="Keep the replacement, not the old beacon"
+      title="Keep the replacement, not the old camera"
       description="Alice removes the installation she observed while Bob concurrently installs a replacement under a fresh identity."
       rule="Remove observed dots; keep concurrent fresh dots."
       raceLabel="Race removal against replacement"
@@ -238,7 +238,7 @@ const notebookCheckpoints: Array<{
     <section aria-labelledby="add-wins-title">
       <h2 id="add-wins-title">The concurrent replacement wins</h2>
       <p>
-        Alice had not seen <code>B:2</code> when she removed the old beacon,
+        Alice had not seen <code>B:2</code> when she removed the old camera,
         so her removal applies only to <code>A:1</code>, the dot she had seen.
         Bob's concurrent addition survives. This is the set's add-wins rule.
       </p>
@@ -253,13 +253,13 @@ const notebookCheckpoints: Array<{
       </aside>
       <p>
         The visible value is still Eagle Creek, but the surviving
-        <code>B:2</code> dot identifies Bob's replacement, not the old beacon.
+        <code>B:2</code> dot identifies Bob's replacement, not the old camera.
       </p>
       <p>
         This OR-set keeps <code>A:1</code>'s removal record after the live dot
         disappears. The demo does not garbage-collect tombstones. If Alice
         discarded that record while an old note, snapshot, or returning replica
-        could reintroduce <code>A:1</code>, the old beacon could reappear.
+        could reintroduce <code>A:1</code>, the old camera could reappear.
         <a href="/atlas/dots-and-causal-context/#what-causal-metadata-costs">What causal metadata costs</a>
         {" "}explains the storage cost and what safe cleanup requires.
       </p>

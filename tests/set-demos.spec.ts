@@ -163,7 +163,7 @@ test("set lessons retain useful no-JavaScript states", async ({ browser }) => {
       await expect(page.getByRole("table", { name: notebookTable })).toBeVisible();
       const demo = page.getByTestId(testId);
       await expect(demo.locator("[data-client]")).toHaveCount(3);
-      await expect(demo.getByText("Visible beacon list")).toHaveCount(3);
+      await expect(demo.getByText("Visible camera list")).toHaveCount(3);
       await expect(demo.getByRole("region", { name: "Trail message relay" }))
         .toContainText("No ordering decision");
       await expect(demo.getByRole("button").first()).toBeDisabled();

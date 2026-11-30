@@ -18,9 +18,13 @@ import { structureComplexity } from "../../lib/learning-complexity";
       <p class="territory-label">Structure family</p>
       <h1>Sets</h1>
       <p>
-        A set is a collection of unique items. The main question is what should
-        happen after someone removes an item. Can it return later, or is the
-        removal permanent?
+        After the bird count, Alice, Bob, and Carol survey the wildlife
+        cameras along their trails. Each hiker lists the cameras they find and
+        shares the list later. Adding is easy. Removal is hard: if Alice erases
+        a camera from her notebook, the next note from a hiker who still lists
+        it puts the camera back. The three sets below answer that in three
+        steps: never remove, remove forever, or give each addition its own
+        identity so an item can return.
       </p>
       <LessonIllustration id="structures-sets" />
     </header>
@@ -82,7 +86,7 @@ import { structureComplexity } from "../../lib/learning-complexity";
           </ul>
         </div>
         <dl>
-          <div><dt>Updates</dt><dd>Add once, remove once</dd></div>
+          <div><dt>Updates</dt><dd>Add, then remove permanently</dd></div>
           <div><dt>How copies combine</dt><dd>Keep every addition and removal</dd></div>
           <div><dt>What it remembers</dt><dd>Items and permanent removals</dd></div>
         </dl>
@@ -138,19 +142,19 @@ import { structureComplexity } from "../../lib/learning-complexity";
         </thead>
         <tbody>
           <tr>
-            <th scope="row">No item removal</th>
+            <th scope="row">Items never leave</th>
             <td>GSet</td>
-            <td>Remember each item</td>
+            <td>Every item ever added</td>
           </tr>
           <tr>
             <th scope="row">Removal is permanent</th>
             <td>TwoPSet</td>
-            <td>Remember every removed item</td>
+            <td>Items and permanent removals</td>
           </tr>
           <tr>
             <th scope="row">Items can return</th>
             <td>Observed-remove set</td>
-            <td>Remember each addition and removal</td>
+            <td>Each addition and known removals</td>
           </tr>
         </tbody>
       </table>

@@ -37,7 +37,7 @@ export const policyExamples = {
     input: "Save Alice's original Eagle Creek addition. Remove that observed addition everywhere, then replay exactly the saved note.",
     left: "Toy model: discard removal evidence",
     right: "Observed-remove set",
-    lesson: "The membership-only toy resurrects the old beacon. Retained causal context keeps the original addition removed.",
+    lesson: "The membership-only toy resurrects the old camera. Retained causal context keeps the original addition removed.",
     actions: ["Remove the observed addition", "Replay the saved addition"],
   },
 } as const;
