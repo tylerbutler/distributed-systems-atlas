@@ -5,36 +5,14 @@ import StructureKindTag from "../../components/StructureKindTag.astro";
 
 const models = [
   {
-    kind: "DDS" as const,
-    name: "Distributed data structure",
-    glossary: "/glossary/#dds",
-    summary: "Put every accepted change in one shared order.",
-    body: [
-      "A DDS sends changes through one service. The service numbers them, and every connected copy applies the same numbered list to its confirmed state.",
-      "SharedCounter, SharedMap, and SharedDirectory show an author's change locally before it has a number. The service later confirms or reconciles that change.",
-      "Claims, RegisterMap, and FifoWorkQueue wait for a number before they change their readable state. TaskManager tracks a pending volunteer locally but waits for sequencing to assign the task. PactMap waits for sequencing to show a pending proposal, then for the required sign-offs before anyone can read the new value.",
-      "Each structure still needs a rule for the numbered list. A map may keep the last numbered value, while a claim may keep the first accepted owner.",
-    ],
-    tradeoff: "The rule is often simple, but the shared ordering service must be available.",
-    members: [
-      ["SharedCounter", "/structures/shared-counter/"],
-      ["RegisterMap", "/structures/register-map/"],
-      ["SharedMap", "/structures/shared-map/"],
-      ["SharedDirectory", "/structures/shared-directory/"],
-      ["Claims", "/structures/claims/"],
-      ["FifoWorkQueue", "/structures/fifo-work-queue/"],
-      ["TaskManager", "/structures/task-manager/"],
-      ["PactMap", "/structures/pact-map/"],
-    ],
-  },
-  {
     kind: "CRDT" as const,
     name: "Conflict-free replicated data type",
     glossary: "/glossary/#crdt",
     summary: "Combine changes without depending on one shared order.",
     body: [
       "A CRDT gives each copy enough information to combine work safely. Changes can arrive late, out of order, or more than once and still produce the same result.",
-      "Each CRDT has its own combine rule. Counters keep the highest known counts, sets keep addition and removal evidence, and registers compare times or preserve competing answers.",
+      "Each CRDT has its own combine rule. Counters keep the highest known counts, sets keep addition and removal evidence, registers compare times or keep competing answers, and sequences give each item a stable identity.",
+      "In the lessons, the hikers exchange notes without a ranger station.",
     ],
     tradeoff: "It tolerates unreliable delivery, but may keep extra history to make that safe.",
     members: [
@@ -52,13 +30,35 @@ const models = [
     ],
   },
   {
+    kind: "DDS" as const,
+    name: "Distributed data structure",
+    glossary: "/glossary/#dds",
+    summary: "Put every accepted change in one shared order.",
+    body: [
+      "A DDS sends every change to a sequencer. The sequencer numbers the changes, and every connected copy applies them in that order. In the lessons, the ranger station is the sequencer.",
+      "Each structure still needs a rule for the numbered list. A map may keep the last numbered value, while a claim may keep the first accepted owner.",
+      "Some DDS structures show a change before the sequencer numbers it; others wait. “Before the sequencer replies” below compares them.",
+    ],
+    tradeoff: "The rule is often simple, but the sequencer must be available.",
+    members: [
+      ["SharedCounter", "/structures/shared-counter/"],
+      ["RegisterMap", "/structures/register-map/"],
+      ["SharedMap", "/structures/shared-map/"],
+      ["SharedDirectory", "/structures/shared-directory/"],
+      ["Claims", "/structures/claims/"],
+      ["FifoWorkQueue", "/structures/fifo-work-queue/"],
+      ["TaskManager", "/structures/task-manager/"],
+      ["PactMap", "/structures/pact-map/"],
+    ],
+  },
+  {
     kind: "OT" as const,
     name: "Operational transform",
     glossary: "/glossary/#operational-transform",
     summary: "Rewrite changes so they still make sense together.",
     body: [
-      "Operational transform, or OT, adjusts one change against another change made at the same time. If one person inserts text, another person's position can move before their change applies.",
-      "JsonOt uses this method for paths in a JSON document. RichTextOt uses it for text, formatting, and embedded content. Both show local edits before the sequencer confirms them.",
+      "OT adjusts one change against another change made at the same time. If Alice inserts text earlier in a line, Bob's insert position moves. OT shifts Bob's change to the new position before it applies.",
+      "JsonOt uses OT for paths in a JSON document. RichTextOt uses it for text, formatting, and embedded content. Both also need a sequencer, so every copy transforms changes in the same order.",
     ],
     tradeoff: "It needs shared order for agreement, recent operations for transforms, and a correct rule for each pair of change types.",
     members: [
@@ -71,39 +71,33 @@ const models = [
 const rows = [
   {
     label: "How copies agree",
-    dds: "Apply one numbered list",
     crdt: "Combine changes with a safe rule",
+    dds: "Apply one numbered list",
     ot: "Rewrite changes before applying them",
   },
   {
     label: "Needs shared order",
-    dds: "Yes",
     crdt: "No",
+    dds: "Yes",
     ot: "Yes",
   },
   {
     label: "Local change before shared order",
-    dds: "Depends on the structure",
     crdt: "Yes; no shared order needed",
+    dds: "Depends on the structure",
     ot: "Yes; the edit stays pending",
   },
   {
     label: "Late or repeated delivery",
-    dds: "The service orders and rejects repeats",
     crdt: "The combine rule handles it",
+    dds: "The sequencer numbers changes; copies reject repeated numbers",
     ot: "The client buffers and transforms changes",
   },
   {
     label: "Typical cost",
-    dds: "Depends on the structure",
     crdt: "Extra counts, identities, or removal history",
+    dds: "Little extra state; changes wait for the sequencer",
     ot: "Buffered edits and recent operations",
-  },
-  {
-    label: "Good fit",
-    dds: "One owner, queue, or server-ordered value",
-    crdt: "Offline work and unreliable delivery",
-    ot: "JSON, text, and formatting",
   },
 ];
 ---
@@ -119,9 +113,9 @@ const rows = [
       <h1>Three ways shared data can agree</h1>
       <p>
         When people change the same shared data at the same time, every copy
-        must reach the same result. The lessons cover three approaches: put changes
-        in one order, combine them with a safe rule, or rewrite them so they
-        still fit together.
+        must reach the same result. The lessons cover three approaches: combine
+        changes with a safe rule, put changes in one order, or rewrite changes
+        so they still fit together.
       </p>
     </header>
 
@@ -160,8 +154,8 @@ const rows = [
           <thead>
             <tr>
               <th scope="col"><span class="visually-hidden">Question</span></th>
-              <th scope="col">DDS</th>
               <th scope="col">CRDT</th>
+              <th scope="col">DDS</th>
               <th scope="col">OT</th>
             </tr>
           </thead>
@@ -169,8 +163,8 @@ const rows = [
             {rows.map((row) => (
               <tr>
                 <th scope="row">{row.label}</th>
-                <td>{row.dds}</td>
                 <td>{row.crdt}</td>
+                <td>{row.dds}</td>
                 <td>{row.ot}</td>
               </tr>
             ))}
@@ -182,52 +176,50 @@ const rows = [
     <section class="local-visibility" aria-labelledby="local-visibility-title">
       <h2 id="local-visibility-title">Before the sequencer replies</h2>
       <p>
-        Alice edits a shared report while Bob edits his copy. With{" "}
-        <a href="/structures/json-ot/">JsonOt</a> or{" "}
-        <a href="/structures/rich-text-ot/">RichTextOt</a>, each sees
-        their own edit when they submit it. Their clients send one operation
-        at a time and buffer further local edits until the ranger confirms
-        the operation on the wire.
+        A DDS or OT change is final only after the sequencer numbers it. Until
+        then, the author's copy holds it as pending. Structures differ in what
+        the author sees in the meantime.
       </p>
       <p>
-        When Bob's numbered edit reaches Alice, her client transforms the
-        incoming edit and her pending work so both fit the document. Her
-        provisional view can change as those edits combine. The ranger must
-        number Alice's operation before her client can confirm it as part of
-        the shared result. If the ranger stops replying, Alice still sees her
-        pending edit, but she cannot confirm it as shared.
+        With <a href="/structures/json-ot/">JsonOt</a> or{" "}
+        <a href="/structures/rich-text-ot/">RichTextOt</a>, Alice sees her
+        edit at once. Her client sends one edit at a time and holds later
+        edits until the sequencer numbers the first. When Bob's numbered edit
+        arrives, her client transforms it and her pending edits so both fit
+        the document. If the sequencer stops replying, Alice still sees her
+        pending edit, but it does not become shared.
       </p>
       <p>
-        DDSes make different choices about local visibility. SharedCounter,
-        SharedMap, and SharedDirectory show pending changes. Claims,
-        RegisterMap, and FifoWorkQueue wait for sequencing before
-        they change their readable state. TaskManager tracks a pending
-        volunteer but waits to assign a task; PactMap also waits for sign-off
-        before it exposes a new value.
+        SharedCounter, SharedMap, and SharedDirectory also show pending
+        changes. Claims, RegisterMap, and FifoWorkQueue wait for a number
+        before their readable state changes. TaskManager tracks a pending
+        volunteer but waits for a number to assign the task. PactMap waits for
+        a number to show a proposal, then for the required sign-offs before
+        anyone can read the new value.
       </p>
     </section>
 
     <section class="choice-guide" aria-labelledby="choice-title">
-      <h2 id="choice-title">A practical starting point</h2>
-      <p>
-        <a href="/atlas/multiplayer-rooms/">How multiplayer rooms work</a>
-        {" "}explains how a room service supports CRDT merging and DDS
-        sequencing without replacing each structure's rules.
-      </p>
+      <h2 id="choice-title">Which one to use</h2>
       <ol>
-        <li>
-          <strong>Use a DDS</strong> when one service already orders changes
-          and the rule needs one owner, one worker, or one winning value.
-        </li>
         <li>
           <strong>Use a CRDT</strong> when changes may happen offline or arrive
           late, out of order, or more than once.
+        </li>
+        <li>
+          <strong>Use a DDS</strong> when a sequencer already orders changes
+          and the rule needs one owner, one worker, or one winning value.
         </li>
         <li>
           <strong>Use OT</strong> when edits change positions inside JSON,
           text, or formatted content.
         </li>
       </ol>
+      <p>
+        <a href="/atlas/multiplayer-rooms/">How multiplayer rooms work</a>
+        {" "}explains how one room service supports both CRDT merging and DDS
+        sequencing.
+      </p>
     </section>
 
     <StructureNext />

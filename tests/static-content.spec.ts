@@ -601,13 +601,10 @@ test("the structures index and landing route readers through published families"
 test("the model comparison explains tags and links structure pages", async ({ page }) => {
   await page.goto("/structures/models/");
 
-  await expect(page.getByRole("heading", { level: 1 }))
-    .toHaveText("Three ways shared data can agree");
-  const comparison = page.getByRole("table");
-  await expect(comparison).toContainText("Apply one numbered list");
-  await expect(comparison).toContainText("Combine changes with a safe rule");
-  await expect(comparison).toContainText("Rewrite changes before applying them");
-  await expect(comparison).toContainText("Offline work and unreliable delivery");
+  const kinds = ["CRDT", "DDS", "OT"];
+  expect(await page.locator(".model-strip > article").evaluateAll((cards) => cards.map(({ id }) => id)))
+    .toEqual(kinds.map((kind) => kind.toLowerCase()));
+  await expect(page.getByRole("table").getByRole("columnheader")).toHaveText(["Question", ...kinds]);
 
   await page.goto("/structures/g-counter/");
   await expect(page.getByRole("link", { name: "Learn what CRDT means" }))

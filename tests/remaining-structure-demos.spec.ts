@@ -764,15 +764,10 @@ test("a direct claim shows the kernel winner instead of the scripted race result
 
 test("model and lesson prose distinguish local edits from sequenced outcomes", async ({ page }) => {
   await page.goto("/structures/models/");
-  const dds = page.locator("#dds");
-  await expect(dds).toContainText("SharedCounter, SharedMap, and SharedDirectory show an author's change locally before it has a number.");
-  await expect(dds).toContainText("Claims, RegisterMap, and FifoWorkQueue wait for a number");
-  await expect(dds).toContainText("TaskManager tracks a pending volunteer locally but waits for sequencing");
-  await expect(dds).toContainText("PactMap waits for sequencing to show a pending proposal");
-  await expect(page.locator("#ot")).toContainText("Both show local edits before the sequencer confirms them.");
-  await expect(page.getByRole("row", { name: /Local change before shared order/ })).toContainText("Yes; the edit stays pending");
-  await expect(page.getByRole("heading", { name: "Before the sequencer replies" })).toBeVisible();
-  await expect(page.locator(".local-visibility")).toContainText("Their clients send one operation at a time and buffer further local edits");
+  const visibility = page.locator(".local-visibility");
+  for (const name of await page.locator("#dds footer a, #ot footer a").allTextContents()) {
+    await expect(visibility).toContainText(name);
+  }
 
   for (const { id, localVisibility } of remainingStructures) {
     if (!localVisibility || id === "claims") continue;
