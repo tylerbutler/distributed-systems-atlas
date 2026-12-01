@@ -445,7 +445,7 @@ class SharedCounterDemoElement extends HTMLElement {
       replica.optimistic
         ? "Optimistic local view"
         : view.phase === "initial"
-          ? "Applied through baseline"
+          ? "Agreed count received"
           : `Applied through SN ${replica.lastAppliedSequence}`;
   }
 

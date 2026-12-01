@@ -6,7 +6,7 @@ test("the signed race receives sequence numbers and converges", async ({ page })
   const demo = page.getByTestId("shared-counter-demo");
   const totals = demo.locator("[data-shared-total]");
   const race = demo.getByRole("button", {
-    name: "Race Alice +3 and Bob -1",
+    name: "Send Alice +3 and Bob's correction together",
   });
 
   await expect(totals).toHaveText(["10", "10", "10"]);
@@ -79,33 +79,25 @@ test("SharedCounter content remains useful without JavaScript", async ({ browser
     await expect(page.getByRole("figure", {
       name: "A ranger numbers signed bird-count changes before broadcasting them",
     })).toBeVisible();
-    await expect(page.getByRole("heading", {
-      name: "The ranger opens a numbered log",
-    })).toBeVisible();
     await expect(page.getByLabel("Ranger's numbered SharedCounter ledger")
       .locator("tbody tr")).toHaveText([
       "SN 1Alice+3",
       "SN 2Bob-1",
     ]);
-    const rangerStory = page.locator('section[aria-labelledby="ranger-log-title"]');
-    await expect(rangerStory).toContainText(
-      "Carol misses SN 1, but then receives SN 2",
-    );
-    await expect(rangerStory).toContainText(
-      "asks the ranger to resend the missing ledger line",
-    );
+    for (const term of ["sequencer", "SharedCounter"]) {
+      await expect(page.getByLabel(`${term} definition`).getByRole("link", { name: term }))
+        .toHaveAttribute("href", `/glossary/#${term.toLowerCase()}`);
+    }
     await expect(page.getByLabel("Bird count as SharedCounter operations are sequenced")
       .locator("tbody tr")).toHaveText([
       "Agreed count101010",
       "Notes in transit13910",
       "SN 1 and SN 2 applied121212",
     ]);
-    await expect(page.getByRole("region", { name: "One number means one application" }))
-      .toContainText("ignore a number that has already been applied");
     const demo = page.getByTestId("shared-counter-demo");
     await expect(demo.locator("[data-shared-total]")).toHaveText(["10", "10", "10"]);
     await expect(demo.getByRole("button", {
-      name: "Race Alice +3 and Bob -1",
+      name: "Send Alice +3 and Bob's correction together",
     })).toBeDisabled();
   } finally {
     await context.close();

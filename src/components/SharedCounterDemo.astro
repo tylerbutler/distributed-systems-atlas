@@ -58,7 +58,7 @@ const { live = false } = Astro.props;
             <StationMark station={replica.id} size="lg" />
             <div>
               <h3>{sharedCounterUserName(replica.id)}</h3>
-              <p data-replica-state={replica.id}>Applied through baseline</p>
+              <p data-replica-state={replica.id}>Agreed count received</p>
             </div>
           </header>
           {live && <p class="replica-ownership" data-replica-ownership>Local copy in this browser</p>}
@@ -126,7 +126,7 @@ const { live = false } = Astro.props;
 
     <section class="shared-controls" aria-label="SharedCounter lesson controls">
       <button type="button" data-action="race" disabled>
-        Race Alice +3 and Bob -1
+        Send Alice +3 and Bob's correction together
       </button>
       <button type="button" data-action="reset" disabled>Reset</button>
       <p data-enhancement-note>

@@ -13,7 +13,7 @@ import {
 
 <StructureLessonLayout
   title="SharedCounter"
-  description="A ranger sequencer numbers signed bird-count changes and broadcasts each operation to Alice, Bob, and Carol."
+  description="The ranger station numbers each signed change to the bird count and sends it to Alice, Bob, and Carol."
   articleClass="structure-page"
   illustrationId="structures-shared-counter"
 >
@@ -35,11 +35,12 @@ import {
     />
 
     <section aria-labelledby="ranger-log-title">
-      <h2 id="ranger-log-title">The ranger opens a numbered log</h2>
+      <h2 id="ranger-log-title">The ranger numbers every change</h2>
       <p>
-        The hikers stop exchanging cumulative notebook pages. Each hiker now
-        sends a signed change to the ranger station. The ranger writes the
-        change on the next numbered line and sends a copy to all three hikers.
+        The hikers stop exchanging running counts. Each hiker now sends a
+        signed change, such as <code>+3</code> or <code>-1</code>, to the
+        ranger station. The ranger writes each change on the next numbered
+        line of a ledger, then sends a copy to all three hikers.
       </p>
       <p>
         That ranger is a{" "}
@@ -48,7 +49,10 @@ import {
       </p>
       <TermCallout {...sequencerTerm} />
       <p>
-        For Alice and Bob's race, the ranger's ledger has two lines:
+        The group starts from the agreed count of 10. Alice counts 3 new
+        birds, and Bob finds one duplicate sighting. They send <code>+3</code>
+        and <code>-1</code> before either sees the other's change. The
+        ranger's ledger gets two lines:
       </p>
       <table aria-label="Ranger's numbered SharedCounter ledger">
         <thead>
@@ -64,54 +68,8 @@ import {
         </tbody>
       </table>
       <p>
-        The ranger broadcasts each line after he writes it. Carol misses{" "}
-        <code>SN 1</code>, but then receives <code>SN 2</code>. Her notebook
-        shows a gap in the sequence, so she knows that a sequence number is
-        missing. She holds <code>SN 2</code> and asks the ranger to resend the
-        missing ledger line. She applies Alice's <code>+3</code> from{" "}
-        <code>SN 1</code>, then Bob's <code>-1</code> from <code>SN 2</code>.
-      </p>
-      <p>The sequencer has three jobs in this story:</p>
-      <ol>
-        <li><strong>Assign a number.</strong> Stamp each accepted operation with the next sequence number.</li>
-        <li><strong>Broadcast the operation.</strong> Send the same numbered stream to every replica.</li>
-        <li><strong>Support recovery.</strong> A runtime can store operations or summaries for replicas that reconnect later.</li>
-      </ol>
-      <p>
-        Carol can request <code>SN 1</code> only if the ranger or the runtime
-        retains the numbered operations. A production runtime can send a
-        current snapshot instead of replaying old ledger lines. The
-        single-browser demo delivers every numbered copy. In three-device
-        mode, the browser holds later operations and requests missing lines
-        from the stored log.
-      </p>
-    </section>
-
-    <CounterIllustration kind="shared-counter" />
-
-    <section aria-labelledby="delivery-title">
-      <h2 id="delivery-title">One number means one application</h2>
-      <p>
-        A sequence number does not force the network to deliver one copy.
-        The network can still deliver a numbered copy twice. The number gives each replica a
-        stable operation identity: apply a new number, and ignore a number that
-        has already been applied.
-      </p>
-      <p>
-        The numbers also show relative order. If <code>SN 2</code> appears
-        before <code>SN 1</code>, the replica can detect a gap instead of
-        losing an operation without warning. The sequence number exposes the
-        gap. Carol must ask the ranger to resend the missing operation, or
-        the runtime must supply a current snapshot.
-      </p>
-    </section>
-
-    <section aria-labelledby="shared-race-title">
-      <h2 id="shared-race-title">The ranger sequences two notes</h2>
-      <p>
-        The group starts from the agreed count of 10. Alice counts 3 new birds.
-        Bob finds one duplicate sighting. They send <code>+3</code> and
-        <code>-1</code> before either sees the other's change.
+        Each hiker shows their own change at once, then waits for the
+        numbered copies:
       </p>
       <table aria-label="Bird count as SharedCounter operations are sequenced">
         <thead>
@@ -137,15 +95,34 @@ import {
       <TermCallout {...sharedCounterTerm} />
     </section>
 
+    <CounterIllustration kind="shared-counter" />
+
+    <section aria-labelledby="delivery-title">
+      <h2 id="delivery-title">One number means one application</h2>
+      <p>
+        The trail can still deliver a numbered copy twice. The sequence number
+        gives each change a stable identity: a hiker applies a new number and
+        ignores a number they have already applied.
+      </p>
+      <p>
+        The numbers also expose gaps. Carol misses <code>SN 1</code> but
+        receives <code>SN 2</code>. She holds <code>SN 2</code>, asks the
+        ranger to resend <code>SN 1</code>, then applies Alice's
+        <code>+3</code> and Bob's <code>-1</code> in order. That works only
+        if the ranger or the runtime keeps the numbered changes. A production
+        runtime can send a current snapshot instead.
+      </p>
+    </section>
+
     <SharedCounterDemo />
 
     <section aria-labelledby="comparison-title">
-      <h2 id="comparison-title">The number moved; the safety mechanism changed</h2>
+      <h2 id="comparison-title">Same total, different safety mechanism</h2>
       <p>
-        All three counters have a value of 12, but they do not exchange the same
-        information. The G-counter sends cumulative positive components. The
-        PN-counter sends cumulative positive and negative components. The
-        SharedCounter sends signed operations with sequence numbers.
+        All three counters reach 12, but they share different information.
+        The G-counter shares each hiker's running count. The PN-counter shares
+        running counts on two pages. The SharedCounter sends signed changes
+        with sequence numbers.
       </p>
       <p>
         Signed addition gives the same final sum in either order. The sequencer
@@ -154,10 +131,20 @@ import {
         structures also use the shared order when operation order changes the
         result.
       </p>
+    </section>
+
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">The ranger station must be reachable</h2>
       <p>
         This design depends on the sequencer. If that service is unavailable,
         replicas can keep optimistic local work, but they cannot confirm a new
         shared order until sequencing resumes.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/g-set/">GSet</a>, starts a new problem: the
+        hikers keep a shared list of wildlife cameras, again without the
+        ranger.
       </p>
     </section>
 
@@ -172,8 +159,10 @@ import {
       <p>
         <strong>Implementation:</strong> The single-browser mode calls the API
         through the Gleam toolkit and connects three documents through{" "}
-        <dfn><a href="/glossary/#sluice">Sluice</a></dfn>. The real room calls the same
-        counter kernel through a typed toolkit boundary.{" "}
+        <dfn><a href="/glossary/#sluice">Sluice</a></dfn>, which plays the
+        ranger station. It delivers every numbered copy. The three-device room
+        calls the same counter kernel; each browser holds later operations
+        and requests missing lines from the stored log.{" "}
         <a href="/atlas/multiplayer-rooms/">How multiplayer rooms work</a>
         {" "}explains the shared connection service, sequencing, storage,
         and recovery.
