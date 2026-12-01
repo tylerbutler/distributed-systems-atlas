@@ -9,23 +9,23 @@ import "../../styles/set-lesson.css";
 
 <StructureLessonLayout
   title="RegisterMap"
-  description="The ranger stores several named station values and prevents stale reports from replacing accepted atomic values."
+  description="The ranger station numbers writes to several named lines and keeps stale reports from replacing an accepted value."
   articleClass="register-lesson"
   illustrationId="structures-register-map"
 >
     <Fragment slot="summary">
-      The ranger keeps a line for each station record: trail status, radio
-      channel, gate code, and more. Alice and Bob submit conflicting trail
-      reports without seeing each other. Carol updates the radio channel at
-      the same time. The ranger sequences all three writes without letting
-      the conflict on one line disturb the others.
+      The ranger station returns. Each notebook now holds several named
+      lines: trail status, radio channel, gate code. Alice and Bob submit
+      conflicting trail reports without seeing each other, while Carol
+      changes the radio channel. The ranger numbers all three writes, and the
+      conflict on one line does not disturb the others.
     </Fragment>
 
     <StructureFacts
       structure="RegisterMap"
       family="DDS"
       model="Sequenced map of named registers"
-      updates="Non-optimistic writes to named cells"
+      updates="Writes to named lines, shown after numbering"
       merge="Retain sequenced versions; read as atomic or latest."
       delivery="One server-ordered operation stream"
       bestFor="Named values where stale writers must not replace an accepted atomic value"
@@ -36,7 +36,7 @@ import "../../styles/set-lesson.css";
       <h2 id="use-title">One shared record, several independent lines</h2>
       <p>
         A <dfn><a href="/glossary/#registermap">RegisterMap</a></dfn>
-        {" "}stores a register under each key. A station application can keep
+        {" "}stores a register under each key. A trail application can keep
         <code>trail-status</code>, <code>radio-channel</code>, and
         <code>gate-code</code> in one structure while the kernel resolves
         writes for each key separately.
@@ -46,15 +46,19 @@ import "../../styles/set-lesson.css";
         This matters when a client can submit a write from an old view. A
         normal last-writer-wins map would let any later-sequenced write replace
         the earlier value. RegisterMap can retain that later write without
-        treating it as the atomic value. A reader can ask for the protected
-        atomic value or the most recently sequenced version.
+        treating it as the accepted answer. A reader can ask for one of two
+        values. The atomic value is the accepted answer: a write replaces it
+        only if its writer had seen it. The latest value is the most recently
+        numbered write.
       </p>
     </section>
 
     <section aria-labelledby="versions-title">
       <h2 id="versions-title">The sequence numbers record what a writer knew</h2>
       <p>
-        Each write carries a reference sequence number: the last accepted
+        Each write carries a{" "}
+        <dfn><a href="/glossary/#reference-sequence-number">reference sequence number</a></dfn>:
+        the last accepted
         sequence number that the writer had observed. The sequencer then gives
         the write its own sequence number. These two numbers let the kernel
         distinguish a newer informed write from a later-arriving stale write.
@@ -103,17 +107,15 @@ import "../../styles/set-lesson.css";
       title="Protect one line while another changes"
       description="Alice and Bob race stale trail reports while Carol updates radio-channel. Then Carol submits a caught-up trail-status write."
       rule="Atomic changes when a writer has seen its current winner; latest uses the greatest sequence number."
-      raceLabel="Sequence the three station writes"
+      raceLabel="Number the three writes"
     />
 
     <section aria-labelledby="choice-title">
       <h2 id="choice-title">The reader must choose a policy</h2>
       <p>
-        After the first three writes, an atomic read of
-        <code>trail-status</code> returns Alice's accepted value. A latest
-        read returns Bob's later stale report. Both policies return
-        <code>Channel 4</code> for <code>radio-channel</code>. Use the
-        caught-up-write control to let Carol replace the atomic trail status.
+        Which read to use depends on the application. An atomic read protects
+        an accepted answer from writers who never saw it. A latest read shows
+        the most recent report, even a stale one.
       </p>
       <p>
         RegisterMap is closest in shape to a map of registers, but its
@@ -131,10 +133,20 @@ import "../../styles/set-lesson.css";
           sequencer supplies a single global order.
         </p>
       </aside>
+    </section>
+
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">The ranger station must be reachable</h2>
       <p>
         This is a sequenced distributed data structure, not a CRDT. If the
         sequencer is unavailable, new writes cannot receive the ordering
         evidence that both read policies require.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/shared-map/">SharedMap</a>, keeps the ranger
+        station but uses one simple rule: the last numbered change to each
+        line wins.
       </p>
     </section>
 
@@ -146,9 +158,9 @@ import "../../styles/set-lesson.css";
         {" "}defines sequenced writes and atomic and latest read policies.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls the kernel through the Gleam toolkit
-        to write two keys, sequence three clients' operations, apply remote
-        changes, and inspect the atomic and latest trail-status versions.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit, which numbers the writes in place of
+        the ranger station.
       </p>
     </section>
 

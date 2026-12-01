@@ -22,7 +22,7 @@ for (const example of [
   {
     path: "/structures/register-map/",
     testId: "register-map-demo",
-    race: "Sequence the three station writes",
+    race: "Number the three writes",
     values: [
       ["radio-channel: Channel 4", "trail-status: Trail open"],
       ["radio-channel: Channel 4", "trail-status: Trail open"],
@@ -177,7 +177,7 @@ test("RegisterMap lets a caught-up write replace the atomic value", async ({ pag
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/structures/register-map/");
   const demo = page.getByTestId("register-map-demo");
-  await demo.getByRole("button", { name: "Sequence the three station writes" }).click();
+  await demo.getByRole("button", { name: "Number the three writes" }).click();
   const followUp = demo.getByRole("button", { name: "Submit Carol's caught-up write" });
   await expect(followUp).toBeEnabled();
   await followUp.click();
