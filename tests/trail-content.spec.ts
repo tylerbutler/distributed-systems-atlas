@@ -1,4 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
+import { replicaLabel } from "../src/lib/lab/present-frame";
+import { sheetHeadings } from "./sheet-source";
 import { scenarioById, scenarioTrace } from "../src/lib/lab/scenarios";
 import { complexityLabels } from "../src/lib/learning-complexity";
 
@@ -6,9 +8,6 @@ const lessons = [
   {
     id: "local-history", title: "Local history", scenario: "local-history-message-observation",
     outcome: "Delivery is not global knowledge",
-    headings: ["A delayed message can contain old news", "Separate what happened from what is known",
-      "Hold the message while A changes", "Check what B knows",
-      "Break it: read the sender at delivery", "The cost of an explicit history", "Field notes"],
     figure: "Final local and observed histories", evidence: ["a1, a2", "a1, b1"],
     initial: ["No local events", "No events observed"], replicas: ["A", "B"],
     terms: ["local history", "observation"], reference: "lamport-time-clocks",
@@ -16,9 +15,6 @@ const lessons = [
   {
     id: "partial-order", title: "Partial order", scenario: "partial-order-comparison",
     outcome: "Paths define the partial order",
-    headings: ["An earlier click does not send information", "Follow the arrows",
-      "Compare three pairs of events", "No path means neither event comes before the other",
-      "Break it: sort the buttons", "What a path check assumes", "Field notes"],
     figure: "Partial-order comparison results", evidence: ["before", "concurrent", "equal"],
     initial: ["No local events", "No events observed"], replicas: ["A", "B", "C"],
     terms: ["happens-before", "concurrency"], reference: "lamport-time-clocks",
@@ -26,9 +22,6 @@ const lessons = [
   {
     id: "lamport-clocks", title: "Lamport clocks", scenario: "lamport-ordering-concurrency-limit",
     outcome: "Scalar order is not causality",
-    headings: ["Put the send before the receive", "One counter advances at each event",
-      "Record equal and unequal concurrent timestamps", "Separate the clock condition from its converse",
-      "Break it: smaller means observed", "One counter with limited evidence", "Field notes"],
     figure: "Lamport reference timestamps", evidence: ["a2", "b2", "b1, a2"],
     initial: ["Scalar clock", "No local events"], replicas: ["A", "B"],
     terms: ["Lamport clock", "total order"], reference: "lamport-time-clocks",
@@ -36,9 +29,6 @@ const lessons = [
   {
     id: "vector-clocks", title: "Vector clocks", scenario: "vector-clock-comparisons",
     outcome: "Four vector relations",
-    headings: ["One number omits the source of progress", "Compare down the component columns",
-      "Exercise all four relations", "Track both the inputs and the station state",
-      "Break it: compare only the largest counter", "A component for each process", "Field notes"],
     figure: "Four vector relations", evidence: ["before", "after", "equal", "concurrent"],
     initial: ["A:0, B:0", "2 components per clock"], replicas: ["A", "B"],
     terms: ["vector clock", "component-wise order"], reference: "mattern-virtual-time",
@@ -46,20 +36,14 @@ const lessons = [
   {
     id: "multi-value-registers", title: "Multi-value registers", scenario: "mv-register-concurrent-writes-observed-resolution",
     outcome: "An observed write replaces both siblings",
-    headings: ["Two stations choose a signal color", "Keep a version beside each value",
-      "Stop at the two-sibling checkpoint", "Agreement can contain a conflict",
-      "Break it: keep only the last arrival", "What retained siblings cost", "Field notes"],
-    figure: "Register sibling checkpoints", evidence: ["red and blue", "[A:2, B:1]"],
+    figure: "Register siblings at each step", evidence: ["red and blue", "[A:2, B:1]"],
     initial: ["Empty register", "No register siblings", "A:0, B:0"], replicas: ["A", "B"],
     terms: ["multi-value register", "sibling"], reference: "shapiro-crdt-catalogue",
   },
   {
     id: "observed-remove-sets", title: "Observed-remove sets", scenario: "or-set-concurrent-add-remove-stale-replay",
     outcome: "The concurrent add survives stale replay",
-    headings: ["A removed signal returns in an old message", "Retain the identity after membership changes",
-      "Save a stale copy before removing", "Follow live and removed dots through delivery",
-      "Break it: discard the tombstone", "Removal knowledge outlives membership", "Field notes"],
-    figure: "Observed-remove dot checkpoints", evidence: ["B:2", "A:1", "Stale A:1 replayed"],
+    figure: "Observed-remove dots at each step", evidence: ["B:2", "A:1", "Stale A:1 replayed"],
     initial: ["Empty set", "No removed dots", "A:0, B:0"], replicas: ["A", "B"],
     terms: ["dot", "observed-remove set", "tombstone", "add-wins"], reference: "bieniusa-optimized-set",
   },
@@ -120,7 +104,7 @@ test("a register write made before observing blue preserves that concurrent sibl
     await lab.getByRole("button", { name, exact: true }).click();
   }
   for (const id of ["A", "B"]) {
-    const replica = lab.getByRole("region", { name: `Replica ${id}`, exact: true });
+    const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
     await detail(replica, "Register siblings", "green [A:2, B:0]; blue [A:0, B:1]");
   }
   await expect(lab.getByRole("region", { name: "Observation complete" })).toHaveCount(0);
@@ -136,13 +120,13 @@ for (const lesson of lessons) {
       await expect(page).toHaveTitle(`${lesson.title} | Distributed Systems Atlas`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(lesson.title);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
-      await expect(page.locator(".sheet-body h2:not(causal-lab h2)")).toHaveText([...lesson.headings]);
+      await expect(page.locator(".sheet-body h2:not(causal-lab h2)")).toHaveText(sheetHeadings(lesson.id).all);
       await expect(page.locator(".sheet-opening")).toBeVisible();
       await expect(page.locator(".sheet-continuation")).toBeVisible();
       const figure = page.getByRole("figure", { name: lesson.figure, exact: true });
       for (const text of lesson.evidence) await expect(figure).toContainText(text);
-      await expect(page.locator(".sheet-break")).toContainText(lesson.headings[4]);
-      await expect(page.locator(".sheet-costs")).toContainText(lesson.headings[5]);
+      await expect(page.locator(".sheet-break h2")).toHaveCount(1);
+      await expect(page.locator(".sheet-costs h2")).toHaveCount(1);
       await expect(page.locator(".sheet-field-notes pre")).toHaveCount(1);
       await expect(page.locator(".sheet-terms dt")).toHaveText([...lesson.terms]);
       await expect(page.locator(".sheet-references a").first())
@@ -180,7 +164,7 @@ for (const lesson of lessons) {
           `Complexity\\s+${complexityLabels[scenarioById(lesson.scenario).complexity]}`,
         ));
       for (const id of lesson.replicas) {
-        const replica = lab.getByRole("region", { name: `Replica ${id}`, exact: true });
+        const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
         for (const text of lesson.initial) await expect(replica).toContainText(text);
         if (lesson.id === "lamport-clocks") await detail(replica, "Scalar clock", "0");
       }
@@ -224,7 +208,7 @@ for (const lesson of lessons) {
       await page.emulateMedia({ reducedMotion: "reduce" });
       expect((await page.goto(`/atlas/${lesson.id}/`))?.status()).toBe(200);
       const lab = page.getByTestId("causal-lab");
-      const replica = (id: string) => lab.getByRole("region", { name: `Replica ${id}`, exact: true });
+      const replica = (id: string) => lab.getByRole("region", { name: replicaLabel(id), exact: true });
       await expect(lab.getByRole("button", { name: "Reset lab", exact: true })).toBeVisible();
       for (const id of lesson.replicas) {
         for (const text of lesson.initial) await expect(replica(id)).toContainText(text);

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { acceptanceFixtures } from "../src/lib/lab/fixtures";
-import { presentFrame } from "../src/lib/lab/present-frame";
+import { presentFrame, replicaLabel } from "../src/lib/lab/present-frame";
 import { scenarioById, scenarioTrace } from "../src/lib/lab/scenarios";
 
 for (const width of [390, 1280]) {
@@ -27,7 +27,7 @@ for (const width of [390, 1280]) {
       await expect(lab.getByRole("region", { name: "Observation complete" }))
         .toContainText(expected.outcome!.heading);
       for (const replica of expected.replicas) {
-        await expect(lab.getByRole("region", { name: `Replica ${replica.id}`, exact: true }).locator("dd"))
+        await expect(lab.getByRole("region", { name: replicaLabel(replica.id), exact: true }).locator("dd"))
           .toHaveText(replica.details.map((detail) => detail.value));
       }
       for (const control of expected.controls) {

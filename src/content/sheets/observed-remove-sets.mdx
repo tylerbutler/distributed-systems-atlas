@@ -33,9 +33,9 @@ import TermCallout from "../../components/TermCallout.astro";
 
 <div class="sheet-opening">
 
-## A removed signal returns in an old message
+## A removed camera returns in an old message
 
-The ranger's first GSet could record that the Eagle Creek `camera` had been
+The hikers' first GSet could record that the Eagle Creek `camera` had been
 seen, but it could not remove the old installation. A TwoPSet could retire it,
 but then Alice could not add its replacement under the same name. The
 observed-remove set must support the full story.
@@ -43,12 +43,11 @@ observed-remove set must support the full story.
 Alice first sends the old installation's `A:1` note to Bob and Carol. Both
 copy it into their notebooks and record `1` as the highest dot counter seen.
 Alice then removes the old installation while Bob reports its replacement
-after their stations lose contact. Carol makes no later change, so her
-notebook remains a stale copy containing `A:1`. Losing contact blocks new
-notes; it does not erase what anyone already wrote. Carol asks what their
-shared list must show after delivery of the delayed records. The ranger needs
-that final list but does not sequence their updates. The lab isolates Alice's
-and Bob's conflicting replicas: Bob eventually receives a stale copy of the
+after they lose contact. Carol makes no later change, so her notebook remains
+a stale copy containing `A:1`. Losing contact blocks new notes; it does not
+erase what anyone already wrote. Carol asks what their shared list must show
+after delivery of the delayed records. No ranger numbers these updates. The
+lab isolates Alice's and Bob's conflicting replicas: Bob eventually receives a stale copy of the
 original addition. You need to preserve Bob's replacement without restoring
 the installation Alice removed.
 
@@ -143,7 +142,7 @@ which dots each removal can target.
 
 ## Follow live and removed dots through delivery
 
-After delivery of the original `m1`, both stations retain live `A:1`. The saved
+After delivery of the original `m1`, Alice and Bob both retain live `A:1`. The saved
 copy has the same payload and dot. Duplicating a message does not allocate
 another addition.
 
@@ -156,9 +155,9 @@ Healing changes only the link. At that frame, A's visible set remains empty
 and B's contains camera. The old copy, removal, and new addition are all
 still queued. A working connection alone is not convergence.
 
-<figure aria-label="Observed-remove dot checkpoints">
+<figure aria-label="Observed-remove dots at each step">
   <table>
-    <thead><tr><th scope="col">Checkpoint</th><th scope="col">Live at A</th><th scope="col">Live at B</th></tr></thead>
+    <thead><tr><th scope="col">Step</th><th scope="col">Live at A</th><th scope="col">Live at B</th></tr></thead>
     <tbody>
       <tr><th scope="row">Original add delivered</th><td><code>A:1</code></td><td><code>A:1</code></td></tr>
       <tr><th scope="row">Remove and concurrent add</th><td>none</td><td><code>A:1, B:2</code></td></tr>
@@ -177,7 +176,7 @@ matching set metadata, but the queue still contains the duplicate. The lab's
 **Converged** check requires matching metadata and an empty queue.
 
 When the duplicate is delivered, the merge finds `A:1` in B's tombstones and
-keeps it out of the live dots. Both stations display camera through `B:2`.
+keeps it out of the live dots. Alice and Bob both display camera through `B:2`.
 This is idempotent replay of the same authored delta, not a new add.
 
 Change the observations and removal changes too. After the reference run,

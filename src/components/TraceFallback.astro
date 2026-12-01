@@ -11,8 +11,8 @@ const { frame } = Astro.props;
 <h2>{frame.title}</h2>
 <div class="lab-replicas">
   {frame.replicas.map((replica) => (
-    <section class="lab-replica" aria-label={`Replica ${replica.id}`} data-station-shape={replica.stationShape}>
-      <h3>Replica {replica.id}</h3>
+    <section class="lab-replica" aria-label={replica.label} data-station-shape={replica.stationShape}>
+      <h3>{replica.label}</h3>
       <dl>
         {replica.details.map(({ label, value }) => (
           <><dt>{label}</dt><dd class="observation-data">{value}</dd></>

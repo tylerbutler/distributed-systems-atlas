@@ -25,7 +25,7 @@ function connectionControls(frame: TraceFrame): PresentedControl[] {
 
 export const dotsPresentation: LabPresentation = immutable({
   title: "Causal lab",
-  instructions: "Add or remove camera, then choose which delta to deliver. The stations only learn from messages you deliver.",
+  instructions: "Add or remove camera, then choose which delta to deliver. Alice and Bob learn only from messages you deliver.",
   comparisonHeading: "Vector comparison",
   inspectorNote: "Engine-private removal records are not exposed by this trace.",
   invariantLabels: {

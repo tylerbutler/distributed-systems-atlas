@@ -28,13 +28,13 @@ import TermCallout from "../../components/TermCallout.astro";
 
 ## Put the send before the receive
 
-Two stations record events without a shared physical clock. You want to sort
+Alice (A) and Bob (B) record events without a shared physical clock. You want to sort
 their records so that a message receive never appears before its send.
 Copying every predecessor into each record would work as evidence, but you
 want a smaller timestamp for ordering.
 
 A <dfn><a href="/glossary/#lamport-clock">Lamport clock</a></dfn> gives each
-station one counter. Local events increase it. Messages include the sender's
+replica one counter. Local events increase it. Messages include the sender's
 counter, and a receive moves the receiver past that value. The rule preserves
 the direction of causal paths: if `x` happens before `y`, then `L(x) < L(y)`.
 
@@ -60,11 +60,11 @@ same timestamp as its send. The extra increment makes the ordering strict.
 
 <figure aria-label="Scalar clocks and message evidence">
   <dl class="sheet-data">
-    <dt><StationMark station="A" /> Station A</dt>
+    <dt><StationMark station="A" /> Alice (A)</dt>
     <dd><code>a1@1</code>, then send <code>a2@2</code></dd>
     <dt>Message m1</dt>
     <dd>Timestamp <code>2</code>, saved at send time</dd>
-    <dt><StationMark station="B" /> Station B</dt>
+    <dt><StationMark station="B" /> Bob (B)</dt>
     <dd><code>b1@1</code>, then receive <code>b2@3</code></dd>
   </dl>
   <figcaption>Local paths connect a1 to a2 and b1 to b2. The message connects
@@ -87,7 +87,7 @@ figure and keep the comparison independent of generated event names.
 
 1. **Reference step 1: local-event** creates `a1` at A with timestamp 1.
 2. **Reference step 2: local-event** creates `b1` at B with timestamp 1.
-   Neither station has sent a message yet.
+   Neither hiker has sent a message yet.
 3. **Reference step 3: send** creates `a2` at A with timestamp 2 and queues
    `m1` for B.
 4. **Reference step 4: deliver** creates `b2` at B with timestamp 3.
@@ -195,7 +195,7 @@ delivery. A duplicate delivery creates a new receive event and advances the
 receiver again; it does not change the original send's timestamp.
 
 Sorting known records is also different from delivering an irrevocable total
-sequence online. A station may receive a lower timestamp later. It needs
+sequence online. A replica may receive a lower timestamp later. It needs
 additional protocol rules to know when a prefix is safe to deliver or commit.
 Lamport timestamps alone do not provide consensus, reliable delivery, or
 knowledge that no message remains in transit.
@@ -231,8 +231,9 @@ display_order(events):
 Leslie Lamport's
 [Time, Clocks, and the Ordering of Events in a Distributed System](/bibliography/#lamport-time-clocks)
 states the clock condition, gives logical-clock implementation rules, and
-constructs a total order using a process ordering to break ties. The paper's
-distributed algorithms add communication rules beyond the clock update.
+constructs a total order using a process ordering to break ties. The paper
+calls each replica a process. Its distributed algorithms add communication
+rules beyond the clock update.
 
 [Partial order](/atlas/partial-order/) explains the graph evidence used beside
 these counters. [Vector clocks](/atlas/vector-clocks/) keeps separate

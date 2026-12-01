@@ -32,15 +32,15 @@ import VectorComparison from "../../components/VectorComparison.astro";
 
 ## One event needs one name
 
-Two stations keep a set of cameras to watch. Station A adds `camera`. Station B
-receives that update, so both stations list the same camera. Then the link
-breaks. A removes `camera` while B adds it again, without hearing about A's
-removal. Once messages can pass between them, should the camera stay in the set?
+Alice (A) and Bob (B) each keep a replica of a set of cameras to watch.
+Alice adds `camera`. Bob receives that update, so both list the same camera.
+Then the link breaks. Alice removes `camera` while Bob adds it again, without
+hearing about Alice's removal. Once messages can pass between them, should the camera stay in the set?
 
 You can't answer from the word `camera`. Both additions use it. Nor can you ask
-which station clicked last: the stations have no shared clock, and the network
+which hiker clicked last: the hikers have no shared clock, and the network
 can delay either message. Even perfect wall-clock readings wouldn't tell you
-whether A had seen B's addition before removing the signal.
+whether Alice had seen Bob's addition before removing the camera.
 
 An observed-remove set gives the question a precise meaning. A removal targets
 the additions that the removing replica has observed. B's unseen addition can
@@ -51,14 +51,14 @@ example, might need different conflict semantics for revoking a permission.
 To implement this choice, we need to distinguish two additions of one value.
 Give each addition its own name, keep track of the names a replica has learned
 about, and retain enough removal knowledge to reject an old message. We'll
-follow those three pieces through the same two-station experiment.
+follow those three pieces through the same two-hiker experiment.
 
 ## A dot is identity, not a timestamp
 
 A <dfn><a href="/glossary/#dot">dot</a></dfn> is a pair:
-`(replica, counter)`. We'll write `(A, 1)` as `A:1`. Replica A allocates its
-next dot by incrementing its own counter. Replica B does the same with B's
-counter. The two stations can allocate `A:1` and `B:1` without talking to each
+`(replica, counter)`. We'll write `(A, 1)` as `A:1`. Alice allocates each
+new dot at replica A by incrementing A's counter. Bob does the same with B's
+counter. Alice and Bob can allocate `A:1` and `B:1` without talking to each
 other because their replica IDs differ.
 
 <TermCallout
@@ -82,8 +82,8 @@ A. You need causal context to distinguish those histories.
 
 The counter also doesn't measure elapsed time. Waiting an hour creates no new
 dot. In this lab, adding a value creates one; removing a value does not. A
-remove records which existing addition dots it removes. The event ledger still
-records the remove as an action, so ledger positions and dot counters provide
+remove records which existing addition dots it removes. The lab's trace still
+records the remove as an action, so trace positions and dot counters answer
 different questions.
 
 Attaching a name to each addition also makes retries manageable. Delivering the
@@ -154,12 +154,12 @@ then the B entries:
 
 <VectorComparison left={{ A: 1, B: 0 }} right={{ A: 1, B: 1 }} />
 
-That comparison describes the stations' accumulated knowledge. It doesn't
-order every action in their ledgers. In this model a removal creates no new
+That comparison describes the hikers' accumulated knowledge. It doesn't
+order every action they took. In this model a removal creates no new
 dot, so the vectors alone can't show whether B observed A's remove.
 Follow which messages have been delivered to establish that distinction.
 
-## Compare what each station knows
+## Compare what each hiker knows
 
 Start from the initial frame, or choose **Reset lab** if you've experimented.
 Use this order to reproduce the concurrent add/remove case:
@@ -185,7 +185,7 @@ You still decide when to deliver a message.
 For a second run, reset and follow the same actions but reverse the last two
 deliveries. You can also duplicate a queued message before delivering it.
 Compare the final state rather than expecting identical intermediate views.
-The queue and ledger let you account for the extra delivery.
+The queue and the recorded frames let you account for the extra delivery.
 
 Without JavaScript, you can read the article and inspect the static initial
 state; the controls require JavaScript.
@@ -257,7 +257,7 @@ rules give different wrong answers:
   </table>
   <figcaption>Both rules violate observed removal. Delete by value loses
   <code>B:1</code>; keeping every add resurrects <code>A:1</code>. Seeing
-  <code>camera</code> at both stations does not show which mistake you made.</figcaption>
+  <code>camera</code> for both hikers does not show which mistake you made.</figcaption>
 </figure>
 
 The correct model retains `B:1` and rejects the removed `A:1`. In the guided
@@ -337,7 +337,7 @@ knowledge through relationships between context and live dots. Their merge
 rules must preserve those relationships; simply deleting this model's explicit
 removal records is not such an optimization.
 
-Local adds and removes here don't wait for the other station. Agreement still
+Local adds and removes here don't wait for the other hiker. Agreement still
 depends on delivering the queued information. No dot can force a broken
 connection to recover, and no convergence proof chooses the right conflict
 semantics for your application. Decide what an unseen concurrent addition

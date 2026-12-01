@@ -28,16 +28,16 @@ import TermCallout from "../../components/TermCallout.astro";
 
 ## An earlier click does not send information
 
-An operator at station A writes a signal report and sends a copy to station B.
-While the message waits, an operator at C writes a separate report.
-C sends no message to A or B. Then B receives A's message.
+Alice (A) writes a trail report and sends a copy to Bob (B). While the
+message waits, Carol (C) writes a separate report and sends no message to
+Alice or Bob. Then Bob receives Alice's message.
 
-B learns about A's report. It has no news of C's report, even though
-you clicked C's control before delivering the message to B.
+Bob learns about Alice's report. Bob has no news of Carol's report, even
+though you clicked Carol's control before delivering the message to Bob.
 
-As in [Local history](/atlas/local-history/), each station stands for a
-computer with its own record. Stations learn about events at other stations
-through messages. Your clicks do not give them a shared record.
+As in [Local history](/atlas/local-history/), each hiker stands for a
+replica: a computer with its own record. Hikers learn about events at other
+replicas only through messages. Your clicks do not give them a shared record.
 
 ## Follow the arrows
 
@@ -57,11 +57,11 @@ pass between events.
 
 <figure aria-label="One causal path and an independent event">
   <dl class="sheet-data">
-    <dt><StationMark station="A" /> Station A</dt>
+    <dt><StationMark station="A" /> Alice (A)</dt>
     <dd>A includes <code>a1</code> in message <code>m1</code> for B.</dd>
-    <dt><StationMark station="B" /> Station B</dt>
+    <dt><StationMark station="B" /> Bob (B)</dt>
     <dd>B receives m1 as <code>b1</code>. The lab records <code>a1 -&gt; b1</code>.</dd>
-    <dt><StationMark station="C" /> Station C</dt>
+    <dt><StationMark station="C" /> Carol (C)</dt>
     <dd><code>c1</code> has no edge to or from either event.</dd>
   </dl>
   <figcaption>The order of these rows adds no arrows. Neither A nor B
@@ -75,7 +75,7 @@ but there is no path between `c1` and `b1` in either direction.
 We call this ordering rule
 <dfn><a href="/glossary/#happens-before">happens-before</a></dfn>:
 
-1. At one station, an earlier event happens before a later event.
+1. At one replica, an earlier event happens before a later event.
 2. Sending a message happens before receiving that message.
 3. You can follow a chain of these connections. If one event comes before
    a second, and the second comes before a third, the first comes before
@@ -194,8 +194,8 @@ Each list below puts `a1` before `b1`, as required:
 - `a1, b1, c1`
 
 Choosing a list does not add a path between events.
-To check happens-before, follow the order at each station and the messages
-between stations. An event's position in a list is not enough.
+To check happens-before, follow the order at each replica and the messages
+between replicas. An event's position in a list is not enough.
 
 </section>
 
@@ -212,8 +212,8 @@ Real logs may have gaps. If a log has no record of a message, someone
 may still have sent it. Before calling two events concurrent, you need
 enough information to rule out a path in both directions.
 
-You can see all three stations to study the example.
-Each station has only the information from its own events and the
+You can see all three hikers' panels to study the example.
+Each hiker has only the information from its own events and the
 messages it receives.
 
 </section>
@@ -241,8 +241,8 @@ defines happens-before and shows how to extend it to a total order.
 Choosing an order for display does not create communication between events.
 
 Read [Local history](/atlas/local-history/) for the difference between
-what happened at a station and what it knows.
-[Lamport clocks](/atlas/lamport-clocks/) shows how a station can number
+what happened at a replica and what it knows.
+[Lamport clocks](/atlas/lamport-clocks/) shows how a replica can number
 events while keeping happens-before order.
 
 </section>

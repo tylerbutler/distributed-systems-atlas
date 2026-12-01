@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { replicaLabel } from "../src/lib/lab/present-frame";
 
 const labs = [
   { route: "dots-and-causal-context", edit: "Add camera at A", queue: "Add camera at A" },
@@ -10,12 +11,12 @@ const labs = [
   { route: "observed-remove-sets", edit: "Add camera at A", queue: "Add camera at A" },
 ] as const;
 
-test("station identity and causal state do not rely on color", async ({ page }) => {
+test("hiker identity and causal state do not rely on color", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
   for (const [id, shape] of [["A", "circle"], ["B", "diamond"]]) {
-    const replica = lab.getByRole("region", { name: `Replica ${id}`, exact: true });
+    const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
     await expect(replica).toContainText(id);
     await expect(replica).toHaveAttribute("data-station-shape", shape);
     const heading = replica.locator("h3");
@@ -88,8 +89,8 @@ test("replicas and messages do not rely on color alone", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
   for (const id of ["A", "B"]) {
-    await expect(lab.getByRole("region", { name: `Replica ${id}`, exact: true })
-      .getByRole("heading", { name: `Replica ${id}`, exact: true })).toBeVisible();
+    await expect(lab.getByRole("region", { name: replicaLabel(id), exact: true })
+      .getByRole("heading", { name: replicaLabel(id), exact: true })).toBeVisible();
   }
   await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Add camera at B", exact: true }).click();
@@ -111,7 +112,7 @@ for (const lesson of labs) {
     const lab = page.getByTestId("causal-lab");
     await lab.getByRole("button", { name: lesson.queue, exact: true }).click();
     await lab.getByRole("button", { name: "Partition A and B", exact: true }).click();
-    const replicas = lab.getByRole("region", { name: /^Replica [ABC]$/ });
+    const replicas = lab.getByRole("region", { name: /^\w+ \([ABC]\)$/ });
     const inspector = lab.getByRole("region", { name: "State inspector", exact: true }).locator("pre");
     const messages = lab.getByRole("list", { name: "Messages in flight", exact: true }).locator("dl");
     const history = lab.getByRole("navigation", { name: "Trace history", exact: true });
@@ -345,8 +346,8 @@ test("replicas reflow without overflow and message paths do not depend on color"
   await expect(path).toContainText("Blocked by active partition");
   for (const width of [320, 767, 769, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    const a = await lab.getByRole("region", { name: "Replica A", exact: true }).boundingBox();
-    const b = await lab.getByRole("region", { name: "Replica B", exact: true }).boundingBox();
+    const a = await lab.getByRole("region", { name: replicaLabel("A"), exact: true }).boundingBox();
+    const b = await lab.getByRole("region", { name: replicaLabel("B"), exact: true }).boundingBox();
     if (!a || !b) throw new Error("Replica views are missing");
     if (width >= 672) expect(a.y).toBe(b.y);
     else expect(b.y).toBeGreaterThan(a.y);

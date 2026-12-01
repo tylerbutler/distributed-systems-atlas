@@ -1,6 +1,6 @@
 import { createEngine } from "./engine-registry";
 import type { LabAction, LabError, SimulationEngine, TraceFrame } from "./contract";
-import { presentFrame, type LabPresentation, type PresentedFrame } from "./present-frame";
+import { presentFrame, replicaLabel, type LabPresentation, type PresentedFrame } from "./present-frame";
 import { followsReference, scenarioById } from "./scenarios";
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string): HTMLElementTagNameMap[K] {
@@ -225,7 +225,7 @@ class CausalLabElement extends HTMLElement {
     const message = action.type === "deliver"
       ? previous.messages.find((entry) => entry.id === action.message) : undefined;
     const stationId = action.type === "add" || action.type === "remove" ? action.replica : message?.to;
-    const station = [...this.replicas.children].find((element) => element.getAttribute("aria-label") === `Replica ${stationId}`);
+    const station = [...this.replicas.children].find((element) => element.getAttribute("aria-label") === replicaLabel(stationId ?? ""));
     const queue = message
       ? [...this.messages.querySelectorAll<HTMLElement>(".lab-message")].find((element) => element.dataset.message === message.id)
       : this.messages;
@@ -246,7 +246,7 @@ class CausalLabElement extends HTMLElement {
     this.setAttribute("aria-busy", "true");
     const pending = this.controls.querySelector("p")!;
     pending.style.minHeight = `${pending.getBoundingClientRect().height}px`;
-    pending.textContent = "Signal in transit. Controls return when the recorded frame is ready.";
+    pending.textContent = "Message in transit. Controls return when the recorded frame is ready.";
     pending.id = `${this.idPrefix}-pending`;
     for (const button of this.querySelectorAll("button")) {
       button.disabled = true;
@@ -408,7 +408,7 @@ class CausalLabElement extends HTMLElement {
     const takeaway = node("p", outcome.heading);
     takeaway.className = "observation-label";
     this.completion.replaceChildren(
-      node("h3", "Signal accounted for"),
+      node("h3", "Run complete"),
       takeaway,
       node("p", outcome.explanation),
       node("p", "Optional experiment: reset the lab and change one delivery or comparison. Check which recorded evidence changes."),
@@ -437,7 +437,7 @@ class CausalLabElement extends HTMLElement {
 
   private renderReplicas(frame: PresentedFrame): void {
     this.replicas.replaceChildren(...frame.replicas.map((replica) => {
-      const view = section(`Replica ${replica.id}`);
+      const view = section(replica.label);
       view.className = "lab-replica";
       view.dataset.stationShape = replica.stationShape;
       view.append(details(replica.details.map(({ label, value }) => [label, value, "data"])));
@@ -531,7 +531,7 @@ class CausalLabElement extends HTMLElement {
     this.inspector.replaceChildren(node("h3", "State inspector"),
       node("p", `Recorded state at frame ${frame.index}. ${presented.inspectorNote}`));
     const records: Array<[string, string, unknown]> = frame.replicas.map((replica) =>
-      [`replica-${replica.id}`, `Inspect Replica ${replica.id}`, replica]);
+      [`replica-${replica.id}`, `Inspect ${replicaLabel(replica.id)}`, replica]);
     const message = frame.messages.find((entry) => entry.id === this.selectedMessage);
     if (message) records.push(["message", `Selected message ${message.id}`, message]);
     else this.inspector.append(node("p", "Select a queued message to inspect its recorded payload."));

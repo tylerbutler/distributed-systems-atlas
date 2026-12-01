@@ -1,4 +1,9 @@
 import type { CausalRelation, Dot, LabAction, Observation, ReplicaView, TraceFrame, VersionVector } from "./contract";
+import { demoReplicaName, isDemoReplicaId } from "../structure-demo/replicas";
+
+/** Names a lab replica after its hiker, for example "Alice (A)". */
+export const replicaLabel = (id: string): string =>
+  isDemoReplicaId(id) ? `${demoReplicaName(id)} (${id})` : id;
 
 export interface PresentedDetail {
   label: string;
@@ -11,6 +16,7 @@ export type PresentedControl =
 
 export interface PresentedReplica {
   id: string;
+  label: string;
   stationShape: "circle" | "diamond" | "hexagon";
   details: PresentedDetail[];
   emptyLabel: string | null;
@@ -146,6 +152,7 @@ export function presentFrame(
     outcome: presentation.complete(frame, selectedHistory),
     replicas: ordered.map((replica) => ({
       id: replica.id,
+      label: replicaLabel(replica.id),
       stationShape: replica.id === "A" ? "circle" : replica.id === "B" ? "diamond" : "hexagon",
       details: [
         { label: "Visible value", value: presentation.valueLabel(replica) },

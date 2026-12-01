@@ -1,12 +1,13 @@
 ---
 import StationMark from "./StationMark.astro";
+import { demoReplicaName } from "../lib/structure-demo/replicas";
 ---
 
 <figure aria-label="Dot identity">
   <div class="dot-pair">
-    {["A", "B"].map((station) => (
+    {(["A", "B"] as const).map((station) => (
       <div class="dot-station">
-        <div class="dot-label"><StationMark station={station} /><strong>Station {station}</strong></div>
+        <div class="dot-label"><StationMark station={station} /><strong>{demoReplicaName(station)} ({station})</strong></div>
         <dl>
           <dt>Local counter</dt>
           <dd><code>1</code></dd>
@@ -18,7 +19,7 @@ import StationMark from "./StationMark.astro";
   </div>
   <figcaption>
     The replica ID makes equal counter values distinct: <code>(A, 1)</code> and
-    <code>(B, 1)</code> identify different additions. Each station allocated its own counter
+    <code>(B, 1)</code> identify different additions. Each hiker allocated their own counter
     value of <code>1</code>; the matching numbers do not indicate which event came first.
   </figcaption>
 </figure>

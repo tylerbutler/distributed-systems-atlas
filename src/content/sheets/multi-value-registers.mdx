@@ -29,10 +29,10 @@ import VectorComparison from "../../components/VectorComparison.astro";
 
 <div class="sheet-opening">
 
-## Two stations choose a signal color
+## Alice and Bob choose a marker color
 
-A writes `red` to a shared register. Before receiving that write, B writes
-`blue`. Both writes are valid local actions, and neither writer has observed
+Alice (A) and Bob (B) each keep a replica of a shared register. Alice writes
+`red`. Before receiving that write, Bob writes `blue`. Both writes are valid local actions, and neither writer has observed
 the other version. After delivery of both messages, which color should the register
 return?
 
@@ -41,10 +41,10 @@ that this application has not supplied. A **multi-value register** retains
 both concurrent writes. Its result can contain more than one value even
 though each write assigns one value.
 
-Later, an operator at A reads both colors and writes `green`. That new write
+Later, Alice reads both colors and writes `green`. That new write
 can replace both observed versions. Its authority comes from the causal
 history of the write, not from the name `green`, its position in a list, or
-the time shown on an operator's clock.
+the time on a hiker's watch.
 
 ## Keep a version beside each value
 
@@ -61,9 +61,9 @@ progress.
 
 <VectorComparison left={{ A: 1, B: 0 }} right={{ A: 0, B: 1 }} />
 
-The table compares the initial station records. After merging, a station can
+The table compares the hikers' initial records. After merging, a hiker can
 hold both siblings and a combined context `[A:1, B:1]`. That context describes
-what the station knows. It must not replace the individual versions shown
+what the hiker knows. It must not replace the individual versions shown
 beside red and blue: neither original write observed both events.
 
 A later local write increments the writer's component in the combined
@@ -76,7 +76,7 @@ version of each sibling. Two writes with equal value text still have distinct
 identities. Comparing strings alone cannot establish that two replicas have
 the same register metadata.
 
-## Stop at the two-sibling checkpoint
+## Stop at the two-sibling step
 
 Reset the lab, then use the numbered reference controls. There is no need to
 create a partition: withholding delivery is enough to keep the first writes
@@ -97,8 +97,8 @@ sequence explicit. Message controls also let you duplicate or delay a delta
 when exploring a different run.
 
 Without JavaScript, the lab starts with two empty registers. The article's
-version records and checkpoint table remain available. Use **Back** and
-**Forward** in a live run to revisit the checkpoint; selecting an older
+version records and step table remain available. Use **Back** and
+**Forward** in a live run to revisit that step; selecting an older
 frame does not undo a write in the latest state.
 
 </div>
@@ -119,9 +119,9 @@ Delivering red gives B two siblings. It also raises B's context to
 They have converged even though the register still presents an application
 conflict.
 
-<figure aria-label="Register sibling checkpoints">
+<figure aria-label="Register siblings at each step">
   <table>
-    <thead><tr><th scope="col">Checkpoint</th><th scope="col">At A</th><th scope="col">At B</th></tr></thead>
+    <thead><tr><th scope="col">Step</th><th scope="col">At A</th><th scope="col">At B</th></tr></thead>
     <tbody>
       <tr><th scope="row">Two writes, no delivery</th><td>red</td><td>blue</td></tr>
       <tr><th scope="row">Both first deltas delivered</th><td>red and blue</td><td>red and blue</td></tr>
@@ -129,7 +129,7 @@ conflict.
       <tr><th scope="row">Green delivered</th><td>green</td><td>green</td></tr>
     </tbody>
   </table>
-  <figcaption>At the two-sibling checkpoint, red retains [A:1, B:0] and blue
+  <figcaption>At the two-sibling step, red retains [A:1, B:0] and blue
   retains [A:0, B:1]. The final green version is [A:2, B:1].</figcaption>
 </figure>
 
@@ -143,7 +143,7 @@ blue at B, then write green at A before delivering blue. Green has version
 `[A:2, B:0]`. It supersedes red but cannot supersede the unobserved blue
 write. After delivery of the queued deltas, blue and green remain concurrent.
 
-No algorithm can infer that an operator intended to dismiss an unseen write.
+No algorithm can infer that a hiker intended to dismiss an unseen write.
 The register supplies causal replacement semantics; the application decides
 what value to write after reading the siblings. The canonical run's green is
 an explicit choice, not an automatic mixture of red and blue.
@@ -162,9 +162,9 @@ would still discard one concurrent write. That is a different register
 contract. This sheet promises to retain the conflict until a write observes
 the versions it replaces.
 
-The useful check is the intermediate checkpoint, not just the final green.
+The useful check is the intermediate step, not just the final green.
 A broken implementation could lose blue early and still display green at
-the end. Require both authored sibling versions at both stations after
+the end. Require both authored sibling versions at both replicas after
 step 4, then require exactly green after step 6.
 
 </section>

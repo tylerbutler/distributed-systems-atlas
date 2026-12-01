@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { replicaLabel } from "../src/lib/lab/present-frame";
 import { firstTrail } from "../src/lib/atlas/trail";
 
 for (const viewport of [
@@ -78,8 +79,8 @@ test("observation console uses its desktop, tablet, and mobile layouts", async (
   for (const width of [320, 390, 671, 672, 768, 1024, 1025, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     const stations = (await lab.locator(".lab-replicas").boundingBox())!;
-    const a = (await lab.getByRole("region", { name: "Replica A", exact: true }).boundingBox())!;
-    const b = (await lab.getByRole("region", { name: "Replica B", exact: true }).boundingBox())!;
+    const a = (await lab.getByRole("region", { name: replicaLabel("A"), exact: true }).boundingBox())!;
+    const b = (await lab.getByRole("region", { name: replicaLabel("B"), exact: true }).boundingBox())!;
     const inspector = (await lab.getByRole("region", { name: "State inspector" }).boundingBox())!;
     const comparison = (await lab.locator(".lab-comparison").boundingBox())!;
     const trace = (await lab.getByRole("region", { name: "Trace navigation" }).boundingBox())!;

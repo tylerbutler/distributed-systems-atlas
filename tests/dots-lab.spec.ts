@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { replicaLabel } from "../src/lib/lab/present-frame";
+import { sheetHeadings } from "./sheet-source";
 
 test("guided run leads to the completed observation and keeps evidence optional on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -27,7 +29,7 @@ test("one frame updates every observation view", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
   await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
-  await expect(lab.getByRole("region", { name: "Replica A", exact: true })).toContainText("A:1");
+  await expect(lab.getByRole("region", { name: replicaLabel("A"), exact: true })).toContainText("A:1");
   const queue = lab.getByRole("list", { name: "Messages in flight" });
   await expect(queue).toContainText("m1:A:B");
   await expect(lab.getByRole("status")).toContainText("A created dot A:1");
@@ -41,7 +43,7 @@ test("one frame updates every observation view", async ({ page }) => {
   await history.getByRole("button", { name: "Frame 0: initial", exact: true }).click();
   await expect(queue).toContainText("No queued messages");
   await expect(lab.getByRole("region", { name: "State inspector" })).not.toContainText("m1:A:B");
-  await expect(lab.getByRole("region", { name: "Replica A", exact: true })).toContainText("Empty set");
+  await expect(lab.getByRole("region", { name: replicaLabel("A"), exact: true })).toContainText("Empty set");
   await expect(lab.getByRole("region", { name: "Vector comparison" })).toContainText("A and B are equal");
   await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: yes");
   const order = await lab.evaluate((element) => [...element.children]
@@ -146,7 +148,7 @@ test("signal motion is bounded and delivery commits every view together", async 
     expect(duration).not.toBeNull();
     expect(duration).toBeGreaterThan(0);
     expect(duration).toBeLessThanOrEqual(420);
-    await expect(lab.getByRole("region", { name: "Replica B", exact: true })).toContainText("Empty set");
+    await expect(lab.getByRole("region", { name: replicaLabel("B"), exact: true })).toContainText("Empty set");
     if (name.startsWith("Deliver")) {
       await expect(lab.getByRole("list", { name: "Messages in flight" })).toContainText("m1:A:B");
       await expect(lab.getByRole("region", { name: "Vector comparison" })).toContainText("A is after B");
@@ -154,7 +156,7 @@ test("signal motion is bounded and delivery commits every view together", async 
     await lab.evaluate((element) => element.getAnimations({ subtree: true }).forEach((animation) => animation.finish()));
     await expect(lab).not.toHaveAttribute("aria-busy", "true");
   }
-  await expect(lab.getByRole("region", { name: "Replica B", exact: true })).toContainText("A:1");
+  await expect(lab.getByRole("region", { name: replicaLabel("B"), exact: true })).toContainText("A:1");
   await expect(lab.getByRole("list", { name: "Messages in flight" })).toContainText("No queued messages");
   await expect(lab.getByRole("region", { name: "Vector comparison" })).toContainText("A and B are equal");
   await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: yes");
@@ -170,7 +172,7 @@ test("inspector interaction cannot unlock controls during a pending frame", asyn
     lab.getAnimations({ subtree: true }).forEach((animation) => animation.pause());
   });
   const signal = (await lab.locator(".lab-signal").boundingBox())!;
-  const station = (await lab.getByRole("region", { name: "Replica A", exact: true }).boundingBox())!;
+  const station = (await lab.getByRole("region", { name: replicaLabel("A"), exact: true }).boundingBox())!;
   expect(signal.y).toBeGreaterThanOrEqual(station.y);
   expect(signal.y + signal.height).toBeLessThanOrEqual(station.y + station.height);
   await lab.locator("summary").first().click();
@@ -225,16 +227,16 @@ test("Dots sheet explains the final add-wins result", async ({ page }) => {
       after: headings.find((heading) => heading.compareDocumentPosition(lab) & Node.DOCUMENT_POSITION_PRECEDING)?.textContent,
     };
   })).toEqual({
-    before: "Compare what each station knows",
-    after: "Remove only what you saw",
+    before: sheetHeadings("dots-and-causal-context").beforeLab,
+    after: sheetHeadings("dots-and-causal-context").afterLab,
   });
 });
 
 test("steps through concurrent add and remove", async ({ page }) => {
   await page.goto("/atlas/dots-and-causal-context/");
   const lab = page.getByTestId("causal-lab");
-  const a = lab.getByRole("region", { name: "Replica A", exact: true });
-  const b = lab.getByRole("region", { name: "Replica B", exact: true });
+  const a = lab.getByRole("region", { name: replicaLabel("A"), exact: true });
+  const b = lab.getByRole("region", { name: replicaLabel("B"), exact: true });
 
   await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true }).click();
@@ -273,7 +275,7 @@ test("reordered additions cannot survive a causally later observed removal", asy
     await lab.getByRole("button", { name, exact: true }).click();
   }
   for (const id of ["A", "B"]) {
-    const replica = lab.getByRole("region", { name: `Replica ${id}`, exact: true });
+    const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
     await expect(replica.locator("dd")).toHaveText([
       "Empty set", "No live dots", "A:2, B:0", "A:2, B:0",
     ]);
@@ -281,10 +283,10 @@ test("reordered additions cannot survive a causally later observed removal", asy
   await expect(lab.getByRole("region", { name: "Queued messages" })).toContainText("No queued messages");
   await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: yes");
   await lab.getByRole("button", { name: "Frame 2: add camera at A", exact: true }).click();
-  await expect(lab.getByRole("region", { name: "Replica A", exact: true }).locator("dd")).toHaveText([
+  await expect(lab.getByRole("region", { name: replicaLabel("A"), exact: true }).locator("dd")).toHaveText([
     "camera", "A:1, A:2", "A:2, B:0", "A:2, B:0",
   ]);
-  await expect(lab.getByRole("region", { name: "Replica B", exact: true }).locator("dd")).toHaveText([
+  await expect(lab.getByRole("region", { name: replicaLabel("B"), exact: true }).locator("dd")).toHaveText([
     "Empty set", "No live dots", "A:0, B:0", "A:0, B:0",
   ]);
 });
@@ -301,7 +303,7 @@ test("does not describe a sequential re-add as concurrent", async ({ page }) => 
 
   await expect(lab.getByText("Converged: yes", { exact: true })).toBeVisible();
   for (const id of ["A", "B"]) {
-    const replica = lab.getByRole("region", { name: `Replica ${id}`, exact: true });
+    const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
     await expect(replica.getByText("B:1", { exact: true })).toBeVisible();
   }
   await expect(lab.getByText(/B's concurrent add/)).toHaveCount(0);
@@ -315,7 +317,7 @@ test("shows the static initial state without JavaScript", async ({ browser }) =>
     await page.goto("/atlas/dots-and-causal-context/");
     await expect(page.getByRole("heading", { name: "Causal lab", exact: true })).toBeVisible();
     await expect(page.getByText("No events observed", { exact: true })).toHaveCount(2);
-    await expect(page.getByRole("region", { name: /^Replica / })).toHaveCount(2);
+    await expect(page.getByRole("region", { name: /^\w+ \([ABC]\)$/ })).toHaveCount(2);
     await expect(page.getByText(/article remains readable/)).toBeVisible();
     await expect(page.getByRole("button")).toHaveCount(0);
   } finally {
@@ -338,7 +340,7 @@ test("static initial state agrees with the live initial presentation", async ({ 
         .toHaveText(["Unique dots: yes", "Removed dots stay removed: yes", "Converged: yes"]);
       await expect(lab.getByRole("region", { name: "Queued messages" })).toContainText("No queued messages");
       for (const id of ["A", "B"]) {
-        const replica = lab.getByRole("region", { name: `Replica ${id}`, exact: true });
+        const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
         await expect(replica.locator("dd")).toHaveText(["Empty set", "No live dots", "A:0, B:0", "A:0, B:0"]);
         await expect(replica.locator("dd").first()).toHaveCSS("font-family", /Azeret Mono Variable/);
         await expect(replica).toHaveAttribute("data-station-shape", id === "A" ? "circle" : "diamond");
@@ -402,7 +404,7 @@ test("engine error disables blocked delivery and preserves the last valid views"
   const deliver = lab.getByRole("button", { name: "Deliver m1 from A to B", exact: true });
   await expect(deliver).toBeDisabled();
   await expect(deliver).toHaveAccessibleDescription(/active partition/);
-  const replicas = await lab.getByRole("region", { name: /^Replica / }).allTextContents();
+  const replicas = await lab.getByRole("region", { name: /^\w+ \([ABC]\)$/ }).allTextContents();
   const messages = await lab.locator(".lab-message dl").allTextContents();
   const routes = await lab.locator(".lab-route path").evaluateAll((paths) => paths.map((path) => path.getAttribute("d")));
 
@@ -417,7 +419,7 @@ test("engine error disables blocked delivery and preserves the last valid views"
   await expect(alert).toContainText("dots-concurrent-add-remove");
   await expect(alert).toContainText("message crosses an active partition");
   await expect(alert).toContainText("Last valid frame: 2");
-  expect(await lab.getByRole("region", { name: /^Replica / }).allTextContents()).toEqual(replicas);
+  expect(await lab.getByRole("region", { name: /^\w+ \([ABC]\)$/ }).allTextContents()).toEqual(replicas);
   expect(await lab.locator(".lab-message dl").allTextContents()).toEqual(messages);
   expect(await lab.locator(".lab-route path").evaluateAll((paths) => paths.map((path) => path.getAttribute("d")))).toEqual(routes);
   expect(await lab.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
@@ -470,5 +472,5 @@ test("reconnecting the element retains its trace without duplicate handlers", as
   await expect(lab.getByText("Frame 1 of 1", { exact: true })).toBeVisible();
   await lab.getByRole("button", { name: "Add camera at A", exact: true }).click();
   await expect(lab.getByText("Frame 2 of 2", { exact: true })).toBeVisible();
-  await expect(lab.getByRole("region", { name: "Replica A", exact: true }).getByText("A:1, A:2", { exact: true })).toBeVisible();
+  await expect(lab.getByRole("region", { name: replicaLabel("A"), exact: true }).getByText("A:1, A:2", { exact: true })).toBeVisible();
 });

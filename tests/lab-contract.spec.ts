@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { replicaLabel } from "../src/lib/lab/present-frame";
 import type { LabAction, Observation, SimulationEngine, TraceFrame } from "../src/lib/lab/contract";
 import type { LabPresentation } from "../src/lib/lab/present-frame";
 
@@ -56,7 +57,7 @@ for (const { record, label, value } of specimens) {
       Object.assign(element, { engine, presentation });
       parent.append(element);
     }, record);
-    const replica = lab.getByRole("region", { name: "Replica A", exact: true });
+    const replica = lab.getByRole("region", { name: replicaLabel("A"), exact: true });
     await expect(replica.locator("dt")).toContainText(["Visible value", label]);
     await expect(replica.locator("dd")).toContainText(["sample", value]);
     await expect(replica).not.toContainText("Live dots");

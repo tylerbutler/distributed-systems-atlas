@@ -185,9 +185,11 @@ remains an open decision. Deployment uses the configured domain
 
 ## Brand Commitments
 
-The approved brief pins an original signal-observatory setting: stations,
-transmissions, clocks, interference, and partial observations support the
-explanation without implying that a replica has global knowledge.
+The publication tells one original story: hikers on a trail keep their own
+notebooks and exchange notes, and a ranger station numbers changes only where
+a structure needs a sequencer. Separate notebooks, delayed notes, and partial
+observations support the explanation without implying that a replica has
+global knowledge.
 
 The Frontendian is an editorial reference for long-form technical explanation,
 not a source of fantasy imagery, characters, page compositions, or prose.
@@ -196,7 +198,7 @@ do not belong to this publication.
 
 ### Story vocabulary
 
-The structure lessons tell one continuing story. Alice, Bob, and Carol are
+The structure lessons and the reference sheets tell one continuing story. Alice, Bob, and Carol are
 hikers who keep their own notebooks and exchange notes. Each story term has
 one technical meaning. Do not use a story term for a different meaning.
 
@@ -227,10 +229,12 @@ one technical meaning. Do not use a story term for a different meaning.
 - Use "checkpoint" only for a place on the trail. For a moment in the story,
   use "step".
 
-Open decision: the reference sheets use "station A" and "station B" for
-replicas, in the signal-observatory setting. Decide during the atlas review
-whether the sheets adopt the hiker terms or keep their own setting with a
-clear boundary.
+In the reference sheets and labs, the hikers name who acts. Each hiker's
+initial is their replica ID: "Alice (A)" on first mention and in lab panels,
+and `A` in clocks, dots, event names, and lab controls. The sheets keep the
+technical terms (replica, process, message, event, delivery) and do not
+switch to "note": a sheet is where the story meets the theory. Each sheet
+says once what the papers call a hiker.
 
 ## Evidence on Hand
 

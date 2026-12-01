@@ -9,6 +9,7 @@ import { remainingStructures } from "../src/lib/structure-demo/remaining-structu
 import { firstTrail, pairedSheets } from "../src/lib/atlas/trail";
 import { structureGroups, structureBrowseLinks } from "../src/lib/structure-demo/structure-navigation";
 import { complexityLabels, structureComplexity } from "../src/lib/learning-complexity";
+import { sheetHeadings } from "./sheet-source";
 
 const trailTitles = [
   "Multi-value registers",
@@ -427,16 +428,7 @@ test("the Dots sheet moves from identity to observed removal", async ({ page }) 
   await page.goto("/atlas/dots-and-causal-context/");
 
   const articleHeadings = page.locator(".sheet-body h2:not(causal-lab h2)");
-  await expect(articleHeadings).toHaveText([
-    "One event needs one name",
-    "A dot is identity, not a timestamp",
-    "Context records what a replica has observed",
-    "Compare what each station knows",
-    "Remove only what you saw",
-    "Break it: discard the context",
-    "What causal metadata costs",
-    "Field notes",
-  ]);
+  await expect(articleHeadings).toHaveText(sheetHeadings("dots-and-causal-context").all);
 });
 
 test("Dots sheet figures explain identity and vector evidence without JavaScript", async ({ browser }) => {

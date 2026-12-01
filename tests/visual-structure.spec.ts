@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { replicaLabel } from "../src/lib/lab/present-frame";
 import { existsSync, readFileSync } from "node:fs";
 
 test("the standalone publication has its own Impeccable product record", () => {
@@ -58,8 +59,8 @@ test("concurrent add and remove have identical observation outcomes with reduced
       await lab.getByRole("button", { name, exact: true }).click();
       await expect(lab).not.toHaveAttribute("aria-busy", "true");
     }
-    await expect(lab.getByRole("region", { name: "Replica A", exact: true })).toContainText("Empty set");
-    await expect(lab.getByRole("region", { name: "Replica B", exact: true })).toContainText("B:1, B:2");
+    await expect(lab.getByRole("region", { name: replicaLabel("A"), exact: true })).toContainText("Empty set");
+    await expect(lab.getByRole("region", { name: replicaLabel("B"), exact: true })).toContainText("B:1, B:2");
     await expect(lab.getByRole("region", { name: "Vector comparison" })).toContainText("A and B are concurrent");
     await expect(lab.getByRole("list", { name: "Messages in flight" }).getByRole("listitem")).toHaveCount(4);
     await expect(lab.getByRole("button", { name: /^Deliver / })).toHaveCount(4);
@@ -87,7 +88,7 @@ test("the publication exposes its observatory foundation", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
 });
 
-test("observatory foundation keeps labeled station geometry without JavaScript or motion", async ({ browser }) => {
+test("identity marks keep labeled geometry without JavaScript or motion", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: "reduce" });
   try {
     const page = await context.newPage();
