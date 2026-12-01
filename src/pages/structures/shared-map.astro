@@ -9,10 +9,11 @@ import "../../styles/set-lesson.css";
 
 <StructureLessonLayout title="SharedMap" description="The ranger numbers changes to named lines in each hiker's trail report table." articleClass="register-lesson" illustrationId="structures-shared-map">
     <Fragment slot="summary">
-      Each hiker copies the ranger's trail report table into a notebook.
-      One line says "gate-status: Report pending"; another says
-      "bridge-status: Inspection due." Alice and Bob change the gate line
-      before either sees the other's note. The bridge line stays as it was.
+      As in RegisterMap, each notebook holds a page of named lines, and the
+      ranger station numbers every change. This time there is one rule: the
+      last numbered change to each line wins. Alice writes Trail open on the
+      gate-status line while Bob writes Trail closed, before either sees the
+      other's note. The bridge-status line stays as it was.
     </Fragment>
     <StructureFacts structure="SharedMap" family="DDS" model="Sequenced operation-based map" updates="Write, cross out, or clear named entries" merge="Use the last numbered change for each name." delivery="One server-ordered operation stream" bestFor="Shared JSON settings with one service to number changes" cost="Accepted entries plus notes awaiting a number" />
     <section aria-labelledby="order-title">
@@ -24,17 +25,30 @@ import "../../styles/set-lesson.css";
         change the same line, all three hikers copy the answer from the
         higher-numbered note after delivery.
       </p>
+      <TermCallout {...sharedMapTerm} />
       <p>
-        Alice sees her own note as soon as she writes it. She keeps it in her
+        Unlike RegisterMap, SharedMap shows a change before the ranger numbers
+        it. Alice sees her own note as soon as she writes it. She keeps it in her
         notebook while she waits for the ranger's number. Even if Bob's note
         arrives first, Alice still sees her own answer until the ranger sends
         back the numbered changes.
       </p>
-      <TermCallout {...sharedMapTerm} />
       <figure><table aria-label="SharedMap trail report table after the gate-status race"><thead><tr><th scope="col">Line</th><th scope="col">Before</th><th scope="col">After Alice and Bob's notes</th></tr></thead><tbody><tr><th scope="row">gate-status</th><td>Report pending</td><td>Trail closed</td></tr><tr><th scope="row">bridge-status</th><td>Inspection due</td><td>Inspection due</td></tr></tbody></table><figcaption>The ranger numbers Alice's gate note before Bob's. All three hikers record Bob's answer on the gate line; neither note changes the bridge line.</figcaption></figure>
     </section>
     <MapStructureDemo kind="shared-map" title="Update a shared trail report table" description="Change either line from any notebook. Turn off Auto-deliver to compare local views before the ranger numbers the notes." rule="For each line, keep the change with the highest number from the ranger." raceLabel="Race the two gate-status notes" />
-    <section aria-labelledby="limit-title"><h2 id="limit-title">One answer remains on each line</h2><p>Each hiker keeps the last numbered answer on each line. They replace Alice's gate answer when Bob's numbered note arrives; the bridge line is unchanged. If hikers should compare the dates on offline notes instead, use LWWMap. If they must keep a new note after crossing out an older line, use OR-map.</p></section>
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">Two limits</h2>
+      <p>
+        Alice's gate answer is gone. Like LWWRegister, SharedMap keeps one
+        answer for each line and discards the other. And like every sequenced
+        structure, it needs the ranger station to number changes.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/lww-map/">LWWMap</a>, drops the ranger: the
+        hikers compare the time beside each line instead.
+      </p>
+    </section>
     <section aria-labelledby="source-title">
       <h2 id="source-title">Sources and implementation</h2>
       <p>
@@ -42,9 +56,9 @@ import "../../styles/set-lesson.css";
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/map_kernel.gleam">SharedMap kernel</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls Watershed through the Gleam toolkit
-        and connects three clients in a <a href="/glossary/#sluice">Sluice</a> room.
-        Each client uses the last numbered change for each key.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit and connects three clients through{" "}
+        <a href="/glossary/#sluice">Sluice</a>, which plays the ranger station.
       </p>
     </section>
 </StructureLessonLayout>
