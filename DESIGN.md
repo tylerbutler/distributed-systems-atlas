@@ -1,6 +1,6 @@
 ---
 name: "Distributed Systems Atlas"
-description: "A daylit signal observatory for comparing what distributed replicas know."
+description: "A daylit field expedition for comparing what distributed replicas know."
 colors:
   sky-sheet: "oklch(96% 0.025 225)"
   instrument: "oklch(29% 0.075 238)"
@@ -119,45 +119,45 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Daylit Signal Observatory"**
+**Creative North Star: "The Daylit Field Expedition"**
 
-The site draws on an observation room at the start of a shift: cool mineral-blue instruments sit beside white-blue chart stock, sulfur marks identify active signals, and vermilion records interference. The design is precise without becoming a dark network dashboard, and editorial without becoming warm paper theater. Stations, transmissions, clocks, and observation records explain partial knowledge; they never imply that a replica can see the whole system.
+The site draws on a hiking expedition in morning light: mineral-blue trail signs and instruments sit beside white-blue reading stock, sulfur blazes mark the current step, and vermilion marks a closed route or a hazard. The design is precise without becoming a dark network dashboard, and editorial without becoming warm paper theater. Each hiker keeps a separate notebook, notes travel on the trail and can arrive late, and the ranger station numbers changes only where a structure needs a sequencer. These parts of the story explain partial knowledge; they never imply that a replica can see the whole system.
 
 The system is dense but calm. Thin rules, aligned records, visible labels, and discrete trace frames make state inspectable. The publication uses persuasive composition only in the landing page's first viewport; atlas and sheet surfaces prioritize reading, comparison, and direct reference.
 
 The emitted direction contract is:
 
-- **THESIS:** Compare partial observations in a daylit signal observatory, refusing the glowing network dashboard.
-- **OWN-WORLD:** Mineral-blue instruments, white-blue reading fields, sulfur signals, vermilion interference; square stations and thin ruled records.
-- **STORY:** Engineers choose a familiar data structure, observe its merge behavior, then inspect the causal evidence that makes the result possible. Motion snaps between recorded frames.
+- **THESIS:** Compare what each hiker has recorded on a daylit field expedition, refusing the glowing network dashboard.
+- **OWN-WORLD:** Mineral-blue trail signs and instruments, white-blue reading fields, sulfur blazes, vermilion hazards; square panels, shaped hiker marks, and thin ruled records.
+- **STORY:** Engineers choose a familiar data structure, follow the hikers as their notebooks disagree and merge, then inspect the causal evidence that makes the result possible. Motion snaps between recorded frames.
 - **FIRST VIEWPORT:** Navigation and observation rail lead; the landing links to the structure catalogue and reference atlas. Lesson introductions keep the illustration compact and show local section links sooner. Sheets open with title, reading context, and prose; the console interrupts below.
-- **FORM:** Signal observatory is brief-pinned, overriding roll index 3; seed key `e7ba61a7`.
+- **FORM:** Field expedition is brief-pinned, overriding roll index 3; seed key `e7ba61a7`.
 - **FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 **Key Characteristics:**
 
 - Daylit instrument fields and cool reading stock, with no glow or simulated paper.
-- One warm signal role and one vermilion interference role.
-- Partial observations shown as local records, never an omniscient system view.
-- Flat, square surfaces organized by rules, alignment, station marks, and trace geometry.
+- One warm blaze role and one vermilion hazard role.
+- Partial knowledge shown as each hiker's local record, never an omniscient system view.
+- Flat, square surfaces organized by rules, alignment, hiker marks, and trace geometry.
 - Every live observation view derived from one immutable trace frame.
 
 ## Colors
 
-The palette separates reading stock, instrument structure, signal activity, interference, and neutral records. The frontmatter values are the normative source.
+The palette separates reading stock, instrument structure, blazes, hazards, and neutral records. The frontmatter values are the normative source. The token names `signal` and `interference` come from an earlier observatory theme; they stay as the CSS custom-property names.
 
 ### Primary
 
-- **Mineral Instrument:** Navigation bands, station housings, comparison strips, active controls, links, and structural traces.
-- **Deep Instrument:** High-contrast instrument edges and text on sulfur signal fields.
+- **Mineral Instrument:** Navigation bands, hiker panels, comparison strips, active controls, links, and structural traces.
+- **Deep Instrument:** High-contrast instrument edges and text on sulfur blaze fields.
 
 ### Secondary
 
-- **Sulfur Signal:** Current trace points, published station stops, active recorded frames, traveling signal marks, and the primary entry action.
+- **Sulfur Blaze:** Current trace points, published sheet stops, active recorded frames, messages and notes in transit, and the primary entry action.
 
 ### Tertiary
 
-- **Vermilion Interference:** Partitions, blocked message routes, failed or dangerous models, and break-it rules.
+- **Vermilion Hazard:** Partitions, blocked message routes, failed or dangerous models, and break-it rules.
 
 ### Neutral
 
@@ -169,11 +169,11 @@ The palette separates reading stock, instrument structure, signal activity, inte
 
 ### Named Rules
 
-**The Signal Has Meaning Rule.** Use sulfur only for an active transmission, current trace point, published stop, selected frame, station mark, or primary entry action.
+**The Blaze Has Meaning Rule.** Use sulfur only for a message in transit, current trace point, published stop, selected frame, hiker mark, or primary entry action.
 
-**The Interference Is Literal Rule.** Vermilion must accompany explicit fault or invalid-model text and a structural cue such as a broken or dashed line.
+**The Hazard Is Literal Rule.** Vermilion must accompany explicit fault or invalid-model text and a structural cue such as a broken or dashed line.
 
-**The Redundant Observation Rule.** Color never identifies a station, route state, causal relation, or invariant by itself. Pair it with visible text plus shape, line style, position, or all three.
+**The Redundant Observation Rule.** Color never identifies a hiker, route state, causal relation, or invariant by itself. Pair it with visible text plus shape, line style, position, or all three.
 
 ## Typography
 
@@ -183,7 +183,7 @@ The palette separates reading stock, instrument structure, signal activity, inte
 
 **Label/Mono Font:** Encode Sans Variable for labels and controls, with separate entry-action and lab-control roles; Azeret Mono Variable for recorded data
 
-**Character:** Condensed Encode Sans gives headings and controls an instrument-panel economy. Roboto Serif keeps explanatory reading open and humane. Azeret Mono is reserved for values whose alignment and identity matter.
+**Character:** Condensed Encode Sans gives headings and controls a trail-sign economy. Roboto Serif keeps explanatory reading open and humane. Azeret Mono is reserved for values whose alignment and identity matter.
 
 ### Hierarchy
 
@@ -210,7 +210,7 @@ the terms rail replaces duplicate inline callouts.
 
 ## Layout
 
-The root content field is 72rem wide with fluid horizontal padding. The landing signal links to the full structure catalogue and the reference atlas without prescribing a starting lesson. The atlas begins with Structures before connecting to its supporting territories; topics sort by title within each territory. Sheets use a reading topology rather than repeated cards.
+The root content field is 72rem wide with fluid horizontal padding. The landing links to the full structure catalogue and the reference atlas without prescribing a starting lesson. The atlas begins with Structures before connecting to its supporting territories; topics sort by title within each territory. Sheets use a reading topology rather than repeated cards.
 
 The observation rail persists below primary navigation. Structure breadcrumbs show Structures → family → lesson; reference breadcrumbs show Reference atlas → territory → sheet. The shared structure navigation model supplies the catalogue and links back to the containing family. The UI has no learning trails, numbered family steps, prescribed next lessons, or trail-progress counts. The current page remains text, followed by a thin trace and a sulfur current point. Below 48rem, the rail wraps and the header uses compact spacing; the four primary navigation links stay visible.
 
@@ -230,11 +230,11 @@ retain a minimum 44px clickable height without larger type.
 
 Lesson and family introductions place their illustration beside the text from 64rem. The G-counter's local section links follow its summary and precede the illustration in document order. On wide screens those links span the introduction below the text and artwork. Below that width, the art remains in reading order and shrinks to 12rem below 48rem. The site keeps the original artwork, aspect ratio, and alt text.
 
-The territory chart uses a fixed 14rem index column beside connected sheet stops. At 64rem and below, the territory summary moves above the chart field. Below 40rem, connectors simplify into a vertical station list; order and status remain explicit.
+The territory chart uses a fixed 14rem index column beside connected sheet stops. At 64rem and below, the territory summary moves above the chart field. Below 40rem, connectors simplify into a vertical list of stops; order and status remain explicit.
 
 Sheets center prose at a 68ch maximum measure. Above 72rem, sticky local contents occupy the left rail, prose occupies the center, and terms occupy the right rail. The observation console breaks across the full sheet, then reading returns to the center measure. At 72rem and below, contents become a disclosure, term notes move inline, figures use available width, and the console remains in document flow.
 
-The console stacks by default, keeps replica stations side by side from 42rem, and changes to a two-thirds observation field plus one-third inspector/ledger at 64.001rem. On narrow screens, message routes become literal source-to-target lists instead of compressed diagrams. Page-level horizontal overflow is not permitted; only labeled raw-state tables may scroll.
+The console stacks by default, keeps the hiker panels side by side from 42rem, and changes to a two-thirds observation field plus one-third inspector/ledger at 64.001rem. On narrow screens, message routes become literal source-to-target lists instead of compressed diagrams. Page-level horizontal overflow is not permitted; only labeled raw-state tables may scroll.
 
 Spacing follows the eight-step fluid scale in frontmatter. Use close steps for labels and record internals, middle steps for component grouping, and the largest steps for editorial section changes.
 
@@ -254,17 +254,17 @@ The system is flat. It uses no box shadows, glow, blur, glass, or simulated pape
 
 ## Shapes
 
-Corners are square, including buttons, slips, panels, readouts, and the console. Circles are reserved for Station A, station stops, and current trace points. Station B is a diamond with a split lower tick; later stations use a hexagon with repeated side ticks. These geometries always appear with literal station IDs.
+Corners are square, including buttons, slips, panels, readouts, and the console. Circles are reserved for hiker A's mark, sheet stops, and current trace points. Hiker B's mark is a diamond; later hikers use a hexagon with repeated side ticks. The shapes match the patches on the hikers' notebooks in the illustrations. These geometries always appear with literal replica IDs. In code, the `StationMark` component draws them.
 
-Lines carry state. Station A has a solid lower tick; Station B has a split lower tick. Open connections are solid, while dashed routes and a visible break mark blocked delivery or partition state. Thin rules organize records. A two-pixel rule marks a signal-bearing edge; ordinary structure uses one pixel.
+Lines carry state. Hiker A's mark has a solid lower tick; hiker B's mark has a split lower tick. Open connections are solid, while dashed routes and a visible break mark blocked delivery or partition state. Thin rules organize records. A two-pixel rule marks a blaze-bearing edge; ordinary structure uses one pixel.
 
 Small curved geometry appears only where the territory connector physically turns into the chart and does not establish a rounded-container language.
 
 ### Named Rules
 
-**The Station Identity Rule.** Preserve each station's shape, literal ID, tick pattern, and route style together.
+**The Hiker Mark Rule.** Preserve each hiker mark's shape, literal ID, tick pattern, and route style together.
 
-**The Square Instrument Rule.** Do not round containers or controls. Round geometry belongs to data-bearing station and trace marks.
+**The Square Instrument Rule.** Do not round containers or controls. Round geometry belongs to data-bearing hiker and trace marks.
 
 ## Components
 
@@ -281,7 +281,7 @@ Small curved geometry appears only where the territory connector physically turn
 - **Shape:** Square outline, at least 2.75rem high.
 - **Typography:** Lab Control role: fluid 1.05–1.15rem Encode Sans, weight 400, with 1.4 line-height.
 - **Default:** Transparent field, current text color, one-pixel current-color border.
-- **Hover / Active:** Hover inverts to Mineral Instrument and Clear Readout. Active uses Sulfur Signal and Deep Instrument.
+- **Hover / Active:** Hover inverts to Mineral Instrument and Clear Readout. Active uses Sulfur Blaze and Deep Instrument.
 - **Disabled:** Keep the label visible, use a dashed border, and place the literal reason beside or below the control.
 
 ### Observation Rail
@@ -321,7 +321,7 @@ difference.
 
 ### Observation Console
 
-The console anatomy is fixed: lesson controls, replica stations, message lane, vector comparison, trace navigation/history, state inspector, invariant ledger, and status or error. Station records expose visible value, live dots, clock, and causal context. Partitions add `Partition active`, a dashed vermilion route, and a visible break. Errors retain the last valid frame and identify the action, engine, and error.
+The console anatomy is fixed: lesson controls, hiker panels, message lane, vector comparison, trace navigation/history, state inspector, invariant ledger, and status or error. Hiker records expose visible value, live dots, clock, and causal context. Partitions add `Partition active`, a dashed vermilion route, and a visible break. Errors retain the last valid frame and identify the action, engine, and error.
 
 **The Trace-Derived Presentation Rule.** The scenario creates the engine; the selected immutable `TraceFrame` passes through `presentFrame`; static fallback and live rendering consume that presentation. Captions, controls, replica records, messages, comparison, outcomes, and invariants must not infer algorithm state from DOM classes, animation progress, or a second copy of state.
 
@@ -367,7 +367,7 @@ kernel-supported client actions.
 
 The G-counter demo is the first instance. Alice, Bob, and Carol count birds on
 separate hikes and leave cumulative notes at known trail checkpoints. Three
-separate station records show only their local totals by default, making
+separate hiker records show only their local totals by default, making
 temporary disagreement visible before the notes arrive. A compact pill-shaped
 known checkpoint sits in the open space between them, shows how many notes
 have been left, and keeps a narrow newest-first log beneath it. At wide widths,
@@ -386,7 +386,7 @@ Readers control playback speed. The direct notebook controls are the primary
 sandbox path. The authored race is a secondary worked example beneath the
 network, and reset returns focus to the first direct notebook control.
 An optional `Guided observations` layer explains pairwise maximum and repeated
-checkpoint notes with signal-colored `rough-notation` circle and box marks,
+checkpoint notes with sulfur-colored `rough-notation` circle and box marks,
 using the same annotation library and flash lifecycle as Watershed. The counts
 for Alice, Bob, and Carol appear in a ruled table after
 disclosure. Structure demos do not inherit the observation console's partition
@@ -408,8 +408,8 @@ components appear only in the `Explain why` disclosure. The PN-counter does
 not add playback speed, guided observations, or a replay control.
 
 The SharedCounter demo follows the PN-counter lesson but changes the central
-mechanism. The middle station is a rectangular ranger sequencer, not a neutral
-checkpoint. Unnumbered sulfur notes travel from a hiker to the ranger. The
+mechanism. The middle element is the ranger station: a rectangular sequencer, not a
+neutral checkpoint. Unnumbered sulfur notes travel from a hiker to the ranger. The
 ranger assigns the next `SN`, records the signed delta in a compact newest-first
 log, and sends clear numbered copies to all three replicas. Replica controls
 stay active while outbound and broadcast motion overlap. The authored race
@@ -473,7 +473,7 @@ Feedback, state, and trace motion use the shipped 120ms, 220ms, and 420ms
 durations with the shared accelerating exit curve. The G-counter transport uses
 a 1000ms hop at `1×` so readers can follow each checkpoint note; its speed control
 ranges from `¼×` to `2×`. Its 10px transport dots use Watershed's fixed-size
-30%-to-100% opacity motion and `ease-in-out` timing. Motion may show a signal
+30%-to-100% opacity motion and `ease-in-out` timing. Motion may show a note
 traveling to a queue or destination, a route separating, or a record arriving;
 state commits at discrete frames.
 The PN-counter and SharedCounter use the same 1000ms Sluice hop and transport
@@ -488,7 +488,7 @@ With reduced motion, all animation, transition, and smooth scrolling stop. State
 
 - **Do** show each replica's local observation and make the boundary of that knowledge explicit.
 - **Do** derive every live label, queue, comparison, inspector value, outcome, and invariant from the selected trace frame.
-- **Do** pair color with labels, station geometry, line style, route breaks, or position.
+- **Do** pair color with labels, hiker-mark geometry, line style, route breaks, or position.
 - **Do** preserve article measure, semantic reading order, keyboard-sized controls, and static initial lab content.
 - **Do** use chart rules only where they organize real records, paths, or coordinates.
 
@@ -497,5 +497,5 @@ With reduced motion, all animation, transition, and smooth scrolling stop. State
 - **Don't** imply a global observer or let animation represent unrecorded intermediate simulation state.
 - **Don't** use dark glowing dashboards, neon effects, glass panels, cream-paper editorial styling, gradient blobs, or rounded SaaS cards.
 - **Don't** turn atlas territories into equal promotional cards or hide mobile navigation behind a hamburger.
-- **Don't** use monospace for prose, generic glyph icons for station identity, or color as the only state cue.
+- **Don't** use monospace for prose, generic glyph icons for hiker identity, or color as the only state cue.
 - **Don't** add decorative graph paper to every surface; the ruled field belongs only where observations are being charted.

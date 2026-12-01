@@ -77,7 +77,7 @@ test("concurrent add and remove have identical observation outcomes with reduced
   expect(outcomes[1]).toEqual(outcomes[0]);
 });
 
-test("the publication exposes its observatory foundation", async ({ page }) => {
+test("the publication exposes its design foundation", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveCSS("background-color", "oklch(0.96 0.025 225)");
@@ -119,7 +119,7 @@ test("identity marks keep labeled geometry without JavaScript or motion", async 
   }
 });
 
-test("observatory foundation primitives provide field-aware focus and type roles", async ({ page }) => {
+test("design foundation primitives provide field-aware focus and type roles", async ({ page }) => {
   await page.goto("/");
   await page.locator("main").evaluate((main) => {
     const field = document.createElement("section");

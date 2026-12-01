@@ -20,7 +20,7 @@ structure has its own page and a quick-facts label. Seven published reference
 sheets each include a deterministic browser lab:
 Local history, Partial order, Lamport clocks, Vector clocks, Dots and causal
 context, Multi-value registers, and Observed-remove sets.
-The observatory setting helps you compare what each replica has observed; it
+The hiker story helps you compare what each replica has observed; it
 does not imply that a replica has a global view. The release includes the seven
 sheets, landing page, structures index, counter-family and set-family pages,
 dedicated G-counter, PN-counter, SharedCounter, GSet, TwoPSet,

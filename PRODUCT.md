@@ -137,7 +137,7 @@ Auto-deliver is on by default, so each note reaches the other hikers
 immediately. Readers can turn it off to hold several notes, then turn it back on
 to share them. The demo animates notes between hikers and checkpoints at a
 reader-controlled speed. Guided observations explain pairwise maximum and add
-timed callouts and signal-colored marks to the local values and checkpoint.
+timed callouts and sulfur-colored marks to the local values and checkpoint.
 
 The PN-counter lesson continues the same hike after the three friends agree on
 10 birds. The lesson derives a PN-counter from two G-counters: the positive
