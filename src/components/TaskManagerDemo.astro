@@ -30,7 +30,7 @@ import "../styles/structure-demo-shell.css";
       </section>
       <section>
         <h3>Task</h3>
-        <p>Completion closes the whole roster.</p>
+        <p>Completion closes the whole line.</p>
         <ul data-task-state><li>Dispatch desk open.</li></ul>
       </section>
     </div>
@@ -40,10 +40,10 @@ import "../styles/structure-demo-shell.css";
         <Fragment>
           <section class="queue-worker" data-worker={id}>
             <header><StationMark station={id} size="lg" /><h3>{demoReplicaName(id)}</h3></header>
-            <p><span>Roster status</span><strong data-roster-status>Not volunteering</strong></p>
+            <p><span>Line status</span><strong data-roster-status>Not volunteering</strong></p>
             <div>
               <button type="button" data-task-action="volunteer" disabled>Volunteer</button>
-              <button type="button" data-task-action="abandon" disabled>Leave roster</button>
+              <button type="button" data-task-action="abandon" disabled>Leave the line</button>
               <button type="button" data-task-action="complete" disabled>Complete task</button>
               <button type="button" data-task-action="disconnect" disabled>Disconnect</button>
             </div>
@@ -52,7 +52,7 @@ import "../styles/structure-demo-shell.css";
             <aside class="queue-exchange" aria-label="Sequencer and operation log">
               <div class="queue-sequencer" data-relay-node>
                 <h3>Sequencer</h3>
-                <p>Numbers roster operations and shares connection changes.</p>
+                <p>Numbers line operations and shares connection changes.</p>
                 <output data-sequence>SN 0</output>
               </div>
               <ol data-log aria-label="TaskManager operation log, newest first" reversed>
@@ -73,7 +73,7 @@ import "../styles/structure-demo-shell.css";
       </div>
       <button type="button" data-worked-example disabled>Run promotion example</button>
       <button type="button" data-reset disabled>Reset</button>
-      <p data-enhancement-note>Enable JavaScript to run the roster. The expected result remains in the lesson.</p>
+      <p data-enhancement-note>Enable JavaScript to run the line. The expected result remains in the lesson.</p>
     </div>
     <p role="status" data-status>Ready: the dispatch desk is unassigned.</p>
     <p role="alert" data-error hidden></p>
@@ -344,7 +344,7 @@ import "../styles/structure-demo-shell.css";
 
     private actionLabel(action: TaskLog["action"]) {
       if (action === "volunteer") return "volunteer for dispatcher";
-      if (action === "abandon") return "leave the roster";
+      if (action === "abandon") return "leave the line";
       if (action === "complete") return "complete the dispatch task";
       return "disconnect";
     }

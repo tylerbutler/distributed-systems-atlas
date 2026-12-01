@@ -239,10 +239,11 @@ export const remainingStructures: RemainingStructure[] = [
     module: "task_manager_kernel",
     tagline: "Assign one active worker and keep ordered replacements ready.",
     rule: "The first connected volunteer owns the task. Leaving or disconnecting promotes the next volunteer.",
-    story: "The ranger needs one person at the dispatch desk throughout the storm. Alice, Bob, and Carol volunteer in order so the next connected hiker can take over without another election.",
-    localVisibility: "A client tracks its own pending volunteer or leave request so it does not send the same intent twice. Assignment and waiting positions remain unconfirmed until the sequencer numbers the operation.",
+    story: "Someone must staff the dispatch desk throughout the storm. Claims would make one hiker its permanent owner; here, the next volunteer takes over if the first leaves. Alice, Bob, and Carol volunteer in order.",
+    storyTitle: "Three hikers volunteer for one duty",
+    localVisibility: "Each hiker remembers their own pending request so they do not send it twice. Who works the desk, and who waits where, stays unconfirmed until the ranger numbers the request.",
     raceLabel: "Run promotion example",
-    recordLabel: "Duty roster",
+    recordLabel: "Volunteer line",
     messageLabel: "Volunteer note",
     sources: [{ name: "task_manager_kernel", path: "task_manager_kernel.gleam" }],
     operations: [
@@ -266,7 +267,18 @@ export const remainingStructures: RemainingStructure[] = [
       B: "volunteer Bob · place in line pending",
       C: "volunteer Carol · place in line pending",
     },
-    result: "Alice is assigned first, with Bob and Carol waiting in order. When Alice disconnects, Bob is promoted without a new election. When Bob completes the task, TaskManager clears the whole dispatcher roster instead of promoting Carol.",
+    result: "Alice is assigned first, with Bob and Carol waiting in order. When Alice disconnects, Bob is promoted without a new election. When Bob completes the task, TaskManager clears the whole volunteer line instead of promoting Carol.",
+    limit: {
+      title: "Failover moves the duty, not the work",
+      paragraphs: [
+        "TaskManager coordinates responsibility, not the work itself. When Bob takes over, the application still decides how to resume what Alice left half done. Completing the task also clears the whole line, and every change needs the ranger station.",
+      ],
+    },
+    next: {
+      name: "PactMap",
+      href: "/structures/pact-map/",
+      text: "changes a shared plan only when every connected hiker agrees.",
+    },
   },
   {
     id: "pact-map",

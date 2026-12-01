@@ -82,7 +82,7 @@ const factsById: Record<string, ComponentProps<typeof StructureFacts>> = {
     model: "Sequenced FIFO volunteer queue per named task",
     updates: "Volunteer, leave, complete, or disconnect",
     merge: "The queue head is assigned; later volunteers wait in order",
-    delivery: "Operations use the sequencer; roster loss removes disconnected clients",
+    delivery: "A sequencer orders requests; a disconnect removes that client from every line",
     bestFor: "Long-lived duties that need automatic failover",
     cost: "One ordered client queue per active task",
   },
@@ -202,7 +202,8 @@ const operationNames = structure.operations.length === 1
           <p>
             Each hiker writes a volunteer request for the same named task. The
             first accepted volunteer works the desk; the other accepted
-            volunteers form its replacement line.
+            volunteers form its replacement line. As with Claims, the
+            ranger's numbers decide who is first.
           </p>
         ) : isPactMap ? (
           <p>
@@ -631,14 +632,9 @@ const operationNames = structure.operations.length === 1
             <ol class="text-mechanics">
               <li><strong>Volunteer for a named task.</strong> Accepted volunteers join that task's queue in sequence-number order.</li>
               <li><strong>Assign the queue head.</strong> The first connected client is active. The remaining clients wait in a known order.</li>
-              <li><strong>Promote after departure.</strong> A voluntary leave operation or a roster disconnect removes that client. If the client was active, the next connected volunteer becomes active.</li>
+              <li><strong>Promote after departure.</strong> A voluntary leave or a disconnect removes that client. If the client was active, the next connected volunteer becomes active.</li>
               <li><strong>Complete the task.</strong> Only the active client can submit completion. Completion closes the task and clears its full volunteer queue.</li>
             </ol>
-            <p>
-              TaskManager coordinates responsibility, not the work itself. The
-              application still decides how to resume a partially completed
-              duty after failover.
-            </p>
             <p>
               A disconnect is not another volunteer operation. The runtime
               updates the connected-client roster, and the kernel removes that

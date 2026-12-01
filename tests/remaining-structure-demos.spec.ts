@@ -483,7 +483,7 @@ test("remaining lessons retain content without JavaScript", async ({ browser }) 
     await expect(taskDemo.locator("[data-worker]")).toHaveCount(3);
     await expect(taskDemo.locator("[data-assigned] li")).toHaveText("No dispatcher assigned.");
     await expect(taskDemo.getByRole("button").first()).toBeDisabled();
-    await expect(taskDemo).toContainText("Enable JavaScript to run the roster");
+    await expect(taskDemo).toContainText("Enable JavaScript to run the line");
     await page.goto("/structures/pact-map/");
     const pactDemo = page.getByTestId("pact-map-demo");
     await expect(pactDemo.locator("[data-worker]")).toHaveCount(3);

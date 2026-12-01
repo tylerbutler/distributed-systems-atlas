@@ -127,12 +127,12 @@ export const claimsTerm: GlossaryTerm = {
 
 export const fifoWorkQueueTerm: GlossaryTerm = {
   term: "FifoWorkQueue",
-  definition: "A sequenced first-in, first-out work queue where one worker acquires each job, then completes it or returns it to the back of the queue.",
+  definition: "A sequenced first-in, first-out work queue where one worker takes each job, then completes it or returns it to the back of the queue.",
 };
 
 export const taskManagerTerm: GlossaryTerm = {
   term: "TaskManager",
-  definition: "A duty roster with one person assigned to each task. Volunteers wait in order so the next connected person can take over.",
+  definition: "Assigns one person to each named task. Volunteers wait in line so the next connected person can take over.",
 };
 
 export const pactMapTerm: GlossaryTerm = {
