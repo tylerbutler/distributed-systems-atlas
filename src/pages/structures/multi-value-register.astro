@@ -14,17 +14,16 @@ import "../../styles/set-lesson.css";
   illustrationId="structures-multi-value-register"
 >
     <Fragment slot="summary">
-      The hikers still need one trail status for the morning bulletin.
-      Alice reports that Eagle Creek is open while Bob reports that it is
-      closed. Neither hiker has seen the other's note, so neither report
-      corrects the other.
+      The LWWRegister discarded one report. This time, Alice reports that
+      Eagle Creek is open while Bob reports that it is closed. Neither hiker
+      has seen the other's note, so the notebooks keep both reports.
     </Fragment>
 
     <StructureFacts
       structure="MvRegister"
       family="CRDT"
       model="State-based multi-value register"
-      updates="Causally tagged string writes"
+      updates="Text writes with a dot and causal context"
       merge="Keep writes that are concurrent; replace only observed history."
       delivery="Safe under repeated and out-of-order delivery"
       bestFor="One line where valid concurrent answers need explicit resolution"
@@ -34,9 +33,10 @@ import "../../styles/set-lesson.css";
     <section aria-labelledby="siblings-title">
       <h2 id="siblings-title">Two notebooks hold two current answers</h2>
       <p>
-        Alice writes <code>Trail open</code> in her notebook and marks it as
-        her first write, <code>A:1</code>. Before that note reaches Bob, he
-        writes <code>Trail closed</code> and marks it <code>B:1</code>. Each
+        Alice writes <code>Trail open</code> in her notebook and tags it with
+        a <a href="/glossary/#dot">dot</a>, <code>A:1</code>, as in the
+        observed-remove set. Before that note reaches Bob, he writes
+        <code>Trail closed</code> and tags it <code>B:1</code>. Each
         notebook contains one valid local answer, but neither write includes
         evidence that its writer saw the other report.
       </p>
@@ -101,8 +101,8 @@ import "../../styles/set-lesson.css";
     <section aria-labelledby="resolve-title">
       <h2 id="resolve-title">Carol resolves what she observed</h2>
       <p>
-        Carol's notebook now holds both siblings and the combined history
-        <code>[A:1, B:1]</code>. She walks to Eagle Creek, inspects the bridge,
+        Carol's notebook now holds both siblings and her causal context, the
+        record of the writes she has seen: <code>[A:1, B:1]</code>. She walks to Eagle Creek, inspects the bridge,
         and chooses a new trail status. Her new note records that she wrote it
         after seeing both earlier reports.
       </p>
@@ -111,6 +111,21 @@ import "../../styles/set-lesson.css";
         that Carol observed. It cannot replace a report that Carol had not yet
         received. That unseen report would remain as another current
         alternative.
+      </p>
+    </section>
+
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">Someone must resolve the siblings</h2>
+      <p>
+        An MvRegister never picks a winner. Every reader must handle more than
+        one value, and the siblings stay until someone writes a resolution
+        that observed them.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/register-map/">RegisterMap</a>, brings the ranger
+        station back: it numbers every version, and the reader chooses which
+        one to read.
       </p>
       <p>
         The linked reference lab exposes the write tags, causal context, delayed
@@ -126,10 +141,13 @@ import "../../styles/set-lesson.css";
       <p>
         <strong>Sources:</strong> Watershed's{" "}
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/mv_register_kernel.gleam">MV-register kernel</a>.
+        The multi-value register is described in{" "}
+        <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls the kernel through the Gleam toolkit
-        so three clients can keep and inspect concurrent writes.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit. The trail relay carries notes
+        without ordering them.
       </p>
     </section>
 
