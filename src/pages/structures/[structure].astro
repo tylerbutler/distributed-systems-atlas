@@ -101,7 +101,7 @@ const factsById: Record<string, ComponentProps<typeof StructureFacts>> = {
     model: "One JSON tree with object, array, number, and subtype operations",
     updates: "Insert, delete, replace, move, add, or edit at a JSON path",
     merge: "Transform each operation against concurrent sequenced work",
-    delivery: "A sequencer assigns SN; each operation carries the RSN its author saw",
+    delivery: "A sequencer numbers each operation; each operation records the last number its author saw",
     bestFor: "Collaborative structured documents with nested objects and ordered arrays",
     cost: "Recent operation log, transform rules, and one in-flight operation per client",
   },
@@ -146,7 +146,9 @@ const operationNames = structure.operations.length === 1
             ? "Two hikers edit the route"
             : isTextCrdt
               ? "Three hikers edit one field note"
-              : "At Eagle Creek"}
+              : isJsonOt
+                ? "Three hikers edit one incident report"
+                : "At Eagle Creek"}
         </h2>
         <p>{structure.story}</p>
         {isSequenceCrdt ? (
@@ -166,7 +168,7 @@ const operationNames = structure.operations.length === 1
           <p>
             Each hiker's notebook begins with <code>gate-key: unclaimed</code>.
             They send separate requests to the ranger, who can accept only one.
-            Until he numbers the requests and announces the result, every notebook
+            Until the ranger numbers the requests and announces the result, every notebook
             still shows the key as unclaimed.
           </p>
         ) : isFifoWorkQueue ? (
@@ -189,11 +191,10 @@ const operationNames = structure.operations.length === 1
           </p>
         ) : isJsonOt ? (
           <p>
-            Each notebook begins with the same incident report: Mill Race, a
-            gauge stage of 24, and an ordered crew list containing Ada and Ben.
-            Alice and Bob both insert a new crew member at position 0 before
-            either sees the other insertion. Carol changes a nested number at
-            <code> .gauge.stage</code>.
+            The report starts with site Mill Race, gauge stage 24, and crew
+            Ada and Ben. Alice inserts Cy and Bob inserts Dot at position 0,
+            before either sees the other's insertion. Carol adds 1 to the
+            nested number at <code>.gauge.stage</code>.
           </p>
         ) : <p>
           Each hiker keeps a {structure.recordLabel.toLowerCase()}. They write each
@@ -645,8 +646,8 @@ const operationNames = structure.operations.length === 1
               same index after both are accepted.
             </p>
             <p>
-              JsonOt preserves operations, not only final field values. A
-              component names a path and an action, such as list insert,
+              JsonOt preserves operations, not only final field values. Each
+              operation names a path and an action, such as list insert,
               object replace, list move, or number add.
             </p>
           </section>
@@ -655,11 +656,12 @@ const operationNames = structure.operations.length === 1
             <h2 id="json-sequence-title">The sequencer orders; each client transforms</h2>
             <p>
               JsonOt uses the same central sequence numbers as the other
-              sequenced structures. The sequencer does not inspect JSON and
+              sequenced structures; in the story, the ranger station assigns
+              them. The sequencer does not inspect JSON and
               does not rewrite an operation. It only assigns the shared order.
             </p>
             <p>
-              Each operation also carries a
+              As in RegisterMap, each operation also carries a
               <dfn><a href="/glossary/#reference-sequence-number"> reference sequence number</a></dfn>:
               the latest accepted sequence the author had seen. When an
               operation arrives, the client finds every operation in the gap
@@ -787,6 +789,19 @@ const operationNames = structure.operations.length === 1
         <h2 id="route-result">Read the result</h2>
         <p>{structure.result}</p>
       </section>
+
+      {structure.limit && (
+        <section aria-labelledby="limit-title">
+          <h2 id="limit-title">{structure.limit.title}</h2>
+          {structure.limit.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {structure.next && (
+            <p>
+              The next lesson, <a href={structure.next.href}>{structure.next.name}</a>,{" "}
+              {structure.next.text}
+            </p>
+          )}
+        </section>
+      )}
 
       <section aria-labelledby="source-title">
         <h2 id="source-title">Sources and implementation</h2>

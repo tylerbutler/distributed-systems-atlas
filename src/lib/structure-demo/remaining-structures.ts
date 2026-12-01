@@ -30,6 +30,8 @@ export type RemainingStructure = {
   local: Record<"A" | "B" | "C", string>;
   evidence: Record<"A" | "B" | "C", string>;
   result: string;
+  limit?: { title: string; paragraphs: string[] };
+  next?: { name: string; href: string; text: string };
 };
 
 export const sequenceStopMarks = { Falls: "A:4", Marsh: "B:4" } as const;
@@ -263,7 +265,7 @@ export const remainingStructures: RemainingStructure[] = [
     module: "json_ot_kernel",
     tagline: "Keep concurrent changes to nested JSON paths and array positions.",
     rule: "Transform each operation past concurrent sequenced operations before applying it to the current document.",
-    story: "The ranger's incident report has a site name, a nested gauge reading, and an ordered crew list. Alice and Bob both add a crew member at the front while Carol raises the gauge stage.",
+    story: "Each notebook holds the same incident report: a site name, a nested gauge reading, and an ordered crew list. Alice and Bob both add a crew member at the front while Carol raises the gauge stage.",
     localVisibility: "Alice immediately sees Cy at crew position 0, Bob sees Dot at the same position, and Carol sees the higher gauge stage. Each edit stays pending until the sequencer numbers it. Incoming operations are transformed against the concurrent work that their author had not seen.",
     raceLabel: "Race the document edits",
     recordLabel: "Incident report",
@@ -292,6 +294,17 @@ export const remainingStructures: RemainingStructure[] = [
       C: "number add · path /gauge/stage · +1",
     },
     result: "All three reports contain Cy and Dot in one deterministic crew order, and the nested gauge stage is 25. Bob's insertion path shifts when it is transformed past Alice's earlier sequenced insertion.",
+    limit: {
+      title: "Every pair of edits needs a transform",
+      paragraphs: [
+        "JsonOt needs the ranger station to order operations, and it needs a correct transform rule for every pair of operation types: insert against insert, move against delete, and so on. Each new operation type adds rules to get right.",
+      ],
+    },
+    next: {
+      name: "SequenceCrdt",
+      href: "/structures/sequence-crdt/",
+      text: "handles shifting positions without a sequencer: each item gets a stable ID.",
+    },
   },
   {
     id: "rich-text-ot",
