@@ -152,17 +152,7 @@ const operationNames = structure.operations.length === 1
       {facts && <StructureFacts {...facts} />}
 
       <section class="structure-story">
-        <h2>
-          {isSequenceCrdt
-            ? "Two hikers edit the route"
-            : isTextCrdt
-              ? "Three hikers edit one field note"
-              : isJsonOt
-                ? "Three hikers edit one incident report"
-                : isRichTextOt
-                  ? "Two hikers edit one report heading"
-                  : "At Eagle Creek"}
-        </h2>
+        <h2>{structure.storyTitle ?? "At Eagle Creek"}</h2>
         <p>{structure.story}</p>
         {isSequenceCrdt ? (
           <p>
@@ -186,12 +176,20 @@ const operationNames = structure.operations.length === 1
             same order.
           </p>
         ) : isClaims ? (
+          <>
           <p>
             Each hiker's notebook begins with <code>gate-key: unclaimed</code>.
             They send separate requests to the ranger, who can accept only one.
             Until the ranger numbers the requests and announces the result, every notebook
             still shows the key as unclaimed.
           </p>
+          <p>
+            No merge rule fits. Keeping every request would give one key to
+            three hikers, and last-writer-wins would take the key from a hiker
+            who already holds it. Someone has to decide, and here the ranger
+            does.
+          </p>
+          </>
         ) : isFifoWorkQueue ? (
           <p>
             The list is not a set of cards that workers choose from. A worker

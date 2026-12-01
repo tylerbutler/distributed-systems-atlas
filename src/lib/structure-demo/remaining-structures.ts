@@ -19,6 +19,7 @@ export type RemainingStructure = {
   tagline: string;
   rule: string;
   story: string;
+  storyTitle?: string;
   localVisibility?: string;
   raceLabel: string;
   recordLabel: string;
@@ -47,6 +48,7 @@ export const remainingStructures: RemainingStructure[] = [
     tagline: "Alice and Bob add trail stops to the same route without losing either one.",
     rule: "Give each trail stop its own ID, so adding or moving other stops does not change which one a note means.",
     story: "Alice and Bob revise their inspection route, an ordered list of trail stops, before either receives the other's edit.",
+    storyTitle: "Two hikers edit the route",
     raceLabel: "Race the route insertions",
     recordLabel: "Trail stop list",
     messageLabel: "Insertion note",
@@ -91,6 +93,7 @@ export const remainingStructures: RemainingStructure[] = [
     tagline: "Alice, Bob, and Carol can type in one field note without losing concurrent edits.",
     rule: "Give each character its own ID, as SequenceCrdt does for trail stops, so an edit names the characters around it instead of a position that may have moved.",
     story: "Alice and Bob revise the same sentence while Carol reads an older copy of the field note.",
+    storyTitle: "Three hikers edit one field note",
     raceLabel: "Crowd an insert before “weir”",
     recordLabel: "Field-note page",
     messageLabel: "Text-edit note",
@@ -138,6 +141,7 @@ export const remainingStructures: RemainingStructure[] = [
     tagline: "Choose one permanent claimant for a named responsibility.",
     rule: "The sequencer numbers claim requests. The first accepted claim fills that key permanently; later claims cannot replace or remove it.",
     story: "Alice, Bob, and Carol all volunteer to hold the only gate key.",
+    storyTitle: "Three hikers want one gate key",
     raceLabel: "Race the gate-key claims",
     recordLabel: "Claims state",
     messageLabel: "Pending request",
@@ -160,7 +164,18 @@ export const remainingStructures: RemainingStructure[] = [
       B: "Bob's claim · awaits a number",
       C: "Carol's claim · awaits a number",
     },
-    result: "The sequencer accepts Alice's claim first. Every replica records Alice as the permanent owner. Later claims for gate-key are rejected; the application must use a new key or create a new Claims state to start again.",
+    result: "The sequencer accepts Alice's claim first. Every replica records Alice as the permanent owner, and later claims for gate-key are rejected.",
+    limit: {
+      title: "A claim can never be released",
+      paragraphs: [
+        "Claims has no release, delete, or reset. If Alice loses the gate key or leaves the trail, the key still names her; the application must start a new key. Like every sequenced structure, Claims also needs the ranger station to decide.",
+      ],
+    },
+    next: {
+      name: "FifoWorkQueue",
+      href: "/structures/fifo-work-queue/",
+      text: "hands out work one job at a time, and a worker can give a job back.",
+    },
   },
   {
     id: "fifo-work-queue",
@@ -288,6 +303,7 @@ export const remainingStructures: RemainingStructure[] = [
     tagline: "Keep concurrent changes to nested JSON paths and array positions.",
     rule: "Transform each operation past concurrent sequenced operations before applying it to the current document.",
     story: "Each notebook holds the same incident report: a site name, a nested gauge reading, and an ordered crew list. Alice and Bob both add a crew member at the front while Carol raises the gauge stage.",
+    storyTitle: "Three hikers edit one incident report",
     localVisibility: "Alice immediately sees Cy at crew position 0, Bob sees Dot at the same position, and Carol sees the higher gauge stage. Each edit stays pending until the sequencer numbers it. Incoming operations are transformed against the concurrent work that their author had not seen.",
     raceLabel: "Race the document edits",
     recordLabel: "Incident report",
@@ -338,6 +354,7 @@ export const remainingStructures: RemainingStructure[] = [
     tagline: "Keep Alice's bold heading and Bob's new symbol in the same report.",
     rule: "OT for formatted text: each edit keeps, inserts, or deletes characters and can attach formatting, and each copy rewrites concurrent edits against the numbered history.",
     story: "Alice bolds the report heading while Bob appends the current trail symbol.",
+    storyTitle: "Two hikers edit one report heading",
     localVisibility: "Alice sees the bold heading as soon as she edits it; Bob sees his own addition too. They keep later edits aside and adjust each new note against work already in the report. The ranger's numbered reply confirms each edit.",
     raceLabel: "Race formatting and insertion",
     recordLabel: "Report page",
