@@ -34,17 +34,14 @@ import "../../styles/set-lesson.css";
       <h2 id="first-camera-title">Alice reports Eagle Creek</h2>
       <p>
         Alice finds the Eagle Creek camera and adds its name to her notebook.
-        Bob and Carol are out of radio range. They still have empty lists.
-      </p>
-      <p>
-        Each notebook stores a set of names. At this moment Alice has
-        <code>{"{ Eagle Creek }"}</code>, while Bob and Carol each have
-        <code>{"{}"}</code>. No hiker has a global survey yet.
+        Bob and Carol have not found her note yet, so their lists are still
+        empty.
       </p>
       <p>
         A <dfn><a href="/glossary/#gset">GSet</a></dfn> only adds members.
-        When the hikers exchange their notebooks, each replica keeps the union
-        of every name it has seen.
+        When a note arrives, the hiker adds every name on it to their
+        notebook; a name they already have is not added again. The notebook
+        keeps the union of every name the hiker has seen.
       </p>
       <TermCallout {...gSetTerm} />
       <figure>
@@ -58,8 +55,12 @@ import "../../styles/set-lesson.css";
             <tr><th scope="row">Old copy repeats</th><td>Eagle Creek</td><td>Eagle Creek</td><td>Eagle Creek</td></tr>
           </tbody>
         </table>
-        <figcaption>Union keeps one member even when the network delivers Alice's report more than once.</figcaption>
+        <figcaption>The union keeps one member even when the trail delivers Alice's report more than once.</figcaption>
       </figure>
+      <p>
+        If Bob reports Ridge Pass at the same time, the order of arrival does
+        not matter: every notebook ends with both names.
+      </p>
     </section>
 
     <SetStructureDemo
@@ -71,17 +72,18 @@ import "../../styles/set-lesson.css";
     />
 
     <section aria-labelledby="gset-limit-title">
-      <h2 id="gset-limit-title">Then the hikers need an active list</h2>
+      <h2 id="gset-limit-title">Names cannot be removed</h2>
       <p>
         Alice returns to Eagle Creek and finds that the old camera has been
-        taken down. The hikers no longer want a record of every camera ever
-        observed. They need the cameras that are active now, but Alice
-        has no valid GSet entry she can write to mean “remove Eagle Creek.”
+        taken down. The hikers now need a list of active cameras, but a GSet
+        cannot express “remove Eagle Creek.” If Alice erased the name from her
+        notebook, Carol's older note, which still lists Eagle Creek, would add
+        it back at the next merge.
       </p>
       <p>
-        A GSet cannot express that change. Removing the name locally would not
-        be monotonic, and Carol's delayed copy could restore it. The next set
-        adds permanent removal evidence instead of deleting history.
+        The next lesson,{" "}
+        <a href="/structures/two-p-set/">TwoPSet</a>, records removals on a
+        second page instead of erasing names.
       </p>
     </section>
 
@@ -89,12 +91,14 @@ import "../../styles/set-lesson.css";
       <h2 id="notes-title">Sources and implementation</h2>
       <p>
         <strong>Sources:</strong> Watershed's{" "}
-        <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/g_set_kernel.gleam">GSet kernel</a>
-        {" "}uses set union for confirmed, optimistic, and peer-to-peer state.
+        <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/g_set_kernel.gleam">GSet kernel</a>.
+        The grow-only set is described in{" "}
+        <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls Watershed through the Gleam toolkit
-        to share reports among three clients.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit. The trail relay carries notes
+        without ordering them.
       </p>
     </section>
 

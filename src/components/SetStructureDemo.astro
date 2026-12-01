@@ -35,7 +35,7 @@ function raceNote(replica: ReplicaId): string {
   if (kind === "g-set") {
     return replica === "C"
       ? "No note in this race"
-      : `Additions page: ${cameraByReplica[replica]}`;
+      : `Report: ${cameraByReplica[replica]}`;
   }
   if (kind === "two-p-set") {
     return replica === "A"

@@ -40,8 +40,9 @@ function operationLabel(operation: SetDemoOperation): string {
   }`;
 }
 
-function noteLabel(operation: SetDemoOperation): string {
+function noteLabel(operation: SetDemoOperation, kind: SetDemoKind): string {
   if (operation.action === "add") {
+    if (kind === "g-set") return `Report: ${operation.element}`;
     return `Additions page: ${operation.element}${
       operation.tag ? ` as ${operation.tag}` : ""
     }`;
@@ -288,7 +289,7 @@ class SetStructureDemoElement extends HTMLElement {
       `[data-paper-note-text="${replica.id}"]`,
     )!;
     note.textContent = latestNote
-      ? noteLabel(latestNote)
+      ? noteLabel(latestNote, this.kind)
       : note.dataset.initialNote ?? "";
     this.querySelector<HTMLElement>(`[data-replica-state="${replica.id}"]`)!.textContent =
       view.canDeliver
