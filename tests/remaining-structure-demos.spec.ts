@@ -204,7 +204,7 @@ test("TaskManager queues volunteers, promotes on disconnect, and completes", asy
   await expect(demo.locator("[data-waiting] li")).toHaveText("No volunteers waiting.");
 });
 
-test("PactMap keeps the accepted value until the frozen roster clears", async ({ page }) => {
+test("PactMap keeps the accepted value until the signer list is empty", async ({ page }) => {
   await page.goto("/structures/pact-map/");
   const demo = page.getByTestId("pact-map-demo");
   await expect(demo.locator("[data-worker]")).toHaveCount(3);

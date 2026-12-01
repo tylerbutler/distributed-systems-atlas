@@ -32,7 +32,7 @@ export type RemainingStructure = {
   evidence: Record<"A" | "B" | "C", string>;
   result: string;
   limit?: { title: string; paragraphs: string[] };
-  next?: { name: string; href: string; text: string };
+  next?: { name: string; href: string; text: string; lead?: string };
 };
 
 export const sequenceStopMarks = { Falls: "A:4", Marsh: "B:4" } as const;
@@ -288,9 +288,10 @@ export const remainingStructures: RemainingStructure[] = [
     name: "PactMap",
     module: "pact_map_kernel",
     tagline: "Keep the current plan until everyone connected at the proposal approves the replacement or leaves.",
-    rule: "A sequenced proposal freezes the connected roster. The replacement becomes readable after every required signer accepts or leaves.",
-    story: "The current closure directs hikers to north-gate. Alice proposes ridge-pass instead, but the ranger must keep north-gate in force until every hiker who was connected when the proposal arrived has cleared the change.",
-    localVisibility: "A proposal does not replace the accepted value. After the sequencer freezes the required roster, each hiker can queue one signoff. The accepted value changes only when no required signers remain.",
+    rule: "A numbered proposal copies the connected roster into its signer list. The replacement becomes readable after every hiker on that list signs off or leaves.",
+    story: "TaskManager let the ranger pick one hiker. Here, every hiker must agree. The accepted plan sends hikers out by the north gate. Alice proposes ridge-pass instead, and every notebook keeps north-gate until each hiker who was connected when the proposal arrived has signed off or left.",
+    storyTitle: "Three hikers agree on one plan",
+    localVisibility: "A proposal does not replace the accepted plan. Once the ranger numbers it and fixes the signer list, each hiker can send one signoff. The plan changes only when the signer list is empty.",
     raceLabel: "Run roster-change example",
     recordLabel: "Closure agreement",
     messageLabel: "Agreement note",
@@ -315,7 +316,19 @@ export const remainingStructures: RemainingStructure[] = [
       B: "Bob signs off",
       C: "Carol signs off",
     },
-    result: "North-gate remains readable while ridge-pass is pending. Alice and Bob sign off. When Carol leaves the frozen roster, no required signers remain, so ridge-pass becomes the accepted closure target.",
+    result: "North-gate remains readable while ridge-pass is pending. Alice and Bob sign off. When Carol leaves the roster, the signer list is empty, so ridge-pass becomes the accepted plan.",
+    limit: {
+      title: "Agreement covers only who was connected",
+      paragraphs: [
+        "PactMap gives unanimity among the hikers connected when the proposal was numbered. It does not wait for hikers who join later, and a hiker who leaves cannot block the change forever. Each key can hold only one pending proposal, and every step needs the ranger station.",
+      ],
+    },
+    next: {
+      lead: "To compare every structure you have met, read",
+      name: "CRDT, DDS, and OT",
+      href: "/structures/models/",
+      text: "which sets the three ways shared data can agree side by side.",
+    },
   },
   {
     id: "json-ot",

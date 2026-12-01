@@ -14,7 +14,7 @@ import "../styles/structure-demo-shell.css";
         <h2 id="pact-map-demo-title">Approve the closure plan</h2>
         <p>Keep the current plan readable while every required hiker reviews its replacement.</p>
       </div>
-      <p class="queue-rule"><span>Agreement rule</span><strong>Every frozen-roster member must sign or leave</strong></p>
+      <p class="queue-rule"><span>Agreement rule</span><strong>Everyone on the signer list must sign or leave</strong></p>
     </header>
 
     <div class="queue-board" aria-label="PactMap agreement state">
@@ -29,8 +29,8 @@ import "../styles/structure-demo-shell.css";
         <ul data-pending-value><li>No proposal pending.</li></ul>
       </section>
       <section>
-        <h3>Waiting on</h3>
-        <p>Frozen when the proposal sequences.</p>
+        <h3>Signer list</h3>
+        <p>Copied from the roster when the ranger numbers the proposal.</p>
         <ul data-signoffs><li>No signoffs required.</li></ul>
       </section>
     </div>
@@ -51,7 +51,7 @@ import "../styles/structure-demo-shell.css";
             <aside class="queue-exchange" aria-label="Sequencer and operation log">
               <div class="queue-sequencer" data-relay-node>
                 <h3>Sequencer</h3>
-                <p>Freezes the proposal roster and numbers each signoff.</p>
+                <p>Copies the roster into the signer list and numbers each signoff.</p>
                 <output data-sequence>SN 0</output>
               </div>
               <ol data-log aria-label="PactMap operation log, newest first" reversed>
@@ -68,7 +68,7 @@ import "../styles/structure-demo-shell.css";
     <div class="queue-controls">
       <div>
         <h3>Run the worked example</h3>
-        <p>Alice proposes ridge-pass. Alice and Bob sign. Carol leaves the frozen roster, which clears the last required signoff.</p>
+        <p>Alice proposes ridge-pass. Alice and Bob sign. Carol leaves the roster, which clears the last signoff.</p>
       </div>
       <button type="button" data-worked-example disabled>Run roster-change example</button>
       <button type="button" data-reset disabled>Reset</button>
@@ -139,7 +139,7 @@ import "../styles/structure-demo-shell.css";
         await this.deliver();
         await this.disconnect("C");
         broadcast.checked = autoDeliver;
-        this.render("Carol left the frozen roster. Ridge-pass is now accepted.");
+        this.render("Carol left the roster. Ridge-pass is now accepted.");
       });
       this.querySelector<HTMLButtonElement>("[data-reset]")!.addEventListener("click", () => this.reset());
       this.transport.addEventListener(autoDeliveryChangeEvent, () => {

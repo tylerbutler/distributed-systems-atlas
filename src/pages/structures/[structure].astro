@@ -90,11 +90,11 @@ const factsById: Record<string, ComponentProps<typeof StructureFacts>> = {
     structure: "PactMap",
     family: "DDS",
     model: "Map entries with accepted and pending values",
-    updates: "Propose, sign off, or remove a roster member",
-    merge: "A proposal settles when its frozen signoff list is empty",
+    updates: "Propose, sign off, or leave the roster",
+    merge: "A proposal takes effect when its signer list is empty",
     delivery: "The sequencer orders proposals, signoffs, and roster leaves",
     bestFor: "Configuration changes that need unanimous connected-client agreement",
-    cost: "Accepted value, pending value, and expected signer list per key",
+    cost: "Accepted value, pending value, and signer list per key",
   },
   "rich-text-ot": {
     structure: "RichTextOt",
@@ -208,8 +208,10 @@ const operationNames = structure.operations.length === 1
         ) : isPactMap ? (
           <p>
             Every notebook continues to show north-gate as the accepted plan.
-            The ridge-pass proposal is a separate pending value until its
-            frozen signer list becomes empty.
+            The ridge-pass proposal waits beside it. Who must agree depends
+            on who was connected when the proposal arrived, and only one
+            shared order can fix that moment. So the ranger numbers the
+            proposal and copies the connected roster into its signer list.
           </p>
         ) : isJsonOt ? (
           <p>
@@ -650,19 +652,10 @@ const operationNames = structure.operations.length === 1
             <h2 id="pact-map-mechanics-title">From a proposal to an accepted value</h2>
             <ol class="text-mechanics">
               <li><strong>Keep the accepted value.</strong> Reads continue to return north-gate while a replacement waits.</li>
-              <li><strong>Sequence one proposal.</strong> The proposal records ridge-pass and freezes the connected roster as Alice, Bob, and Carol.</li>
-              <li><strong>Remove each obligation.</strong> A signoff removes its author from the expected list. A sequenced roster leave removes that member too.</li>
-              <li><strong>Settle when the list is empty.</strong> The pending value becomes accepted only after no required signers remain.</li>
+              <li><strong>Number one proposal.</strong> The proposal records ridge-pass and copies the connected roster into a signer list: Alice, Bob, and Carol.</li>
+              <li><strong>Remove each signer.</strong> A signoff removes its author from the signer list. A hiker who leaves the roster is removed too.</li>
+              <li><strong>Settle when the list is empty.</strong> The pending value becomes the accepted plan when no signers remain.</li>
             </ol>
-            <p>
-              PactMap provides unanimity among the clients connected when the
-              proposal sequences. It does not wait for clients that join later,
-              and a departed client cannot block the pact forever.
-            </p>
-            <p>
-              One key can hold only one pending proposal. Another writer must
-              wait until the current pact settles before proposing a new value.
-            </p>
           </section>
         </>
       )}
@@ -835,7 +828,7 @@ const operationNames = structure.operations.length === 1
           {structure.limit.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
           {structure.next && (
             <p>
-              The next lesson, <a href={structure.next.href}>{structure.next.name}</a>,{" "}
+              {structure.next.lead ?? "The next lesson,"} <a href={structure.next.href}>{structure.next.name}</a>,{" "}
               {structure.next.text}
             </p>
           )}
