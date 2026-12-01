@@ -704,8 +704,8 @@ test("SequenceCrdt uses the reading column and a wider sandbox", async ({ page }
     await expect(relay.locator("[data-note-log]")).toHaveCSS("min-height", "160px");
     await expect(notebook.locator("figcaption")).toContainText("Each highlight shows a trail stop new to that notebook.");
     await expect(article.locator("#route-setup")).not.toContainText("not set additions");
-    await expect(article.locator("#route-setup > p")).toContainText("a unique name");
-    await expect(article.locator("#route-setup > p")).toContainText("put concurrent insertions in the same order");
+    await expect(article.locator('#route-setup > p a[href="/glossary/#dot"]')).toHaveCount(1);
+    await expect(article.locator('#route-setup > p a[href="/structures/observed-remove-set/"]')).toHaveCount(1);
     await expect(notebook.locator("table")).toHaveCSS("font-size", "14px");
     const hikerColumn = notebook.locator("tbody th").first();
     expect((await hikerColumn.boundingBox())!.width).toBeGreaterThanOrEqual(90);

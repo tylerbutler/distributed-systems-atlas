@@ -49,7 +49,7 @@ export const remainingStructures: RemainingStructure[] = [
     story: "Alice and Bob revise their inspection route, an ordered list of trail stops, before either receives the other's edit.",
     raceLabel: "Race the route insertions",
     recordLabel: "Trail stop list",
-    messageLabel: "Insertion slip",
+    messageLabel: "Insertion note",
     sources: [{ name: "sequence_kernel", path: "sequence_kernel.gleam" }],
     operations: [
       "sequence_kernel.p2p_insert",
@@ -66,9 +66,20 @@ export const remainingStructures: RemainingStructure[] = [
     evidence: {
       A: "Trail stop ID",
       B: "Trail stop ID",
-      C: "No slip in this race",
+      C: "No note in this race",
     },
     result: "Both new trail stops target the gap before Weir. Falls has ID A:4, and Marsh has ID B:4. Every notebook compares those IDs the same way, placing Falls before Marsh.",
+    limit: {
+      title: "Concurrent stops follow ID order",
+      paragraphs: [
+        "When Alice and Bob insert into the same gap, every notebook agrees on the order, but the order comes from the IDs, not from what the hikers meant: Falls comes first only because A sorts before B. Every stop also carries its ID and an ordering reference.",
+      ],
+    },
+    next: {
+      name: "TextCrdt",
+      href: "/structures/text-crdt/",
+      text: "applies the same idea to every character in a field note.",
+    },
   },
   {
     id: "text-crdt",
@@ -82,7 +93,7 @@ export const remainingStructures: RemainingStructure[] = [
     story: "Alice and Bob revise the same sentence while Carol reads an older copy of the field note.",
     raceLabel: "Crowd an insert before “weir”",
     recordLabel: "Field-note page",
-    messageLabel: "Text-edit slip",
+    messageLabel: "Text-edit note",
     sources: [{ name: "text_kernel", path: "text_kernel.gleam" }],
     operations: [
       "text_kernel.insert",
@@ -102,7 +113,7 @@ export const remainingStructures: RemainingStructure[] = [
     evidence: {
       A: "still ID A:1 · before weir",
       B: "calm ID B:1 · before weir",
-      C: "No slip in this race",
+      C: "No note in this race",
     },
     result: "Alice and Bob target the same place before “weir.” Both words remain after delivery because TextCrdt identifies the nearby symbols instead of relying on one changing character offset.",
   },
@@ -153,7 +164,7 @@ export const remainingStructures: RemainingStructure[] = [
     localVisibility: "A take, completion, or release does not change the shared board until the sequencer accepts it. The queue can therefore give one active holder a job without making a client-side request look final too early.",
     raceLabel: "Run release-to-tail example",
     recordLabel: "Work queue card",
-    messageLabel: "Request slip",
+    messageLabel: "Request note",
     sources: [{
       name: "ordered_collection_kernel",
       path: "ordered_collection_kernel.gleam",
@@ -194,7 +205,7 @@ export const remainingStructures: RemainingStructure[] = [
     localVisibility: "A client tracks its own pending volunteer or leave request so it does not send the same intent twice. Assignment and waiting positions remain unconfirmed until the sequencer numbers the operation.",
     raceLabel: "Run promotion example",
     recordLabel: "Duty roster",
-    messageLabel: "Volunteer slip",
+    messageLabel: "Volunteer note",
     sources: [{ name: "task_manager_kernel", path: "task_manager_kernel.gleam" }],
     operations: [
       "task_manager_kernel.volunteer",
@@ -232,7 +243,7 @@ export const remainingStructures: RemainingStructure[] = [
     localVisibility: "A proposal does not replace the accepted value. After the sequencer freezes the required roster, each hiker can queue one signoff. The accepted value changes only when no required signers remain.",
     raceLabel: "Run roster-change example",
     recordLabel: "Closure agreement",
-    messageLabel: "Agreement slip",
+    messageLabel: "Agreement note",
     sources: [{ name: "pact_map_kernel", path: "pact_map_kernel.gleam" }],
     operations: [
       "pact_map_kernel.set",
@@ -319,7 +330,7 @@ export const remainingStructures: RemainingStructure[] = [
     localVisibility: "Alice sees the bold heading as soon as she edits it; Bob sees his own addition too. They keep later edits aside and adjust each new note against work already in the report. The ranger's numbered reply confirms each edit.",
     raceLabel: "Race formatting and insertion",
     recordLabel: "Report page",
-    messageLabel: "Edit slip",
+    messageLabel: "Edit note",
     sources: [
       { name: "rich_text_kernel", path: "rich_text_kernel.gleam" },
       { name: "rich_text", path: "rich_text.gleam" },
@@ -338,7 +349,7 @@ export const remainingStructures: RemainingStructure[] = [
     evidence: {
       A: "bold the first 5 characters",
       B: "add ▲ after the first 11 characters",
-      C: "No slip in this race",
+      C: "No note in this race",
     },
     result: "The heading keeps its formatting and Bob's insertion remains.",
   },

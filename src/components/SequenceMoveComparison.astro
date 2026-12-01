@@ -8,9 +8,9 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
 
 <sequence-move-comparison data-testid="sequence-move-comparison" data-stage="ready" class="structure-demo-root">
   <section class="structure-demo-instrument" aria-labelledby="sequence-move-title">
-    <h2 id="sequence-move-title">Move a record, not its field target</h2>
+    <h2 id="sequence-move-title">Moving a stop changes its position, not its ID</h2>
     <p>
-      Both paths start with the same three trail records, all marked open.
+      Both paths start with the same three trail stops, all marked open.
       Alice moves Weir from index 1 to index 0. From the original view, Bob
       marks Weir blocked. Carol has received neither change.
     </p>
@@ -31,10 +31,10 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
       <button type="button" data-action="reset" disabled>Reset</button>
     </div>
     <section class="path" data-path="toy" aria-labelledby="sequence-toy-title">
-      <h3 id="sequence-toy-title">Naive toy: a stale numeric index</h3>
+      <h3 id="sequence-toy-title">Without IDs: edit by position</h3>
       <p>
-        The toy applies <code>status[1] = blocked</code> to the record at index 1
-        when the edit arrives. After the move, that record is Bridge, not Weir.
+        This path applies <code>status[1] = blocked</code> to the stop at index
+        1 when the edit arrives. After the move, that stop is Bridge, not Weir.
         This path intentionally uses no merge kernel.
       </p>
       <div class="clients">
@@ -52,12 +52,12 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
       </div>
     </section>
     <section class="path" data-path="native" aria-labelledby="sequence-native-title">
-      <h3 id="sequence-native-title">Composition: SequenceCrdt IDs + LWW-map fields</h3>
+      <h3 id="sequence-native-title">With IDs: SequenceCrdt plus an LWWMap</h3>
       <p>
-        The native sequence stores stable application record IDs. A native
-        LWW-map stores each record's status under that ID. Bob sends
-        <code>p2p_set("weir", "blocked")</code>, not a field edit at index 1.
-        The move changes order; the map retains the intended field target.
+        The SequenceCrdt stores each stop's ID. An LWWMap stores each stop's
+        status under that ID. Bob sends <code>p2p_set("weir", "blocked")</code>,
+        not an edit at index 1. The move changes order; the map keeps the
+        intended stop.
       </p>
       <div class="clients">
         {clients.map((client) => (

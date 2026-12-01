@@ -61,7 +61,7 @@ for (const example of [
     } else if (example.testId !== "shared-directory-demo") {
       await expect(demo.getByText("Note to share", { exact: true })).toHaveCount(3);
       await expect(demo.locator(".map-edit-slip").first()).not.toContainText(
-        "No slip in this race",
+        "No note in this race",
       );
     }
     await race.click();

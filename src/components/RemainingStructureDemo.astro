@@ -695,7 +695,7 @@ const hasSequencer = isTextCrdt || isCoordination;
     private setSequenceSlip(client: "A" | "B" | "C", description: string, example?: "Falls" | "Marsh"): void {
       const note = this.querySelector<HTMLElement>(`[data-client="${client}"] [data-client-note]`);
       const evidence = this.querySelector<HTMLElement>(`[data-client="${client}"] [data-client-evidence]`);
-      if (!note || !evidence) throw new Error(`Missing ${client} insertion slip`);
+      if (!note || !evidence) throw new Error(`Missing ${client} insertion note`);
       note.textContent = description;
       evidence.replaceChildren(...(example
         ? ["Trail stop ID: ", this.sequenceValue(example)]

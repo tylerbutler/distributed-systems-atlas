@@ -62,7 +62,7 @@ function buttonLabel(operation: MapOperation): string {
 
 function raceSlip(replica: ReplicaId): { body: string; evidence: string } {
   if (replica === "C") {
-    return { body: "No slip in this race", evidence: "Carol observes delivery" };
+    return { body: "No note in this race", evidence: "Carol observes delivery" };
   }
   if (kind === "or-map") {
     return replica === "A"

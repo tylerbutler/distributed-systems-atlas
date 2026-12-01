@@ -155,7 +155,15 @@ const operationNames = structure.operations.length === 1
           <p>
             The route begins Bridge, Weir, North gate. Alice adds Falls
             before Weir in her notebook. Bob adds Marsh before Weir in his.
-            Carol has not received either insertion slip, so her route is unchanged.
+            Carol has not received either insertion note, so her route is unchanged.
+          </p>
+          <p>
+            A note cannot say “insert at position 1.” Once Falls is in Alice's
+            notebook, Weir moves from position 1 to position 2, so a position
+            names a different stop in each notebook.{" "}
+            <a href="/structures/json-ot/">JsonOt</a> solved this with the
+            ranger: it orders the edits and rewrites positions. SequenceCrdt
+            needs no ranger. It names each stop by an ID that never changes.
           </p>
         ) : isTextCrdt ? (
           <p>
@@ -199,12 +207,12 @@ const operationNames = structure.operations.length === 1
         ) : <p>
           Each hiker keeps a {structure.recordLabel.toLowerCase()}. They write each
           change on a {structure.messageLabel.toLowerCase()} to send to the others.
-          The slip includes the details they need to agree on the result. In the
-          demo, you can see both the hiker's copy and the slip they send.
+          The note includes the details they need to agree on the result. In the
+          demo, you can see both the hiker's copy and the note they send.
         </p>}
-        {!isTextCrdt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
+        {!isSequenceCrdt && !isTextCrdt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
           <p>
-            Another hiker may act before the slip arrives. Each hiker uses the
+            Another hiker may act before the note arrives. Each hiker uses the
             rule to record the other's work when they receive it.
           </p>
         )}
@@ -391,7 +399,7 @@ const operationNames = structure.operations.length === 1
 
       {isSequenceCrdt && (
         <section id="route-setup" aria-labelledby="route-setup-title">
-          <h2 id="route-setup-title">Three notebooks before the notes arrive</h2>
+          <h2 id="route-setup-title">Each stop gets an ID</h2>
           <figure class="route-notebooks">
             <div class="route-table-scroll">
               <table aria-label="Each hiker's inspection route before and after sharing">
@@ -410,13 +418,18 @@ const operationNames = structure.operations.length === 1
             </figcaption>
           </figure>
           <p>
-            The starting trail stops already have IDs. Alice's new Falls gets <code>{sequenceStopMarks.Falls}</code>,
-            and Bob's new Marsh gets <code>{sequenceStopMarks.Marsh}</code>. Each replica-and-counter
-            pair has the form of a <dfn><a href="/glossary/#dot">dot</a></dfn>. It gives a trail stop
-            a unique name, so insertion notes can refer to that stop even when others are added nearby.
-            The sequence also uses these IDs to place new stops between existing ones and put
-            concurrent insertions in the same order after the notebooks exchange notes.
+            A <dfn><a href={`/glossary/#${structure.glossaryId}`}>SequenceCrdt</a></dfn>
+            {" "}gives every trail stop its own ID. Each ID is a{" "}
+            <dfn><a href="/glossary/#dot">dot</a></dfn>, as in the{" "}
+            <a href="/structures/observed-remove-set/">observed-remove set</a>,
+            and a new ID uses a counter one higher than any the hiker has seen:
+            the starting stops are A:1 to A:3, so Alice's Falls gets{" "}
+            <code>{sequenceStopMarks.Falls}</code> and Bob's Marsh gets{" "}
+            <code>{sequenceStopMarks.Marsh}</code>. Notes refer to stops by ID,
+            so a note still means the same stop when others are added nearby.
+            When two stops land in the same gap, every notebook orders them by ID.
           </p>
+          <TermCallout term={structure.name} definition={structure.rule} />
           <TermCallout
             term="dot"
             definition="A unique replica-and-counter pair. Here, the pair identifies a trail stop."
@@ -744,7 +757,7 @@ const operationNames = structure.operations.length === 1
         </>
       )}
 
-      {!isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
+      {!isSequenceCrdt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
         <>
           <p>
             A <dfn><a href={`/glossary/#${structure.glossaryId}`}>{structure.name}</a></dfn>
@@ -769,7 +782,7 @@ const operationNames = structure.operations.length === 1
                     ? "Keep the accepted plan visible while signoffs and roster changes clear a pending replacement."
                     : isJsonOt
                       ? "Turn off Auto-deliver to compare three optimistic JSON documents. Turn it back on to watch same-index list operations transform and converge."
-            : "Alice and Bob act before either receives the other's slip. Carol receives their notes too and checks that all three copies agree."}
+            : "Alice and Bob act before either receives the other's note. Carol receives their notes too and checks that all three copies agree."}
         </p>
       </section>
 
