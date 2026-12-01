@@ -8,8 +8,8 @@ import "../../styles/set-lesson.css";
 ---
 
 <StructureLessonLayout title="OR-map" description="Alice crosses out a stockpile entry while Bob records a new crate delivery." articleClass="register-lesson" illustrationId="structures-or-map">
-    <Fragment slot="summary">Alice, Bob, and Carol each have a copy of the Eagle Creek stockpile list. Alice crosses out the old listing while Bob records a new delivery. Neither has seen the other's note.</Fragment>
-    <StructureFacts structure="OR-map" family="CRDT" model="Observed-remove map with nested CRDT values" updates="Change a tally or remove a named entry" merge="Remove what was seen; keep unseen changes made at the same time." delivery="Safe under repeated and out-of-order delivery" bestFor="Named ledgers that retain unseen updates after a removal" cost="Entry identities, tally state, and a record of removals" />
+    <Fragment slot="summary">In an LWWMap, a crossing-out with a later time would erase a delivery its writer never saw. The hikers also track supplies: each notebook has a stockpile page where Eagle Creek holds 5 crates. Alice crosses out the old listing while Bob records a new delivery, before either has seen the other's note.</Fragment>
+    <StructureFacts structure="OR-map" family="CRDT" model="Observed-remove map with nested CRDT values" updates="Change a tally or remove a named entry" merge="Remove what was seen; keep unseen changes made at the same time." delivery="Safe under repeated and out-of-order delivery" bestFor="Named tallies that keep unseen updates after a removal" cost="Entry identities, tally state, and a record of removals" />
     <section aria-labelledby="identity-title">
       <h2 id="identity-title">Cross out only what you have seen</h2>
       <p>
@@ -22,7 +22,9 @@ import "../../styles/set-lesson.css";
       </p>
       <p>
         An <dfn><a href="/glossary/#or-map">OR-map</a></dfn> is an
-        observed-remove map: Alice can remove the entry she saw, but she
+        observed-remove map: the rule from the{" "}
+        <a href="/structures/observed-remove-set/">observed-remove set</a>,
+        applied to named lines. Alice can remove the entry she saw, but she
         cannot remove Bob's update before she receives it.
       </p>
       <TermCallout {...orMapTerm} />
@@ -79,8 +81,7 @@ import "../../styles/set-lesson.css";
         she has seen in the outer OR-map. Under that name, each notebook
         holds a <dfn><a href="/glossary/#pn-counter">PN-counter</a></dfn>
         for the crates. Bob records 3 more crates alongside the starting 5.
-        When the hikers exchange notes, they keep Bob's unseen change to
-        the line and merge the counter values. The result is 8. If two
+        The hikers merge the counter values, and the result is 8. If two
         hikers add crates without seeing each other's notes, both
         additions count after merging.
       </p>
@@ -88,22 +89,36 @@ import "../../styles/set-lesson.css";
       <aside class="perspective-note" aria-labelledby="or-map-perspective-title">
         <h3 class="term-callout-label" id="or-map-perspective-title">Alternative perspective</h3>
         <p>
-          Alice's cross-out names the Eagle Creek entry she has seen. Bob's
-          delivery creates a new version while their notebooks are apart,
-          so Alice cannot name it in her cross-out. When they compare notes,
-          they keep Eagle Creek on the list because Bob's version remains.
-          Their tally includes the starting 5 and his 3 new crates.
+          In the OR-set, each addition carried a dot. Here each change to a
+          line carries one. Alice's crossing-out removes the dots she has
+          seen. Bob's delivery added a new dot, so the line survives.
         </p>
       </aside>
       <p>
-        Watershed calls this <code>TallyMode</code>. One mode applies to
-        every named entry in the map. In <code>RegisterMode</code>, the
-        value is a last-writer-wins text register. In
-        <code>MvRegisterMode</code>, a multi-value register retains
-        concurrent text answers. In <code>OrSetMode</code>, the value is
-        a set of text members. All four modes use observed removal for
-        names; the nested value has its own merge rule. This demo uses
-        only <code>TallyMode</code>.
+        The crate count is one choice. Watershed's OR-map can hold other
+        values under each name, and each keeps its own merge rule: a{" "}
+        <a href="/structures/lww-register/">last-writer-wins register</a>
+        {" "}(<code>RegisterMode</code>), a{" "}
+        <a href="/structures/multi-value-register/">multi-value register</a>
+        {" "}(<code>MvRegisterMode</code>), or a{" "}
+        <a href="/structures/observed-remove-set/">set of names</a>
+        {" "}(<code>OrSetMode</code>). Removing a name always uses observed
+        removal. This demo uses only the crate-count mode,{" "}
+        <code>TallyMode</code>.
+      </p>
+    </section>
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">A removal can lose to new work</h2>
+      <p>
+        Alice wanted the Eagle Creek line gone, but it came back with 8
+        crates. An OR-map always favors new work the remover did not see.
+        Like the OR-set, it also keeps a record of removals, which costs
+        storage.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/shared-directory/">SharedDirectory</a>, brings
+        the ranger station back to keep folders apart when names repeat.
       </p>
     </section>
     <section aria-labelledby="source-title">
@@ -113,8 +128,9 @@ import "../../styles/set-lesson.css";
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/or_map_kernel.gleam">OR-map kernel</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls the kernel's tally mode
-        through the Gleam toolkit to merge the three clients' stockpile updates.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel's
+        tally mode through the site's Gleam toolkit. The trail relay carries
+        notes without ordering them.
       </p>
     </section>
 </StructureLessonLayout>
