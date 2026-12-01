@@ -333,12 +333,6 @@ p {
       calc(0px - var(--structure-rail-width) - var(--structure-rail-gap));
   }
 
-  .site-main :is(.structure-page, .set-lesson, .register-lesson) > .structure-facts header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
   .site-main :is(.structure-page, .set-lesson, .register-lesson) > .structure-facts h2 {
     font-size: 1.4rem;
   }

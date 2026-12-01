@@ -7,6 +7,7 @@ import SequenceMoveComparison from "../../components/SequenceMoveComparison.astr
 import TextMechanismComparison from "../../components/TextMechanismComparison.astro";
 import PactMapDemo from "../../components/PactMapDemo.astro";
 import TaskManagerDemo from "../../components/TaskManagerDemo.astro";
+import type { ComponentProps } from "astro/types";
 import StructureFacts from "../../components/StructureFacts.astro";
 import StructureLessonLayout from "../../components/StructureLessonLayout.astro";
 import TermCallout from "../../components/TermCallout.astro";
@@ -33,6 +34,79 @@ const isFifoWorkQueue = structure.id === "fifo-work-queue";
 const isTaskManager = structure.id === "task-manager";
 const isPactMap = structure.id === "pact-map";
 const isJsonOt = structure.id === "json-ot";
+const factsById: Record<string, ComponentProps<typeof StructureFacts>> = {
+  "claims": {
+    structure: "Claims",
+    family: "DDS",
+    model: "Sequenced map of write-once entries",
+    updates: "Claim an empty key once",
+    merge: "The first accepted claim for each key wins permanently",
+    delivery: "One sequencer-ordered operation stream",
+    bestFor: "Permanent ownership, election, and one-time assignment",
+    cost: "One accepted claimant per key plus pending claims",
+  },
+  "sequence-crdt": {
+    structure: "SequenceCrdt",
+    family: "CRDT",
+    model: "Replicated sequence with stable item identities",
+    updates: "Insert trail stops into an ordered route",
+    merge: "Keep both concurrent inserts before the same trail stop.",
+    delivery: "The hikers can exchange insertion notes later",
+    bestFor: "Routes and ordered lists edited on separate copies",
+    cost: "An ID and an ordering reference for each trail stop",
+  },
+  "text-crdt": {
+    structure: "TextCrdt",
+    family: "CRDT",
+    model: "SequenceCrdt of Unicode graphemes",
+    updates: "Insert, delete, replace, or append grapheme ranges",
+    merge: "Merge identity-based sequence deltas, not raw character offsets",
+    delivery: "A sequencer numbers accepted character operations",
+    bestFor: "Collaborative plain-text fields and editors",
+    cost: "Sequence metadata and stable identity for each grapheme",
+  },
+  "fifo-work-queue": {
+    structure: "FifoWorkQueue",
+    family: "DDS",
+    model: "Sequenced FIFO queue with acquired jobs",
+    updates: "Add, acquire next, complete, or release",
+    merge: "The sequencer applies one accepted operation order",
+    delivery: "Clients wait for a numbered result",
+    bestFor: "Dispatching independent jobs to competing workers",
+    cost: "Queued jobs, held jobs, and sequenced operations",
+  },
+  "task-manager": {
+    structure: "TaskManager",
+    family: "DDS",
+    model: "Sequenced FIFO volunteer queue per named task",
+    updates: "Volunteer, leave, complete, or disconnect",
+    merge: "The queue head is assigned; later volunteers wait in order",
+    delivery: "Operations use the sequencer; roster loss removes disconnected clients",
+    bestFor: "Long-lived duties that need automatic failover",
+    cost: "One ordered client queue per active task",
+  },
+  "pact-map": {
+    structure: "PactMap",
+    family: "DDS",
+    model: "Map entries with accepted and pending values",
+    updates: "Propose, sign off, or remove a roster member",
+    merge: "A proposal settles when its frozen signoff list is empty",
+    delivery: "The sequencer orders proposals, signoffs, and roster leaves",
+    bestFor: "Configuration changes that need unanimous connected-client agreement",
+    cost: "Accepted value, pending value, and expected signer list per key",
+  },
+  "json-ot": {
+    structure: "JsonOt",
+    family: "OT",
+    model: "One JSON tree with object, array, number, and subtype operations",
+    updates: "Insert, delete, replace, move, add, or edit at a JSON path",
+    merge: "Transform each operation against concurrent sequenced work",
+    delivery: "A sequencer assigns SN; each operation carries the RSN its author saw",
+    bestFor: "Collaborative structured documents with nested objects and ordered arrays",
+    cost: "Recent operation log, transform rules, and one in-flight operation per client",
+  },
+};
+const facts = factsById[structure.id];
 const operationNames = structure.operations.length === 1
   ? structure.operations[0]
   : `${structure.operations.slice(0, -1).join(", ")}, and ${structure.operations.at(-1)}`;
@@ -63,6 +137,8 @@ const operationNames = structure.operations.length === 1
           </a>
         </nav>
       )}
+
+      {facts && <StructureFacts {...facts} />}
 
       <section class="structure-story">
         <h2>
@@ -420,17 +496,6 @@ const operationNames = structure.operations.length === 1
             </div>
           </section>
 
-          <StructureFacts
-            structure="Claims"
-            family="DDS"
-            model="Sequenced map of write-once entries"
-            updates="Claim an empty key once"
-            merge="The first accepted claim for each key wins permanently"
-            delivery="One sequencer-ordered operation stream"
-            bestFor="Permanent ownership, election, and one-time assignment"
-            cost="One accepted claimant per key plus pending claims"
-          />
-
           <section aria-labelledby="claims-mechanics-title">
             <h2 id="claims-mechanics-title">From three pending claims to one permanent entry</h2>
             <ol class="text-mechanics">
@@ -491,44 +556,8 @@ const operationNames = structure.operations.length === 1
         </>
       )}
 
-      {isSequenceCrdt && (
-        <StructureFacts
-          structure="SequenceCrdt"
-          family="CRDT"
-          model="Replicated sequence with stable item identities"
-          updates="Insert trail stops into an ordered route"
-          merge="Keep both concurrent inserts before the same trail stop."
-          delivery="The hikers can exchange insertion notes later"
-          bestFor="Routes and ordered lists edited on separate copies"
-          cost="An ID and an ordering reference for each trail stop"
-        />
-      )}
-
-      {isTextCrdt && (
-        <StructureFacts
-          structure="TextCrdt"
-          family="CRDT"
-          model="SequenceCrdt of Unicode graphemes"
-          updates="Insert, delete, replace, or append grapheme ranges"
-          merge="Merge identity-based sequence deltas, not raw character offsets"
-          delivery="A sequencer numbers accepted character operations"
-          bestFor="Collaborative plain-text fields and editors"
-          cost="Sequence metadata and stable identity for each grapheme"
-        />
-      )}
-
       {isFifoWorkQueue && (
         <>
-          <StructureFacts
-            structure="FifoWorkQueue"
-            family="DDS"
-            model="Sequenced FIFO queue with acquired jobs"
-            updates="Add, acquire next, complete, or release"
-            merge="The sequencer applies one accepted operation order"
-            delivery="Clients wait for a numbered result"
-            bestFor="Dispatching independent jobs to competing workers"
-            cost="Queued jobs, held jobs, and sequenced operations"
-          />
           <section aria-labelledby="queue-mechanics-title">
             <h2 id="queue-mechanics-title">From queued work to one active holder</h2>
             <ol class="text-mechanics">
@@ -553,16 +582,6 @@ const operationNames = structure.operations.length === 1
 
       {isTaskManager && (
         <>
-          <StructureFacts
-            structure="TaskManager"
-            family="DDS"
-            model="Sequenced FIFO volunteer queue per named task"
-            updates="Volunteer, leave, complete, or disconnect"
-            merge="The queue head is assigned; later volunteers wait in order"
-            delivery="Operations use the sequencer; roster loss removes disconnected clients"
-            bestFor="Long-lived duties that need automatic failover"
-            cost="One ordered client queue per active task"
-          />
           <section aria-labelledby="task-manager-mechanics-title">
             <h2 id="task-manager-mechanics-title">From volunteers to automatic replacement</h2>
             <ol class="text-mechanics">
@@ -587,16 +606,6 @@ const operationNames = structure.operations.length === 1
 
       {isPactMap && (
         <>
-          <StructureFacts
-            structure="PactMap"
-            family="DDS"
-            model="Map entries with accepted and pending values"
-            updates="Propose, sign off, or remove a roster member"
-            merge="A proposal settles when its frozen signoff list is empty"
-            delivery="The sequencer orders proposals, signoffs, and roster leaves"
-            bestFor="Configuration changes that need unanimous connected-client agreement"
-            cost="Accepted value, pending value, and expected signer list per key"
-          />
           <section aria-labelledby="pact-map-mechanics-title">
             <h2 id="pact-map-mechanics-title">From a proposal to an accepted value</h2>
             <ol class="text-mechanics">
@@ -620,17 +629,6 @@ const operationNames = structure.operations.length === 1
 
       {isJsonOt && (
         <>
-          <StructureFacts
-            structure="JsonOt"
-            family="OT"
-            model="One JSON tree with object, array, number, and subtype operations"
-            updates="Insert, delete, replace, move, add, or edit at a JSON path"
-            merge="Transform each operation against concurrent sequenced work"
-            delivery="A sequencer assigns SN; each operation carries the RSN its author saw"
-            bestFor="Collaborative structured documents with nested objects and ordered arrays"
-            cost="Recent operation log, transform rules, and one in-flight operation per client"
-          />
-
           <section aria-labelledby="json-map-limit-title">
             <h2 id="json-map-limit-title">A map winner can discard document intent</h2>
             <p>
@@ -768,7 +766,7 @@ const operationNames = structure.operations.length === 1
                   : isPactMap
                     ? "Keep the accepted plan visible while signoffs and roster changes clear a pending replacement."
                     : isJsonOt
-                      ? "Turn off Auto-deliver to compare three optimistic JSON documents. Resume it to watch same-index list operations transform and converge."
+                      ? "Turn off Auto-deliver to compare three optimistic JSON documents. Turn it back on to watch same-index list operations transform and converge."
             : "Alice and Bob act before either receives the other's slip. Carol receives their notes too and checks that all three copies agree."}
         </p>
       </section>

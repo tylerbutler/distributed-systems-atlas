@@ -25,6 +25,17 @@ const tombstoneTerm = {
       those two grow-only sets form a TwoPSet.
     </Fragment>
 
+    <StructureFacts
+      structure="TwoPSet"
+      family="CRDT"
+      model="State-based two-phase set"
+      updates="Add, then remove permanently"
+      merge="Union the addition set and the removal set."
+      delivery="Removal survives repeated and out-of-order delivery"
+      bestFor="Membership where retirement must be final"
+      cost="Retain additions and permanent removal records"
+    />
+
     <section aria-labelledby="notebook-setup-title">
       <h2 id="notebook-setup-title">Each hiker carries the same two-page notebook</h2>
       <p>
@@ -40,17 +51,6 @@ const tombstoneTerm = {
         page, so all three still show the camera on their visible lists.
       </p>
     </section>
-
-    <StructureFacts
-      structure="TwoPSet"
-      family="CRDT"
-      model="State-based two-phase set"
-      updates="Add, then remove permanently"
-      merge="Union the addition set and the removal set."
-      delivery="Removal survives repeated and out-of-order delivery"
-      bestFor="Membership where retirement must be final"
-      cost="Retain additions and permanent removal records"
-    />
 
     <section aria-labelledby="retire-camera-title">
       <h2 id="retire-camera-title">Alice and Bob write on different pages</h2>

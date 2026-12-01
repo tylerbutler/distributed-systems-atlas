@@ -16,21 +16,31 @@ const { structure, family, model, updates, merge, delivery, bestFor, cost } = As
 ---
 
 <aside class="structure-facts" aria-labelledby="structure-facts-title">
-  <header>
-    <h2 id="structure-facts-title">Quick facts</h2>
+  <details open>
+    <summary><h2 id="structure-facts-title">Quick facts</h2></summary>
     <div class="fact-tags">
       <span class="structure-name-tag">{structure}</span>
       <StructureKindTag kind={family} />
     </div>
-  </header>
-  <dl>
-    <div><dt>Model</dt><dd>{model}</dd></div>
-    <div><dt>Updates</dt><dd>{updates}</dd></div>
-    <div><dt>Merge rule</dt><dd>{merge}</dd></div>
-    <div><dt>Delivery</dt><dd>{delivery}</dd></div>
-    <div><dt>Best for</dt><dd>{bestFor}</dd></div>
-    <div><dt>Metadata cost</dt><dd>{cost}</dd></div>
-  </dl>
+    <dl>
+      <div><dt>Model</dt><dd>{model}</dd></div>
+      <div><dt>Updates</dt><dd>{updates}</dd></div>
+      <div><dt>Merge rule</dt><dd>{merge}</dd></div>
+      <div><dt>Delivery</dt><dd>{delivery}</dd></div>
+      <div><dt>Best for</dt><dd>{bestFor}</dd></div>
+      <div><dt>Metadata cost</dt><dd>{cost}</dd></div>
+    </dl>
+  </details>
+  <script is:inline>
+    // Open as the wide-screen margin rail; collapse when it sits in the text column.
+    (() => {
+      const details = document.currentScript.previousElementSibling;
+      const wide = matchMedia("(min-width: 80rem)");
+      const sync = () => { details.open = wide.matches; };
+      sync();
+      wide.addEventListener("change", sync);
+    })();
+  </script>
 </aside>
 
 <style>
@@ -41,16 +51,17 @@ const { structure, family, model, updates, merge, delivery, bestFor, cost } = As
     background: var(--clear);
   }
 
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
+  summary {
     padding: var(--space-3) var(--space-4);
-    border-bottom: var(--rule-width) solid var(--instrument-deep);
+    cursor: pointer;
+  }
+
+  summary::marker {
+    color: var(--instrument-deep);
   }
 
   h2 {
+    display: inline;
     margin: 0;
     font-size: clamp(1.5rem, 4vw, 2rem);
   }
@@ -59,6 +70,8 @@ const { structure, family, model, updates, merge, delivery, bestFor, cost } = As
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-block: var(--rule-width) solid var(--instrument-deep);
   }
 
   .structure-name-tag {

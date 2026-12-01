@@ -23,6 +23,17 @@ import {
       corrections.
     </Fragment>
 
+    <StructureFacts
+      structure="PN-counter"
+      family="CRDT"
+      model="State-based positive-negative counter"
+      updates="Increment and decrement"
+      merge="Merge positive and negative per-replica counts by maximum, then subtract."
+      delivery="Safe under repeated and out-of-order delivery"
+      bestFor="Offline or unreliable counters that need corrections"
+      cost="Two integers for each replica"
+    />
+
     <section aria-labelledby="notebook-setup-title">
       <h2 id="notebook-setup-title">Each hiker carries the same two-page notebook</h2>
       <p>
@@ -82,16 +93,6 @@ import {
       </div>
     </section>
 
-    <StructureFacts
-      structure="PN-counter"
-      family="CRDT"
-      model="State-based positive-negative counter"
-      updates="Increment and decrement"
-      merge="Merge positive and negative per-replica counts by maximum, then subtract."
-      delivery="Safe under repeated and out-of-order delivery"
-      bestFor="Offline or unreliable counters that need corrections"
-      cost="Two integers for each replica"
-    />
     <CounterIllustration kind="pn-counter" />
 
     <section aria-labelledby="correction-title">
