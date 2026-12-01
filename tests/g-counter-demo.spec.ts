@@ -20,7 +20,7 @@ test("the hikers' checkpoint notes converge and a repeated note is safe", async 
   await race.focus();
   await race.press("Enter");
   await expect(demo.locator(".operation-pulse").first()).toBeVisible();
-  await expect(demo.getByRole("region", { name: "Known checkpoint" }))
+  await expect(demo.getByRole("region", { name: "Checkpoint" }))
     .toHaveAttribute("data-guided-mark", "box");
   await expect(demo.locator("svg.rough-annotation")).toBeVisible();
   await expect(totals).toHaveText(["10", "10", "10"]);
@@ -285,7 +285,7 @@ test("G-counter controls meet the keyboard and responsive layout contract", asyn
     const a = (await replicas.nth(0).boundingBox())!;
     const b = (await replicas.nth(1).boundingBox())!;
     const c = (await demo.getByRole("region", { name: "Carol's replica" }).boundingBox())!;
-    const checkpoint = (await demo.getByRole("region", { name: "Known checkpoint" }).boundingBox())!;
+    const checkpoint = (await demo.getByRole("region", { name: "Checkpoint" }).boundingBox())!;
     if (width < 768) {
       expect(b.y).toBeGreaterThanOrEqual(a.y + a.height);
       expect(c.y).toBeGreaterThanOrEqual(b.y + b.height);

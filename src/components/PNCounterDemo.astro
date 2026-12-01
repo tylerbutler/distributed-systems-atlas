@@ -28,7 +28,7 @@ const componentLabels = {
         <h2 id="pn-counter-demo-title">Correct the shared bird count</h2>
         <p>
           The hikers agree on 10 birds. As soon as a hiker records a new
-          sighting or correction, it is sent through the known checkpoint.
+          sighting or correction, they leave a note at the checkpoint.
         </p>
       </div>
       <p class="merge-rule">
@@ -37,7 +37,7 @@ const componentLabels = {
       </p>
     </header>
 
-    <div class="operation-key" aria-label="Correction note states">
+    <div class="operation-key" aria-label="Note states">
       <p>
         <span class="operation-key-mark outbound" aria-hidden="true"></span>
         <span><strong>New note</strong> In transit to a checkpoint</span>
@@ -95,13 +95,13 @@ const componentLabels = {
 
       <div class="sequencer-channel">
         <section class="sequencer-station" data-sequencer-node aria-label="PN-counter checkpoint">
-          <span class="sequencer-label">Known checkpoint</span>
-          <output class="sequencer-counter" data-sequence-counter aria-label="Correction notes shared">
+          <span class="sequencer-label">Checkpoint</span>
+          <output class="sequencer-counter" data-sequence-counter aria-label="Notes shared">
             0 notes
           </output>
         </section>
-        <ol class="operation-log" data-deliveries aria-label="Correction note log" reversed>
-          <li>No correction note shared yet.</li>
+        <ol class="operation-log" data-deliveries aria-label="Note log" reversed>
+          <li>No note shared yet.</li>
         </ol>
       </div>
     </div>
@@ -110,7 +110,7 @@ const componentLabels = {
 
     <section class="pn-controls" aria-label="PN-counter lesson controls">
       <button type="button" data-action="race" disabled>
-        Run Alice +3 and Bob -1 correction
+        Leave Alice +3 and Bob's correction together
       </button>
       <button type="button" data-action="reset" disabled>Reset</button>
       <p data-enhancement-note>

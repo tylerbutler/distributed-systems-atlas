@@ -6,7 +6,7 @@ test("the correction race converges through Sluice", async ({ page }) => {
   const demo = page.getByTestId("pn-counter-demo");
   const totals = demo.locator("[data-pn-total]");
   const race = demo.getByRole("button", {
-    name: "Run Alice +3 and Bob -1 correction",
+    name: "Leave Alice +3 and Bob's correction together",
   });
 
   await expect(totals).toHaveText(["10", "10", "10"]);
@@ -16,8 +16,8 @@ test("the correction race converges through Sluice", async ({ page }) => {
   await expect(demo.locator('[role="status"]')).toHaveText(
     "Both checkpoint notes were delivered to every hiker. All three read 12 birds.",
   );
-  await expect(demo.getByLabel("Correction notes shared")).toHaveText("2 notes");
-  await expect(demo.getByRole("list", { name: "Correction note log" })
+  await expect(demo.getByLabel("Notes shared")).toHaveText("2 notes");
+  await expect(demo.getByRole("list", { name: "Note log" })
     .getByRole("listitem")).toHaveCount(2);
 
   await demo.getByText("Open the hikers' two notebook tables", {
@@ -52,7 +52,7 @@ test("manual sightings and corrections deliver immediately", async ({ page }) =>
   await expect(totals).toHaveText(["8", "8", "8"]);
   await demo.getByRole("button", { name: "Record 3 more birds for Carol" }).click();
   await expect(totals).toHaveText(["11", "11", "11"]);
-  await expect(demo.getByRole("list", { name: "Correction note log" })
+  await expect(demo.getByRole("list", { name: "Note log" })
     .getByRole("listitem")).toHaveCount(3);
   await expect(demo.getByRole("button", {
     name: "Record 3 more birds for Carol",
@@ -81,7 +81,7 @@ test("replica controls stay active while several notes travel", async ({ page })
   await expect(demo.locator("[data-pn-total]")).toHaveText(["13", "13", "13"], {
     timeout: 10_000,
   });
-  await expect(demo.getByRole("list", { name: "Correction note log" })
+  await expect(demo.getByRole("list", { name: "Note log" })
     .getByRole("listitem")).toHaveCount(3);
 });
 
@@ -117,9 +117,6 @@ test("PN-counter content remains useful without JavaScript", async ({ browser })
       name: "Concurrent sightings and corrections merge into one PN-counter",
     })).toBeVisible();
     await expect(page.getByTestId("g-counter-demo")).toHaveCount(0);
-    await expect(page.getByRole("heading", {
-      name: "Each hiker carries the same two-page notebook",
-    })).toBeVisible();
     await expect(page.getByRole("table", {
       name: "PN-counter notebook before new notes",
     }).locator("tbody tr")).toHaveText([
@@ -137,18 +134,8 @@ test("PN-counter content remains useful without JavaScript", async ({ browser })
       /Alice\s+Sightings page · Alice row\s+3/,
       /Bob\s+Corrections page · Bob row\s+1/,
     ]);
-    await expect(page.getByRole("heading", {
-      name: "Why the notebook needs two pages",
-    })).toBeVisible();
-    await expect(page.getByRole("region", {
-      name: "Why the notebook needs two pages",
-    })).toContainText("The positive counter records sightings");
-    await expect(page.getByRole("region", {
-      name: "Why the notebook needs two pages",
-    })).toContainText("The negative counter records corrections");
-    await expect(page.getByRole("heading", {
-      name: "Alice and Bob fill in different pages",
-    })).toBeVisible();
+    await expect(page.getByLabel("PN-counter definition").getByRole("link", { name: "PN-counter" }))
+      .toHaveAttribute("href", "/glossary/#pn-counter");
     await expect(page.getByLabel("Each PN-counter notebook before note delivery")
       .locator("tbody tr")).toHaveText([
       "Agreed sightings101010",
@@ -156,9 +143,6 @@ test("PN-counter content remains useful without JavaScript", async ({ browser })
       "Bob corrections row010",
       "Birds seen (P - N)13910",
     ]);
-    await expect(page.getByRole("region", {
-      name: "The correction survives the merge",
-    })).toContainText("the positive G-counter totals 13");
     const sluiceDefinition = page.getByLabel("Sluice definition");
     await expect(sluiceDefinition).toContainText(
       "connects clients, sequences their operations",
@@ -168,7 +152,7 @@ test("PN-counter content remains useful without JavaScript", async ({ browser })
     const demo = page.getByTestId("pn-counter-demo");
     await expect(demo.locator("[data-pn-total]")).toHaveText(["10", "10", "10"]);
     await expect(demo.getByRole("button", {
-      name: "Run Alice +3 and Bob -1 correction",
+      name: "Leave Alice +3 and Bob's correction together",
     })).toBeDisabled();
     await expect(demo.getByRole("button", {
       name: "Share waiting notes",

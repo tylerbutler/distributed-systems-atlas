@@ -19,8 +19,7 @@ import {
     <Fragment slot="summary">
       Alice, Bob, and Carol have agreed on 10 birds. Then Alice finds 3 more
       while Bob finds a duplicate sighting. Their G-counter notebooks cannot
-      erase a count, so each hiker adds a second grow-only table for
-      corrections.
+      erase a count, so each hiker adds a second page for corrections.
     </Fragment>
 
     <StructureFacts
@@ -34,14 +33,22 @@ import {
       cost="Two integers for each replica"
     />
 
-    <section aria-labelledby="notebook-setup-title">
-      <h2 id="notebook-setup-title">Each hiker carries the same two-page notebook</h2>
+    <section aria-labelledby="duplicate-title">
+      <h2 id="duplicate-title">Bob counted one bird twice</h2>
       <p>
-        Each page is a separate G-counter. The first is the positive counter,
-        or <code>P</code>, and records new bird sightings. The second is the
-        negative counter, or <code>N</code>, and records sightings that must
-        be subtracted. Each page has one row that only Alice fills in, one for
-        Bob, and one for Carol.
+        Bob realizes that one of his sightings was a duplicate. He cannot
+        lower his row: as the G-counter lesson showed, an older note with the
+        larger count could arrive later and restore the mistake.
+      </p>
+    </section>
+
+    <section aria-labelledby="notebook-setup-title">
+      <h2 id="notebook-setup-title">A second page for corrections</h2>
+      <p>
+        Each notebook now has two pages, and each page is a G-counter. The
+        sightings page, <code>P</code>, records new birds. The corrections
+        page, <code>N</code>, records birds to subtract. Each page has one row
+        for each hiker, and a hiker writes only in their own rows.
       </p>
       <figure class="notebook">
         <table aria-label="PN-counter notebook before new notes">
@@ -69,6 +76,17 @@ import {
         </figcaption>
       </figure>
       <p>
+        To keep the numbers small, each notebook starts with one row that
+        holds the 10 birds from the G-counter lesson. No hiker changes it.
+      </p>
+      <p>
+        This is a{" "}
+        <dfn><a href="/glossary/#pn-counter">PN-counter</a></dfn>. Both pages
+        still only grow, and each row merges by maximum. A new bird raises
+        <code>P</code>; a correction raises <code>N</code>.
+      </p>
+      <TermCallout {...pnCounterTerm} />
+      <p>
         Alice writes 3 in her row on the sightings page. Bob writes 1 in his
         row on the corrections page. Each note lists its page, row, and
         cumulative value. The other hikers compare that value with the same
@@ -95,28 +113,6 @@ import {
 
     <CounterIllustration kind="pn-counter" />
 
-    <section aria-labelledby="correction-title">
-      <h2 id="correction-title">Why the notebook needs two pages</h2>
-      <p>
-        Bob cannot remove the duplicate from the sightings page by lowering
-        his row. A G-counter component can only grow, and an older note with
-        the larger value could arrive later and restore the mistake.
-      </p>
-      <p>
-        A{" "}
-        <dfn><a href="/glossary/#pn-counter">PN-counter</a></dfn> records the
-        correction in a second G-counter. The positive counter records
-        sightings. The negative counter records corrections. Both counters
-        still grow and merge each hiker's component by maximum.
-      </p>
-      <TermCallout {...pnCounterTerm} />
-      <p>
-        The hikers count in both directions without making either G-counter
-        count backward. They increment <code>P</code> for a new bird and
-        increment <code>N</code> for a correction.
-      </p>
-    </section>
-
     <section aria-labelledby="correction-race-title">
       <h2 id="correction-race-title">Alice and Bob fill in different pages</h2>
       <p>
@@ -142,12 +138,9 @@ import {
         </tbody>
       </table>
       <p>
-        When both notes arrive, every notebook contains 3 in Alice's sightings
-        row and 1 in Bob's corrections row. The notes can arrive in either order:
-        <code>10 + 3 - 1</code> and <code>10 - 1 + 3</code> both equal
-        <code>12</code>. Each page keeps the G-counter merge rule, so a hiker
-        who finds the same note twice still writes the cumulative value only
-        once.
+        The notes can arrive in either order. Each row keeps its largest
+        value, so every notebook ends with 3 in Alice's sightings row and 1 in
+        Bob's corrections row. A repeated note changes nothing.
       </p>
     </section>
 
@@ -156,17 +149,25 @@ import {
     <section aria-labelledby="result-title">
       <h2 id="result-title">The correction survives the merge</h2>
       <p>
-        After both notes arrive, the positive G-counter totals 13 and the
-        negative G-counter totals 1. Alice, Bob, and Carol all compute
+        After both notes arrive, <code>P</code> totals 13 and <code>N</code>
+        totals 1. Alice, Bob, and Carol all read
         <code>P - N = 13 - 1 = 12</code>.
-        Delivery order does not change that result, and a repeated note does
-        not apply the correction twice.
       </p>
+    </section>
+
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">The count can go below zero</h2>
       <p>
         A PN-counter can also produce a negative value. That is correct counter
         behavior, but it may be invalid for the thing being counted. An
         application that must never show fewer than zero birds needs another
         rule to prevent or coordinate those updates.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/shared-counter/">SharedCounter</a>, handles
+        sightings and corrections a different way: a ranger station numbers
+        every change.
       </p>
     </section>
 
@@ -179,10 +180,10 @@ import {
         <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls the kernel through the Gleam toolkit
-        and sends the three hikers' notes through{" "}
-        <dfn><a href="/glossary/#sluice">Sluice</a></dfn>, Watershed's in-memory
-        server for a collaborative document.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit and passes the hikers' notes through{" "}
+        <dfn><a href="/glossary/#sluice">Sluice</a></dfn>. Sluice numbers the
+        notes, but the PN-counter's merge does not use those numbers.
       </p>
       <TermCallout {...sluiceTerm} />
     </section>

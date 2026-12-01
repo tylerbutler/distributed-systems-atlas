@@ -6,7 +6,7 @@ for (const width of [320, 390, 768, 1440]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const [slug, action, resultClass] of [
       ["g-counter", "Leave Alice +7 and Bob +3 together", ".gcounter-result"],
-      ["pn-counter", "Run Alice +3 and Bob -1 correction", ".pn-result"],
+      ["pn-counter", "Leave Alice +3 and Bob's correction together", ".pn-result"],
       ["shared-counter", "Race Alice +3 and Bob -1", ".shared-result"],
     ]) {
       await page.goto(`/structures/${slug}/`);

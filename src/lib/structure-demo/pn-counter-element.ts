@@ -295,7 +295,7 @@ class PNCounterDemoElement extends HTMLElement {
         "li",
         view.canDeliver
           ? `${view.queuedOperations} checkpoint ${view.queuedOperations === 1 ? "note is" : "notes are"} in transit.`
-          : "No correction note shared yet.",
+          : "No note shared yet.",
       )]));
     this.querySelector<HTMLOutputElement>("[data-sequence-counter]")!.value =
       `${view.sequenceNumber} ${view.sequenceNumber === 1 ? "note" : "notes"}`;

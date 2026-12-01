@@ -605,7 +605,7 @@ test("the G-counter lesson exposes a direct reading path", async ({ page }) => {
 test("demo operation logs number newest entries from the top", async ({ page }) => {
   for (const [path, label] of [
     ["/structures/g-counter/", "Checkpoint note log"],
-    ["/structures/pn-counter/", "Correction note log"],
+    ["/structures/pn-counter/", "Note log"],
     ["/structures/shared-counter/", "Sequenced operation log"],
     ["/structures/g-set/", "Set operation log"],
     ["/structures/lww-register/", "Register write log"],
