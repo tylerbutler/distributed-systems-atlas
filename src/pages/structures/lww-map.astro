@@ -13,11 +13,11 @@ import "../../styles/set-lesson.css";
     <section aria-labelledby="clock-title">
       <h2 id="clock-title">A time beside each line</h2>
       <p>
-        For SharedMap, the hikers use the ranger's ledger number to choose the gate answer.
-        In an <dfn><a href="/glossary/#lwwmap">LWWMap</a></dfn>, LWW stands
-        for "last writer wins." Here, "last" means the greatest timestamp,
-        not the last note delivered. Carol compares the times on the gate
-        notes, then does the same for any other line in her table.
+        For SharedMap, the hikers used the ranger's ledger number to choose
+        the gate answer. An <dfn><a href="/glossary/#lwwmap">LWWMap</a></dfn>
+        {" "}(LWW stands for "last writer wins") is a page of LWWRegisters:
+        each line keeps the answer with the greatest timestamp, on its own.
+        "Last" means the greatest timestamp, not the last note delivered.
       </p>
       <TermCallout {...lwwMapTerm} />
       <p>
@@ -56,43 +56,43 @@ import "../../styles/set-lesson.css";
         </figcaption>
       </figure>
       <p>
-        The ranger accepts Bob's note first and Alice's second. For SharedMap,
-        Carol records Alice's answer because the ranger numbered it last. For
-        LWWMap, she records Bob's answer because 11:42 a.m. is later than
-        11:40 a.m. After both notes arrive, all three hikers record
-        "Trail closed" on the gate line and keep the bridge line unchanged.
-        The order in which the notes arrive does not determine the LWWMap
+        Suppose the ranger had numbered Bob's note first and Alice's second.
+        SharedMap would record Alice's answer, because it was numbered last.
+        LWWMap records Bob's, because 11:42 a.m. is later than 11:40 a.m.,
+        whatever order the notes arrive in. If the ranger's ledger numbers
+        were the timestamps, both rules would agree.
+      </p>
+      <p>
+        LWWMap needs no ranger: the trail relay only carries the notes, and
+        the hikers can exchange them directly or after a delay.
+      </p>
+      <p>
+        A hiker can also cross out a line, and the crossing-out carries a time
+        too. If a crossing-out and an answer have the same time, the
+        crossing-out wins. If two answers have the same time, the greater
+        writer ID wins, as in LWWRegister.
+      </p>
+    </section>
+    <MapStructureDemo kind="lww-map" title="Compare times on gate-status notes" description="Alice and Bob change the gate-status line. Carol uses the time on each note, not the order of delivery, to choose one answer." rule="Use the latest time; if tied, keep the removal, then compare writer IDs." raceLabel="Race the timestamped gate-status notes" />
+    <section aria-labelledby="clock-risk-title">
+      <h2 id="clock-risk-title">Two limits</h2>
+      <p>
+        "Last" depends on the clock. If Bob's watch is fast, his earlier gate
+        note can have a later time than Alice's newer note. All three hikers
+        will record Bob's answer, but it will not be the last answer written in
+        real time. Advancing a client's clock past times it has seen cannot fix
+        a fast clock on another client. Use LWWMap only when the clock policy
+        and the risk of losing a later human edit are acceptable.
+      </p>
+      <p>
+        Crossed-out lines pile up. Each notebook must keep a crossing-out
+        until it is safe to forget it, or an old note could restore the
         answer.
       </p>
       <p>
-        If the ranger supplied the ledger numbers as timestamps, both rules
-        would give the same answer. This table is a paper example; the demo
-        starts with empty notebooks and races only the gate line. Watershed's
-        runtime on each hiker's client starts with local wall-clock time and
-        advances it past any time that client has already seen for that line.
-      </p>
-      <p>
-        The demo delivers notes through a relay, but the relay only carries
-        them. LWWMap does not need the ranger to number them. The hikers can exchange notes directly or
-        after a delay and still agree on the value for each line. SharedMap
-        needs the ranger's accepted order before everyone can agree.
-      </p>
-      <p>
-        If two notes have the same time, the hikers keep the crossed-out line
-        instead of a new answer. If both contain answers, they compare writer IDs.
-      </p>
-    </section>
-    <MapStructureDemo kind="lww-map" title="Compare times on gate-status notes" description="Alice and Bob change the gate-status line. Carol uses the time on each note, not the ranger's delivery order, to choose one answer." rule="Use the latest time; if tied, keep the removal, then compare writer IDs." raceLabel="Race the dated gate-status notes" />
-    <section aria-labelledby="clock-risk-title">
-      <h2 id="clock-risk-title">"Last" depends on the clock</h2>
-      <p>
-        If Bob's watch is fast, his earlier gate note can have a later time
-        than Alice's newer note. All three hikers will record Bob's answer,
-        but it will not be the last answer written in real time. Advancing a
-        client's clock past times it has seen cannot fix a fast clock on
-        another client. Use LWWMap only when the clock policy and the risk of
-        losing a later human edit are acceptable. Each notebook must also
-        keep a crossed-out line until it is safe to forget the removal.
+        The next lesson,{" "}
+        <a href="/structures/or-map/">OR-map</a>, keeps new work that a
+        removal did not see.
       </p>
     </section>
     <section aria-labelledby="source-title">
@@ -102,9 +102,10 @@ import "../../styles/set-lesson.css";
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/lww_map_kernel.gleam">LWWMap kernel</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls Watershed through the Gleam toolkit
-        for the three-client demo. Each client's runtime supplies wall-clock
-        times and advances each line's clock past the times it has observed.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit. The trail relay carries notes
+        without ordering them. Each client's runtime supplies wall-clock times
+        and advances each line's clock past the times it has observed.
       </p>
     </section>
 </StructureLessonLayout>

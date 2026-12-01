@@ -27,7 +27,7 @@ for (const example of [
     path: "/structures/lww-map/",
     testId: "lww-map-demo",
     heading: "LWWMap",
-    race: "Race the dated gate-status notes",
+    race: "Race the timestamped gate-status notes",
     entries: ["gate-statusTrail closed"],
     evidence: "Carol compares the times beside gate-status and reads Trail closed, regardless of delivery order.",
   },
