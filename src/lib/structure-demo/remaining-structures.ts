@@ -186,8 +186,9 @@ export const remainingStructures: RemainingStructure[] = [
     module: "ordered_collection_kernel",
     tagline: "Dispatch trail jobs in the order they entered the queue.",
     rule: "A worker takes the oldest queued job. A release returns held work to the queue tail.",
-    story: "The ranger lists three jobs in arrival order: inspect the bridge, clear a fallen branch, and restock the first-aid cache. Alice, Bob, and Carol take work from the same dispatch queue.",
-    localVisibility: "A take, completion, or release does not change the shared board until the sequencer accepts it. The queue can therefore give one active holder a job without making a client-side request look final too early.",
+    story: "Unlike a claim, a job can change hands. Every notebook holds the same queue of three jobs in arrival order: inspect the bridge, clear a fallen branch, and restock the first-aid cache. Alice, Bob, and Carol take work from it.",
+    storyTitle: "Three hikers share one job list",
+    localVisibility: "A take, completion, or release does not change the shared board until the ranger numbers it, so no hiker sees a job as theirs before it is.",
     raceLabel: "Run release-to-tail example",
     recordLabel: "Work queue card",
     messageLabel: "Request note",
@@ -210,13 +211,24 @@ export const remainingStructures: RemainingStructure[] = [
       B: "3 jobs queued",
       C: "3 jobs queued",
     },
-    local: { A: "Acquire next job", B: "Acquire next job", C: "Acquire next job" },
+    local: { A: "Take next job", B: "Take next job", C: "Take next job" },
     evidence: {
       A: "Alice's request · awaits a number",
       B: "Bob's request · awaits a number",
       C: "Carol's request · awaits a number",
     },
     result: "Alice gets the oldest job, and Bob gets the next one. When Alice releases the bridge inspection, it returns behind the first-aid job. Carol therefore gets the first-aid job next. Bob's completed branch job leaves the queue; the demo records it in a separate session history.",
+    limit: {
+      title: "A job can run twice",
+      paragraphs: [
+        "The queue gives each job one active holder, but it does not guarantee exactly-once execution. A worker can perform part of a job and fail before completion is accepted. The returned job can then run again, so job handlers should tolerate retries. Like every sequenced structure, the queue also needs the ranger station.",
+      ],
+    },
+    next: {
+      name: "TaskManager",
+      href: "/structures/task-manager/",
+      text: "keeps one hiker on a duty and lines up the others as replacements.",
+    },
   },
   {
     id: "task-manager",

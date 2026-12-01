@@ -69,8 +69,8 @@ const factsById: Record<string, ComponentProps<typeof StructureFacts>> = {
   "fifo-work-queue": {
     structure: "FifoWorkQueue",
     family: "DDS",
-    model: "Sequenced FIFO queue with acquired jobs",
-    updates: "Add, acquire next, complete, or release",
+    model: "Sequenced first-in, first-out queue with held jobs",
+    updates: "Add, take next, complete, or release",
     merge: "The sequencer applies one accepted operation order",
     delivery: "Clients wait for a numbered result",
     bestFor: "Dispatching independent jobs to competing workers",
@@ -192,9 +192,11 @@ const operationNames = structure.operations.length === 1
           </>
         ) : isFifoWorkQueue ? (
           <p>
-            The list is not a set of cards that workers choose from. A worker
-            asks for the next job, and the queue gives that worker the oldest
-            available entry.
+            Workers do not pick jobs. A worker asks for the next job, and the
+            queue gives that worker the oldest one. If Alice and Bob ask at the
+            same moment, a merge cannot help: both would think they hold the
+            bridge inspection. The ranger numbers the two requests, so Alice
+            gets the first job and Bob the second.
           </p>
         ) : isTaskManager ? (
           <p>
@@ -610,16 +612,10 @@ const operationNames = structure.operations.length === 1
             <h2 id="queue-mechanics-title">From queued work to one active holder</h2>
             <ol class="text-mechanics">
               <li><strong>Add at the tail.</strong> New work joins the back of the queue.</li>
-              <li><strong>Acquire the head.</strong> A worker asks for the next job, not a named job. The oldest queued entry becomes that worker's held job.</li>
+              <li><strong>Take the oldest job.</strong> A worker asks for the next job, not a named job. The oldest queued entry becomes that worker's held job.</li>
               <li><strong>Complete or release.</strong> Completion removes held work. Release returns it to the tail, after jobs that were already waiting.</li>
               <li><strong>Recover from worker loss.</strong> The runtime can remove a disconnected client and return its held work to the tail. Another worker can then run it.</li>
             </ol>
-            <p>
-              This rule gives one active holder, but it does not guarantee
-              exactly-once execution. A worker can perform part of a job and
-              fail before completion is accepted. The returned job can then run
-              again, so job handlers should tolerate retries.
-            </p>
             <p>
               The queue does not keep a completed-job archive. The demo's Done
               column is a separate session history, like Watershed's example.
