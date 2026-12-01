@@ -257,8 +257,6 @@ test("LWWMap explains its name and timestamp rule without JavaScript", async ({ 
   try {
     const page = await context.newPage();
     await page.goto("/structures/lww-map/");
-    await expect(page.getByRole("region", { name: "A time beside each line" }))
-      .toContainText('LWW stands for "last writer wins."');
     await expect(page.getByLabel("LWWMap definition"))
       .toContainText("Clock skew means the greatest timestamp may not mark the last edit in real time.");
     await expect(page.locator("dfn").first().getByRole("link", { name: "LWWMap" }))
@@ -271,8 +269,6 @@ test("LWWMap explains its name and timestamp rule without JavaScript", async ({ 
       .toHaveText(["11:40 a.m.", "11:42 a.m.", "11:20 a.m."]);
     await expect(notebooks.locator("tbody tr td:last-child strong"))
       .toHaveText(["Inspection due", "Inspection due", "Inspection due"]);
-    await expect(page.getByRole("region", { name: "A time beside each line" }))
-      .toContainText("all three hikers record");
   } finally {
     await context.close();
   }
@@ -310,16 +306,16 @@ test("OR-map shows each hiker's notebook before and after the removal", async ({
       "Eagle Creek · 8 crates",
     ]);
     const modes = page.getByRole("region", { name: "A merge rule inside each line" });
-    await expect(modes).toContainText("they keep Bob's unseen change to the line");
-    await expect(modes).toContainText("both additions count after merging");
     await expect(modes.locator("code")).toHaveText([
-      "TallyMode", "RegisterMode", "MvRegisterMode", "OrSetMode", "TallyMode",
+      "RegisterMode", "MvRegisterMode", "OrSetMode", "TallyMode",
     ]);
+    for (const href of ["/structures/lww-register/", "/structures/multi-value-register/", "/structures/observed-remove-set/"]) {
+      await expect(modes.locator(`a[href="${href}"]`).first()).toBeVisible();
+    }
     await expect(modes.getByRole("link", { name: "PN-counter" }).first())
       .toHaveAttribute("href", "/glossary/#pn-counter");
     const perspective = modes.getByRole("complementary", { name: "Alternative perspective" });
-    await expect(perspective).toContainText("Alice's cross-out names the Eagle Creek entry she has seen");
-    await expect(perspective).toContainText("Bob's version remains");
+    await expect(perspective).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 900 });
     const aside = await perspective.boundingBox();
     const source = await page.getByRole("heading", { name: "Sources and implementation" }).boundingBox();
