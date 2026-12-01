@@ -1089,7 +1089,7 @@ fn new_rich_text_room() -> Result(RemainingDemoRoom, String) {
   use document <- result.try(
     rich_text.document_insert_text(
       rich_text.empty_document(),
-      "Hello World",
+      "Eagle Creek",
       rich_text.attributes([]),
     )
     |> result.map_error(fn(_) { "RichTextOt initialization failed" }),

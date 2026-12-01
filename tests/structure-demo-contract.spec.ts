@@ -30,7 +30,7 @@ const cases: Record<string, LessonCase> = {
   "sequence-crdt": { replicas: "[data-local-record]", metadata: "[data-state] li", result: "[data-state] li", expected: ["Bridge", "FallsA:4", "MarshB:4", "Weir", "North gate"] },
   "text-crdt": { replicas: "[data-local-record]", initial: "The weir is clear.", metadata: "[data-state] li", result: "[data-state] li", expected: ["The still calm weir is clear."] },
   claims: { replicas: "[data-local-record]", metadata: "[data-state] li", result: "[data-state] li", expected: ["gate-key: Alice"] },
-  "rich-text-ot": { replicas: "[data-local-record]", initial: "Hello World", metadata: "[data-state] li", result: "[data-state] li", expected: ["Hello [bold] World ▲"] },
+  "rich-text-ot": { replicas: "[data-local-record]", initial: "Eagle Creek", metadata: "[data-state] li", result: "[data-state] li", expected: ["Eagle [bold] Creek ▲"] },
   "fifo-work-queue": { replicas: "[data-held]", metadata: "[data-queue], [data-active], [data-done], [data-sequence]", initial: "None", actions: ["[data-worked-example]"], reset: "[data-reset]", result: "[data-queue] li", expected: ["1. inspect bridge"] },
   "task-manager": { replicas: "[data-roster-status]", metadata: "[data-assigned], [data-waiting], [data-task-state], [data-sequence]", initial: "Not volunteering", actions: ["[data-worked-example]"], reset: "[data-reset]", result: "[data-task-state] li", expected: ["Dispatch task completed."] },
   "pact-map": { replicas: "[data-pact-status]", metadata: "[data-accepted], [data-pending-value], [data-signoffs], [data-sequence]", initial: "Connected", actions: ["[data-worked-example]"], reset: "[data-reset]", result: "[data-accepted] li", expected: ["ridge-pass"] },

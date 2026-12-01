@@ -49,7 +49,7 @@ test.each([
     ['{"crew":["Ada","Ben"],"gauge":{"stage":24,"trend":"steady"},"site":"Mill Race"}'],
     ['{"crew":["Cy","Dot","Ada","Ben"],"gauge":{"stage":25,"trend":"steady"},"site":"Mill Race"}'],
   ],
-  ["rich-text-ot", ["Hello World"], ["Hello [bold] World ▲"]],
+  ["rich-text-ot", ["Eagle Creek"], ["Eagle [bold] Creek ▲"]],
 ] as const)("%s derives its view from Watershed operations", (kind, initial, expected) => {
   const created = unwrapRemaining(createRemainingDemoRoom(kind));
   expect(created.view.replicas.map(({ values }) => values)).toEqual([initial, initial, initial]);

@@ -5,7 +5,7 @@ const examples = [
   ["sequence-crdt", "SequenceCrdt", "Race the route insertions", ["Bridge", "Weir", "North gate"], ["Bridge", "Falls", "Marsh", "Weir", "North gate"]],
   ["text-crdt", "TextCrdt", "Crowd an insert before “weir”", ["The weir is clear."], ["The still calm weir is clear."]],
   ["claims", "Claims", "Race the gate-key claims", ["gate-key: unclaimed"], ["gate-key: Alice"]],
-  ["rich-text-ot", "RichTextOt", "Race formatting and insertion", ["Hello World"], ["Hello [bold] World ▲"]],
+  ["rich-text-ot", "RichTextOt", "Race formatting and insertion", ["Eagle Creek"], ["Eagle [bold] Creek ▲"]],
 ] as const;
 
 const coordinationSequenceNumbers = {

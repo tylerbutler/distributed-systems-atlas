@@ -26,8 +26,8 @@ pub fn remaining_structure_rooms_derive_all_views_from_kernel_operations_test() 
     ),
     #(
       "rich-text-ot",
-      ["Hello World"],
-      ["Hello [bold] World ▲"],
+      ["Eagle Creek"],
+      ["Eagle [bold] Creek ▲"],
     ),
   ]
 

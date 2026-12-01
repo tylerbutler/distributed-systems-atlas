@@ -252,7 +252,7 @@ for (const [kind, initial, expected, sequenceNumber] of [
   ["json-ot",
     ['{"crew":["Ada","Ben"],"gauge":{"stage":24,"trend":"steady"},"site":"Mill Race"}'],
     ['{"crew":["Cy","Dot","Ada","Ben"],"gauge":{"stage":25,"trend":"steady"},"site":"Mill Race"}'], 3],
-  ["rich-text-ot", ["Hello World"], ["Hello [bold] World ▲"], 2],
+  ["rich-text-ot", ["Eagle Creek"], ["Eagle [bold] Creek ▲"], 2],
 ]) {
   const created = unwrap(createRemainingDemoRoom(kind));
   remainingView(created.view, initial, 0);

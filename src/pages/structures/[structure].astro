@@ -34,6 +34,7 @@ const isFifoWorkQueue = structure.id === "fifo-work-queue";
 const isTaskManager = structure.id === "task-manager";
 const isPactMap = structure.id === "pact-map";
 const isJsonOt = structure.id === "json-ot";
+const isRichTextOt = structure.id === "rich-text-ot";
 const factsById: Record<string, ComponentProps<typeof StructureFacts>> = {
   "claims": {
     structure: "Claims",
@@ -95,6 +96,16 @@ const factsById: Record<string, ComponentProps<typeof StructureFacts>> = {
     bestFor: "Configuration changes that need unanimous connected-client agreement",
     cost: "Accepted value, pending value, and expected signer list per key",
   },
+  "rich-text-ot": {
+    structure: "RichTextOt",
+    family: "OT",
+    model: "OT over formatted text with retain, insert, and delete steps",
+    updates: "Insert, delete, or format text; insert embedded content",
+    merge: "Transform each edit against concurrent numbered edits",
+    delivery: "A sequencer numbers each edit; each edit records the last number its author saw",
+    bestFor: "Collaborative documents with formatting and embeds",
+    cost: "Recent edit history and one edit in flight per client",
+  },
   "json-ot": {
     structure: "JsonOt",
     family: "OT",
@@ -115,7 +126,7 @@ const operationNames = structure.operations.length === 1
 <StructureLessonLayout
   title={structure.name}
   description={structure.tagline}
-  articleClass={`structure-lesson${isSequenceCrdt || isTextCrdt || isClaims || isFifoWorkQueue || isTaskManager || isPactMap || isJsonOt ? " structure-page" : ""}`}
+  articleClass={`structure-lesson${isSequenceCrdt || isTextCrdt || isClaims || isFifoWorkQueue || isTaskManager || isPactMap || isJsonOt || isRichTextOt ? " structure-page" : ""}`}
   illustrationId={`structures-${structure.id}`}
   territoryLabel={`Structures · ${family.name}`}
 >
@@ -148,7 +159,9 @@ const operationNames = structure.operations.length === 1
               ? "Three hikers edit one field note"
               : isJsonOt
                 ? "Three hikers edit one incident report"
-                : "At Eagle Creek"}
+                : isRichTextOt
+                  ? "Two hikers edit one report heading"
+                  : "At Eagle Creek"}
         </h2>
         <p>{structure.story}</p>
         {isSequenceCrdt ? (
@@ -204,13 +217,34 @@ const operationNames = structure.operations.length === 1
             before either sees the other's insertion. Carol adds 1 to the
             nested number at <code>.gauge.stage</code>.
           </p>
+        ) : isRichTextOt ? (
+          <>
+            <p>
+              The report heading reads Eagle Creek. Alice makes the first word
+              bold. Bob adds the trail symbol ▲ at the end. Neither has seen the
+              other's edit.
+            </p>
+            <p>
+              A <dfn><a href={`/glossary/#${structure.glossaryId}`}>RichTextOt</a></dfn>
+              {" "}describes each edit as a walk along the text: keep some
+              characters, insert new ones, or delete some, and attach formatting
+              to what it keeps or inserts. Alice's edit says “keep 5 characters
+              and make them bold.” Bob's says “keep 11 characters, then insert
+              ▲.” The ranger station numbers both edits, and each copy rewrites
+              the later one against the earlier, as{" "}
+              <a href="/structures/json-ot/">JsonOt</a> did for list positions.
+              Bold does not change the text's length, so Bob's ▲ still lands
+              after 11 characters.
+            </p>
+            <TermCallout term={structure.name} definition={structure.rule} />
+          </>
         ) : <p>
           Each hiker keeps a {structure.recordLabel.toLowerCase()}. They write each
           change on a {structure.messageLabel.toLowerCase()} to send to the others.
           The note includes the details they need to agree on the result. In the
           demo, you can see both the hiker's copy and the note they send.
         </p>}
-        {!isSequenceCrdt && !isTextCrdt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
+        {!isSequenceCrdt && !isTextCrdt && !isRichTextOt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
           <p>
             Another hiker may act before the note arrives. Each hiker uses the
             rule to record the other's work when they receive it.
@@ -759,7 +793,7 @@ const operationNames = structure.operations.length === 1
         </>
       )}
 
-      {!isSequenceCrdt && !isTextCrdt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
+      {!isSequenceCrdt && !isTextCrdt && !isRichTextOt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
         <>
           <p>
             A <dfn><a href={`/glossary/#${structure.glossaryId}`}>{structure.name}</a></dfn>

@@ -336,7 +336,7 @@ export const remainingStructures: RemainingStructure[] = [
     name: "RichTextOt",
     module: "rich_text_kernel",
     tagline: "Keep Alice's bold heading and Bob's new symbol in the same report.",
-    rule: "Adjust each edit against the other hiker's work so the heading stays bold and the new symbol stays in place.",
+    rule: "OT for formatted text: each edit keeps, inserts, or deletes characters and can attach formatting, and each copy rewrites concurrent edits against the numbered history.",
     story: "Alice bolds the report heading while Bob appends the current trail symbol.",
     localVisibility: "Alice sees the bold heading as soon as she edits it; Bob sees his own addition too. They keep later edits aside and adjust each new note against work already in the report. The ranger's numbered reply confirms each edit.",
     raceLabel: "Race formatting and insertion",
@@ -354,15 +354,26 @@ export const remainingStructures: RemainingStructure[] = [
       "rich_text_kernel.apply_remote",
       "rich_text_kernel.view",
     ],
-    initial: ["Hello World"],
-    initialRecord: { A: "Hello World", B: "Hello World", C: "Hello World" },
-    local: { A: "Bold Hello", B: "Append marker", C: "Observe the report" },
+    initial: ["Eagle Creek"],
+    initialRecord: { A: "Eagle Creek", B: "Eagle Creek", C: "Eagle Creek" },
+    local: { A: "Bold Eagle", B: "Append marker", C: "Observe the report" },
     evidence: {
       A: "bold the first 5 characters",
       B: "add ▲ after the first 11 characters",
       C: "No note in this race",
     },
     result: "The heading keeps its formatting and Bob's insertion remains.",
+    limit: {
+      title: "Formatting adds transform rules",
+      paragraphs: [
+        "Like JsonOt, RichTextOt needs the ranger station to order edits and a correct transform rule for every pair of edit types. Formatting adds questions the rules must answer, such as whether text inserted inside a bold range becomes bold.",
+      ],
+    },
+    next: {
+      name: "Claims",
+      href: "/structures/claims/",
+      text: "leaves editing behind: the hikers need one owner for the gate key, and only the ranger can decide.",
+    },
   },
 ];
 
