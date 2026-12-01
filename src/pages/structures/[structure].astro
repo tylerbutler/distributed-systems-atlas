@@ -133,7 +133,7 @@ const operationNames = structure.operations.length === 1
             {isTextCrdt ? "Try the shared editor" : "Read the result"}
           </a>
           <a href={isTextCrdt ? "#text-mechanism-title" : "#sequence-move-title"}>
-            {isTextCrdt ? "Compare native OT and CRDT" : "Compare move and edit"}
+            {isTextCrdt ? "Compare IDs and transforms" : "Compare move and edit"}
           </a>
         </nav>
       )}
@@ -224,7 +224,9 @@ const operationNames = structure.operations.length === 1
           <section id="offset-problem" aria-labelledby="offset-problem-title">
             <h2 id="offset-problem-title">A character offset is only local</h2>
             <p>
-              A basic text editor can describe one character insertion with a
+              SequenceCrdt showed that a position names a different trail stop
+              in each notebook. Text has the same problem, one character at a
+              time. A basic text editor can describe one character insertion with a
               number: <code>insert("s", 4)</code>. The number means “put this
               symbol before the symbol that is currently at position 4.” It
               works while one copy owns the string.
@@ -296,8 +298,9 @@ const operationNames = structure.operations.length === 1
           <section id="text-mechanics" aria-labelledby="text-mechanics-title">
             <h2 id="text-mechanics-title">TextCrdt uses the SequenceCrdt rule</h2>
             <p>
-              The order resolution is not merely similar. It is the same
-              sequence CRDT. Watershed's text value wraps a
+              A <dfn><a href={`/glossary/#${structure.glossaryId}`}>TextCrdt</a></dfn>
+              {" "}is a SequenceCrdt whose items are graphemes. The order
+              resolution is not merely similar. It is the same sequence CRDT. Watershed's text value wraps a
               <code> Sequence(String)</code>. Each grapheme is a sequence item
               with a stable identity, and concurrent insertions use the same
               deterministic order as SequenceCrdt.
@@ -308,6 +311,7 @@ const operationNames = structure.operations.length === 1
               a string, and builds range operations for deletion and replacement.
               It does not add a second ordering rule.
             </p>
+            <TermCallout term={structure.name} definition={structure.rule} />
             <ol class="text-mechanics">
               <li>
                 <strong>Describe the local edit.</strong> The editor compares the
@@ -328,12 +332,12 @@ const operationNames = structure.operations.length === 1
                 but the delta is the authoritative payload.
               </li>
               <li>
-                <strong>Sequence and deliver the operation.</strong> The
-                sequencer gives each accepted operation one sequence number.
-                The author acknowledges its pending operation, and the other
-                replicas apply it as a remote operation. They merge the delta;
-                they do not run the author's old index against the current
-                string.
+                <strong>Number and deliver the operation.</strong> Watershed's
+                text kernel sends each edit through a sequencer, the ranger
+                station in the story, which numbers it. The author uses the
+                number to confirm its pending edit, and the other replicas merge
+                the delta. The merge does not depend on that order: the IDs
+                decide where each character goes.
               </li>
             </ol>
             <TermCallout
@@ -386,12 +390,10 @@ const operationNames = structure.operations.length === 1
               <code>The levee is clear.</code>, regardless of delivery order.
             </p>
             <p>
-              The naive panel omits both stable identities and a sequencer. A
-              sequencer can make replicas process raw-offset messages in one
-              order, but the offsets can still be stale against an author's
-              optimistic local text. TextCrdt preserves the intended items in
-              the delta, while the sequencer supplies the accepted operation
-              order and acknowledgements.
+              The naive panel above had neither IDs nor a sequencer. A sequencer
+              alone would not save it: it can put raw offsets in one order, but
+              the offsets are still stale against each author's local text. OT
+              fixes that by rewriting positions; the next lesson shows it.
             </p>
           </section>
         </>
@@ -757,7 +759,7 @@ const operationNames = structure.operations.length === 1
         </>
       )}
 
-      {!isSequenceCrdt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
+      {!isSequenceCrdt && !isTextCrdt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
         <>
           <p>
             A <dfn><a href={`/glossary/#${structure.glossaryId}`}>{structure.name}</a></dfn>

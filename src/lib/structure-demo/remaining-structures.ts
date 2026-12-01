@@ -116,6 +116,17 @@ export const remainingStructures: RemainingStructure[] = [
       C: "No note in this race",
     },
     result: "Alice and Bob target the same place before “weir.” Both words remain after delivery because TextCrdt identifies the nearby symbols instead of relying on one changing character offset.",
+    limit: {
+      title: "Every character carries an ID",
+      paragraphs: [
+        "Each grapheme keeps its own ID and ordering reference, so a long document carries far more metadata than its visible text. TextCrdt also edits plain text only.",
+      ],
+    },
+    next: {
+      name: "RichTextOt",
+      href: "/structures/rich-text-ot/",
+      text: "adds formatting and embedded content, and returns to OT.",
+    },
   },
   {
     id: "claims",

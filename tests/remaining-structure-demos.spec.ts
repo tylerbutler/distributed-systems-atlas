@@ -347,7 +347,8 @@ test("TextCrdt explains why identity-based sequence deltas replace raw offsets",
   await expect(page.getByRole("heading", { name: "TextCrdt uses the SequenceCrdt rule" })).toBeVisible();
   await expect(lesson).toContainText("It is the same sequence CRDT.");
   await expect(lesson).toContainText("the delta is the authoritative payload");
-  await expect(lesson).toContainText("they do not run the author's old index against the current string");
+  await expect(lesson.getByLabel("TextCrdt definition").getByRole("link", { name: "TextCrdt" }))
+    .toHaveAttribute("href", "/glossary/#textcrdt");
   await expect(page.getByRole("heading", { name: "Alternative perspective" })).toBeVisible();
   await expect(lesson).toContainText("Values are not identities.");
   await expect(lesson).toContainText("t{id-3} t{id-4}");
