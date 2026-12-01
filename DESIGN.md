@@ -429,7 +429,7 @@ structure summarizes its use, merge rule, metadata, and model, then links to
 the dedicated lesson page.
 
 The Sets family page uses the same ruled comparison format as Counters. Alice,
-Bob, and Carol survey the Eagle Creek trail beacon. The same named beacon moves
+Bob, and Carol survey the Eagle Creek wildlife camera. The same named camera moves
 through three policies: GSet records that it was ever observed, TwoPSet retires
 the name permanently, and the observed-remove set gives a replacement
 installation a fresh identity. The family page remains a reading surface; the

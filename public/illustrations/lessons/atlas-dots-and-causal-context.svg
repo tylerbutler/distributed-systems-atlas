@@ -1,17 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="dots-title dots-desc">
   <title id="dots-title">Dots and causal context: identities and retained evidence</title>
-  <desc id="dots-desc">A beacon report has a two-part seal with a circle writer mark and a blank event slot. An open notebook retains older identity slips in a pocket. A fresh diamond-sealed beacon report lies outside that notebook.</desc>
+  <desc id="dots-desc">A camera report has a two-part seal with a circle writer mark and a blank event slot. An open notebook retains older identity slips in a pocket. A fresh diamond-sealed camera report lies outside that notebook.</desc>
   <defs>
     <pattern id="dots-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V8" stroke="#78909a" stroke-width="1"/></pattern>
-    <g id="dots-beacon" stroke="#264653" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-32 150L-44 158V170Q0 185 44 170V158L32 150Z" fill="#f0f5f6" stroke-width="2.6"/>
-      <ellipse cx="0" cy="156" rx="39" ry="11" fill="white" stroke-width="2.6"/>
-      <path d="M-25 35H25V151Q0 162-25 151Z" fill="white" stroke-width="2.6"/>
-      <path d="M12 42H25V151L12 155Z" fill="url(#dots-hatch)"/>
-      <path d="M-32 28Q0 14 32 28L27 88Q0 99-27 88Z" fill="white" stroke-width="2.6"/>
-      <path d="M-32 28V38Q0 51 32 38M-27 78Q0 90 27 78M-15 45L-13 83M15 45L13 83" fill="none" stroke-width="1.6"/>
-      <path d="M-37 27L-25 12Q0-1 25 12L37 27Q0 43-37 27Z" fill="#f0f5f6" stroke-width="2.6"/>
-      <path d="M-8 9V1Q0-7 8 1V9" fill="none" stroke-width="2.2"/>
+    <g id="dots-cam" stroke="#264653" stroke-linecap="round" stroke-linejoin="round">
+      <clipPath id="dots-cam-clip"><path d="M-30 -40L-12 -50H32V30L14 40H-30Z"/></clipPath>
+      <path d="M14 -40L32 -50V30L14 40Z" fill="#f0f5f6"/>
+      <path d="M-30 -40L-12 -50H32L14 -40Z" fill="#f0f5f6"/>
+      <rect x="-30" y="-40" width="44" height="80" rx="5" fill="white" stroke="none"/>
+      <path d="M-31 -30Q-24 -34-20 -27Q-24 -20-31 -22ZM-2 -36Q6 -40 12 -34Q8 -28 0 -30ZM-30 14Q-20 8-16 18Q-22 28-30 24ZM2 22Q12 16 16 26Q10 34 2 30ZM-12 34Q-4 30 2 38L-10 42ZM15 -44Q22 -46 26 -40Q21 -34 16 -38ZM18 0Q26 -4 30 4Q24 12 18 8ZM16 28Q24 24 30 30L28 36Q20 38 16 34Z" fill="#f0f5f6" stroke="#78909a" stroke-width="1.3" clip-path="url(#dots-cam-clip)"/>
+      <path d="M14 -40L32 -50V30L14 40Z" fill="url(#dots-hatch)" stroke="none"/>
+      <path d="M14 -40L32 -50V30L14 40ZM-30 -40L-12 -50H32L14 -40M-30 -35V35Q-30 40-25 40H9Q14 40 14 35V-40H-25Q-30 -40-30 -35Z" fill="none" stroke-width="2.6"/>
+      <rect x="-25" y="-30" width="34" height="38" rx="4" fill="#f0f5f6" stroke-width="2"/>
+      <rect x="-25" y="-30" width="34" height="38" rx="4" fill="url(#dots-hatch)" stroke="none"/>
+      <path d="M-4 -14A11 11 0 0 1 -4 4" fill="none" stroke-width="2"/>
+      <circle cx="-9" cy="-5" r="11" fill="white" stroke-width="2.6"/>
+      <circle cx="-9" cy="-5" r="6" fill="#f0f5f6" stroke-width="1.6"/>
+      <path d="M-12 -7.5A3.5 3.5 0 0 1 -7.5 -9" fill="none" stroke-width="1.4"/>
+      <path d="M-15 22H-3L0 27L-3 32H-15L-18 27Z" fill="white" stroke-width="1.8"/>
+      <path d="M23 -14V6" fill="none" stroke-width="2.2"/>
+    </g>
+    <g id="dots-tree" stroke="#264653" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-66 186Q-48 178-44 160Q-40 90-42 -10H44Q42 90 46 160Q50 178 70 186Z" fill="white" stroke="none"/>
+      <path d="M28 -10Q26 90 32 160Q36 178 48 184L46 160Q42 90 44 -10Z" fill="url(#dots-hatch)" stroke="none"/>
+      <path d="M-42 -10Q-40 90-44 160Q-48 178-66 186M44 -10Q42 90 46 160Q50 178 70 186M-41 30Q-56 16-70 -2M-42 44Q-58 32-74 26" fill="none" stroke-width="2.6"/>
+      <path d="M-70 -2Q-78 -14-90 -12Q-84 0-70 -2ZM-74 26Q-86 20-94 28Q-84 36-74 26Z" fill="white" stroke-width="1.8"/>
+      <path d="M-30 0Q-26 30-31 56M-16 4Q-12 22-16 40M12 -2Q16 26 11 50M-28 134Q-24 152-30 170M2 140Q6 158 1 178M-44 160Q-34 170-28 186M46 160Q36 170 30 186" fill="none" stroke="#78909a" stroke-width="1.5"/>
+      <path d="M-43 58Q0 68 44 58V69Q0 79-43 69Z" fill="#f0f5f6" stroke-width="1.8"/>
+      <path d="M-41 56.5H-35V71H-41Z" fill="white" stroke-width="1.6"/>
+      <use href="#dots-cam" transform="translate(-4 90)"/>
     </g>
   </defs>
   <style>
@@ -23,7 +40,7 @@
   <path class="fine" d="M104 462L641 511L803 461"/>
   <g transform="rotate(-8 227 268)">
     <path class="paper" d="M132 145H305V363H132Z"/>
-    <use href="#dots-beacon" transform="translate(218 175) scale(.82)"/>
+    <use href="#dots-tree" transform="translate(218 175) scale(.82)"/>
     <path class="fine" d="M150 337H286"/>
     <path class="ink" d="M155 349Q134 371 156 392"/>
     <path class="paper" d="M137 378H271V429H137Z"/>
@@ -46,7 +63,7 @@
   </g>
   <g transform="rotate(11 709 282)">
     <path class="paper" d="M642 165H784V375H642Z"/>
-    <use href="#dots-beacon" transform="translate(713 190) scale(.78)"/>
+    <use href="#dots-tree" transform="translate(713 190) scale(.78)"/>
     <path class="fine" d="M656 350H770"/>
     <path class="ink" d="M717 371V401"/>
     <path class="paper" d="M650 399H784V450H650Z"/>

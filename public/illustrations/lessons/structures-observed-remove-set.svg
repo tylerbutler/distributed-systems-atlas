@@ -1,19 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="or-set-title or-set-desc">
   <title id="or-set-title">Observed-remove set: a replacement has its own identity</title>
-  <desc id="or-set-desc">A retired beacon lies beside its retained rounded identity tag. An upright replacement carries a diamond-shaped tag. The notebook keeps the old retirement evidence and a separate new report.</desc>
+  <desc id="or-set-desc">A removed camera lies beside its retained rounded identity tag. A replacement strapped to a tree carries a diamond-shaped tag. The notebook keeps the old retirement evidence and a separate new report.</desc>
   <defs>
     <pattern id="or-set-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
       <path d="M0 0V8" stroke="#78909a" stroke-width="1"/>
     </pattern>
-    <g id="or-set-beacon" stroke="#264653" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-32 150L-44 158V170Q0 185 44 170V158L32 150Z" fill="#f0f5f6" stroke-width="2.6"/>
-      <ellipse cx="0" cy="156" rx="39" ry="11" fill="white" stroke-width="2.6"/>
-      <path d="M-25 35H25V151Q0 162-25 151Z" fill="white" stroke-width="2.6"/>
-      <path d="M12 42H25V151L12 155Z" fill="url(#or-set-hatch)"/>
-      <path d="M-32 28Q0 14 32 28L27 88Q0 99-27 88Z" fill="white" stroke-width="2.6"/>
-      <path d="M-32 28V38Q0 51 32 38M-27 78Q0 90 27 78M-15 45L-13 83M15 45L13 83" fill="none" stroke-width="1.6"/>
-      <path d="M-37 27L-25 12Q0-1 25 12L37 27Q0 43-37 27Z" fill="#f0f5f6" stroke-width="2.6"/>
-      <path d="M-8 9V1Q0-7 8 1V9" fill="none" stroke-width="2.2"/>
+    <g id="or-set-cam" stroke="#264653" stroke-linecap="round" stroke-linejoin="round">
+      <clipPath id="or-set-cam-clip"><path d="M-30 -40L-12 -50H32V30L14 40H-30Z"/></clipPath>
+      <path d="M14 -40L32 -50V30L14 40Z" fill="#f0f5f6"/>
+      <path d="M-30 -40L-12 -50H32L14 -40Z" fill="#f0f5f6"/>
+      <rect x="-30" y="-40" width="44" height="80" rx="5" fill="white" stroke="none"/>
+      <path d="M-31 -30Q-24 -34-20 -27Q-24 -20-31 -22ZM-2 -36Q6 -40 12 -34Q8 -28 0 -30ZM-30 14Q-20 8-16 18Q-22 28-30 24ZM2 22Q12 16 16 26Q10 34 2 30ZM-12 34Q-4 30 2 38L-10 42ZM15 -44Q22 -46 26 -40Q21 -34 16 -38ZM18 0Q26 -4 30 4Q24 12 18 8ZM16 28Q24 24 30 30L28 36Q20 38 16 34Z" fill="#f0f5f6" stroke="#78909a" stroke-width="1.3" clip-path="url(#or-set-cam-clip)"/>
+      <path d="M14 -40L32 -50V30L14 40Z" fill="url(#or-set-hatch)" stroke="none"/>
+      <path d="M14 -40L32 -50V30L14 40ZM-30 -40L-12 -50H32L14 -40M-30 -35V35Q-30 40-25 40H9Q14 40 14 35V-40H-25Q-30 -40-30 -35Z" fill="none" stroke-width="2.6"/>
+      <rect x="-25" y="-30" width="34" height="38" rx="4" fill="#f0f5f6" stroke-width="2"/>
+      <rect x="-25" y="-30" width="34" height="38" rx="4" fill="url(#or-set-hatch)" stroke="none"/>
+      <path d="M-4 -14A11 11 0 0 1 -4 4" fill="none" stroke-width="2"/>
+      <circle cx="-9" cy="-5" r="11" fill="white" stroke-width="2.6"/>
+      <circle cx="-9" cy="-5" r="6" fill="#f0f5f6" stroke-width="1.6"/>
+      <path d="M-12 -7.5A3.5 3.5 0 0 1 -7.5 -9" fill="none" stroke-width="1.4"/>
+      <path d="M-15 22H-3L0 27L-3 32H-15L-18 27Z" fill="white" stroke-width="1.8"/>
+      <path d="M23 -14V6" fill="none" stroke-width="2.2"/>
+    </g>
+    <g id="or-set-tree" stroke="#264653" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-66 186Q-48 178-44 160Q-40 90-42 -10H44Q42 90 46 160Q50 178 70 186Z" fill="white" stroke="none"/>
+      <path d="M28 -10Q26 90 32 160Q36 178 48 184L46 160Q42 90 44 -10Z" fill="url(#or-set-hatch)" stroke="none"/>
+      <path d="M-42 -10Q-40 90-44 160Q-48 178-66 186M44 -10Q42 90 46 160Q50 178 70 186M-41 30Q-56 16-70 -2M-42 44Q-58 32-74 26" fill="none" stroke-width="2.6"/>
+      <path d="M-70 -2Q-78 -14-90 -12Q-84 0-70 -2ZM-74 26Q-86 20-94 28Q-84 36-74 26Z" fill="white" stroke-width="1.8"/>
+      <path d="M-30 0Q-26 30-31 56M-16 4Q-12 22-16 40M12 -2Q16 26 11 50M-28 134Q-24 152-30 170M2 140Q6 158 1 178M-44 160Q-34 170-28 186M46 160Q36 170 30 186" fill="none" stroke="#78909a" stroke-width="1.5"/>
+      <path d="M-43 58Q0 68 44 58V69Q0 79-43 69Z" fill="#f0f5f6" stroke-width="1.8"/>
+      <path d="M-41 56.5H-35V71H-41Z" fill="white" stroke-width="1.6"/>
+      <use href="#or-set-cam" transform="translate(-4 90)"/>
     </g>
   </defs>
   <style>
@@ -24,11 +41,12 @@
   </style>
   <path class="fine" d="M110 468Q242 455 371 479M393 503Q572 465 783 482"/>
   <path class="fine" d="M749 461L758 435M755 445L770 438M758 457L776 447M141 449L130 431M141 442L152 430"/>
-  <use href="#or-set-beacon" transform="translate(145 338) rotate(-67) scale(.96)"/>
+  <use href="#or-set-cam" transform="translate(225 372) rotate(-67) scale(1.06)"/>
   <path class="ink" d="M239 345Q281 344 280 378"/>
   <path class="paper" d="M264 377Q280 368 292 380L302 423Q286 436 271 428L259 390Q257 382 264 377Z"/>
   <circle class="ink" cx="276" cy="389" r="5"/>
   <path class="fine" d="M273 412L291 407"/>
+  <use href="#or-set-tree" transform="translate(700 143) scale(1.68)"/>
   <g transform="rotate(-4 447 374)">
     <path class="light" d="M321 258L447 277L575 251L578 469L447 502L315 477Z"/>
     <path d="M318 464L447 489L578 456V469L447 502L315 477Z" fill="url(#or-set-hatch)" stroke="#264653" stroke-width="2"/>
@@ -40,15 +58,13 @@
     <circle class="ink" cx="381" cy="311" r="6"/>
     <path class="fine" d="M369 337L394 341M369 350L394 354M351 418L410 429"/>
     <path class="paper" d="M468 297L547 279L552 424L472 446Z"/>
-    <use href="#or-set-beacon" transform="translate(510 309) scale(.42)"/>
+    <use href="#or-set-tree" transform="translate(510 309) scale(.42)"/>
     <path class="fine" d="M484 404L538 390M484 420L532 408"/>
     <path d="M534 284L543 294L535 306L526 297Z" fill="#ebcd42" stroke="#264653" stroke-width="1.5"/>
   </g>
-  <use href="#or-set-beacon" transform="translate(675 143) scale(1.72)"/>
   <path class="ink" d="M717 317Q760 302 771 341"/>
   <path class="paper" d="M768 331L798 364L770 413L737 374Z"/>
   <path d="M768 345L788 366L770 399L747 374Z" fill="#ebcd42"/>
   <circle class="ink" cx="768" cy="350" r="5"/>
   <path class="fine" d="M758 376L775 369M762 387L778 380"/>
-  <path class="fine" d="M595 144L582 134M607 126L602 112M729 145L741 135"/>
 </svg>

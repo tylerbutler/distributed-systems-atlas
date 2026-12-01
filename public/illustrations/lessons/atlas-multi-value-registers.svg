@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="atlas-mv-title atlas-mv-desc">
-  <title id="atlas-mv-title">Multi-value registers: two signal reports</title>
-  <desc id="atlas-mv-desc">Two separately sealed signal-lens reports remain equally visible in one open-front holder. Different hatching distinguishes the lens drawings. A blank decision slip lies below, not yet replacing either report.</desc>
+  <title id="atlas-mv-title">Multi-value registers: two marker reports</title>
+  <desc id="atlas-mv-desc">Two separately sealed reports of a painted trail blaze remain equally visible in one open-front holder. Different hatching distinguishes the two blaze colors. A blank decision slip lies below, not yet replacing either report.</desc>
   <defs>
     <pattern id="atlas-mv-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V8" stroke="#78909a" stroke-width="1"/></pattern>
     <pattern id="atlas-mv-cross" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0L9 9M9 0L0 9" stroke="#78909a" stroke-width="1"/></pattern>
-    <g id="atlas-mv-lens"><path class="light" d="M-46 9Q0-12 46 9V69Q0 90-46 69Z"/><ellipse class="paper" cx="0" cy="39" rx="36" ry="43"/><path class="ink" d="M-15 81V96H15V81M-28 96H28"/></g>
+    <g id="atlas-mv-tree"><path d="M-31 -6Q-26 40-33 104H31Q26 50 32 -6Z" fill="white"/><path class="ink" d="M-31 -6Q-26 40-33 104M32 -6Q26 50 31 104"/><path class="fine" d="M-19 2Q-15 18-20 32M17 74Q20 88 16 98M-15 78V96M13 4V18"/></g>
   </defs>
   <style>
     .ink{fill:none;stroke:#264653;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -18,10 +18,10 @@
   <path class="paper" d="M245 177H426V383H245ZM456 177H637V383H456Z"/>
   <circle class="ink" cx="269" cy="201" r="9"/>
   <path class="ink" d="M480 190L491 201L480 212L469 201Z"/>
-  <use href="#atlas-mv-lens" transform="translate(335 240)"/>
-  <use href="#atlas-mv-lens" transform="translate(546 240)"/>
-  <ellipse cx="335" cy="279" rx="27" ry="33" fill="url(#atlas-mv-hatch)" stroke="#264653" stroke-width="1.5"/>
-  <ellipse cx="546" cy="279" rx="27" ry="33" fill="url(#atlas-mv-cross)" stroke="#264653" stroke-width="1.5"/>
+  <use href="#atlas-mv-tree" transform="translate(335 236)"/>
+  <use href="#atlas-mv-tree" transform="translate(546 236)"/>
+  <rect x="320" y="257" width="30" height="48" rx="2" fill="url(#atlas-mv-hatch)" stroke="#264653" stroke-width="2"/>
+  <rect x="531" y="257" width="30" height="48" rx="2" fill="url(#atlas-mv-cross)" stroke="#264653" stroke-width="2"/>
   <path class="fine" d="M263 358H410M474 358H621"/>
   <path class="light" d="M224 369H658L675 393V410H211V393Z"/>
   <path class="paper" d="M211 393H675V410H211Z"/>

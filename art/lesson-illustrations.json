@@ -5,11 +5,11 @@
   "artDirection": {
     "name": "Field observations in ink",
     "purpose": "Opening illustrations that give each lesson a memorable physical scene. These accompany the precise diagrams and labs; they do not replace them or claim to display live simulation state.",
-    "sharedPrompt": "Create one original pen-and-ink editorial illustration for an educational publication about distributed systems. Draw a concrete moment from a field expedition or a daylit signal observation room. Use confident fine graphite and dark mineral-blue outlines, selective cross-hatching on the undersides of objects, and generous untouched white space. Give objects convincing construction and restrained perspective; keep small details sparse enough to survive at a 360-pixel display width. The finish resembles a carefully drawn natural-history or equipment-manual illustration, not a flowchart or a vector icon. Use a pure white background with no paper texture. At least a quarter of the frame should remain empty. Compose a single landscape vignette with a clear silhouette and a foreground action, not a collage of unrelated symbols. Cool dark ink does nearly all the work. A tiny flat sulfur-yellow mark may identify an active message or selected record, never decorative scenery. Do not use red unless the scene explicitly depicts a fault. No gradients, glow, heavy black backgrounds, beige, watercolor, distressed printing, ornamental borders, map registration crosses, decorative graph grids, fantasy imagery, logos, speech bubbles, captions, letters, numbers, equations, or legible writing. Leave all labels and numerical readouts blank for later typesetting. People are understated adult fieldworkers, never mascots. Draw hands naturally and avoid extra fingers. The illustration is a conceptual vignette, not a literal algorithm or a screenshot. Follow the scene and its semantic constraints below.",
-    "continuity": "Across the field stories, Alice wears a broad-brimmed hat and carries a round-patched notebook; Bob wears a knitted cap and carries a diamond-patched notebook; Carol wears a short-brimmed cap and carries a hexagon-patched notebook. Patches identify notebooks by shape, not color. Reuse those silhouettes and the same compact metal trail-beacon design. The ranger is a separate fieldworker at a plain station desk. Include the ranger as an ordering authority only when the lesson explicitly uses a sequencer. Mechanism sheets use the same notebooks, envelopes, desks, and ink treatment in a sparse observation room.",
+    "sharedPrompt": "Create one original pen-and-ink editorial illustration for an educational publication about distributed systems. Draw a concrete moment from a field expedition on a trail. Use confident fine graphite and dark mineral-blue outlines, selective cross-hatching on the undersides of objects, and generous untouched white space. Give objects convincing construction and restrained perspective; keep small details sparse enough to survive at a 360-pixel display width. The finish resembles a carefully drawn natural-history or equipment-manual illustration, not a flowchart or a vector icon. Use a pure white background with no paper texture. At least a quarter of the frame should remain empty. Compose a single landscape vignette with a clear silhouette and a foreground action, not a collage of unrelated symbols. Cool dark ink does nearly all the work. A tiny flat sulfur-yellow mark may identify an active message or selected record, never decorative scenery. Do not use red unless the scene explicitly depicts a fault. No gradients, glow, heavy black backgrounds, beige, watercolor, distressed printing, ornamental borders, map registration crosses, decorative graph grids, fantasy imagery, logos, speech bubbles, captions, letters, numbers, equations, or legible writing. Leave all labels and numerical readouts blank for later typesetting. People are understated adult fieldworkers, never mascots. Draw hands naturally and avoid extra fingers. The illustration is a conceptual vignette, not a literal algorithm or a screenshot. Follow the scene and its semantic constraints below.",
+    "continuity": "Across the field stories, Alice wears a broad-brimmed hat and carries a round-patched notebook; Bob wears a knitted cap and carries a diamond-patched notebook; Carol wears a short-brimmed cap and carries a hexagon-patched notebook. Patches identify notebooks by shape, not color. Reuse those silhouettes and the same camouflaged wildlife camera, strapped to a tree. The ranger is a separate fieldworker at a plain station desk. Include the ranger as an ordering authority only when the lesson explicitly uses a sequencer. Mechanism sheets use the same notebooks, envelopes, and ink treatment on flat trail rocks with open ground between them.",
     "composition": "1536 by 1024 pixels, landscape 3:2. Keep the main subject inside the central 80 percent with at least 8 percent clear space on every edge. No full-page scene or baked-in heading. Vary the viewpoint and action between lessons while holding line weight and object design constant.",
     "referenceUse": "Once a pilot is approved, provide it as a visual reference for subsequent images. Inherit linework, character silhouettes, and prop design, not the pilot's composition or subject.",
-    "svgAdaptation": "All 36 illustrations use directly authored SVGs, not generated rasters or automatic tracing. Adapt the scene briefs into prop-led vignettes without figures: notebooks, field reports, equipment, and consistently drawn beacons. Circle, diamond, and hexagon marks identify the hikers' records in place of their silhouettes. Preserve the mechanism and distinguish identity with tag shape. Use a transparent 900 by 600 canvas intended for a white backing, white paper and equipment fills, mineral-blue outlines (#264653), fine hatch lines (#78909a), pale blue-gray surfaces (#f0f5f6), and small sulfur-yellow record marks (#ebcd42). Exact numerical examples remain in the lessons."
+    "svgAdaptation": "All 36 illustrations use directly authored SVGs, not generated rasters or automatic tracing. Adapt the scene briefs into prop-led vignettes without figures: notebooks, field reports, equipment, and a consistently drawn wildlife camera: a camouflaged box with a protruding lens, a tinted infrared panel, and a motion sensor, strapped to a tree or lying loose once removed. Circle, diamond, and hexagon marks identify the hikers' records in place of their silhouettes. Preserve the mechanism and distinguish identity with tag shape. Use a transparent 900 by 600 canvas intended for a white backing, white paper and equipment fills, mineral-blue outlines (#264653), fine hatch lines (#78909a), pale blue-gray surfaces (#f0f5f6), and small sulfur-yellow record marks (#ebcd42). Exact numerical examples remain in the lessons."
   },
   "production": {
     "promptAssembly": "Join artDirection.sharedPrompt, artDirection.continuity, artDirection.composition, the entry's scenePrompt, and its semanticGuardrails with blank lines. Give the renderer that complete text. Titles, routes, and source paths are catalog metadata, not text to draw.",
@@ -91,10 +91,10 @@
       "title": "Sets",
       "source": "src/pages/structures/sets.astro",
       "asset": "/illustrations/lessons/structures-sets.svg",
-      "alt": "A survey notebook beside a dismantled beacon and an upright replacement with a different identity tag.",
-      "scenePrompt": "At a trail workbench, show three successive concerns of a beacon survey: a notebook preserving a sketch of a discovered beacon, an old removed beacon with its identity tag retained, and a replacement beacon with a visibly different tag. Alice inspects the notebook while Bob carries the replacement. Keep the objects in one believable scene, with no arrows or panel borders.",
-      "semanticGuardrails": "The family compares permanent observation, irreversible removal, and observed removal with a fresh addition identity. An old removed beacon and a replacement must not look like the same tagged object. The ranger does not order CRDT merges.",
-      "altDraft": "Fieldworkers compare a beacon record, a retired beacon, and its separately tagged replacement."
+      "alt": "A survey notebook lies between a removed wildlife camera and a replacement camera strapped to a tree; the two cameras carry different identity tags.",
+      "scenePrompt": "At a trail workbench, show three successive concerns of a wildlife-camera survey: a notebook preserving a sketch of a discovered camera, an old removed camera with its identity tag retained, and a replacement camera strapped to a tree with a visibly different tag. Alice inspects the notebook while Bob carries the replacement. Keep the objects in one believable scene, with no arrows or panel borders.",
+      "semanticGuardrails": "The family compares permanent observation, irreversible removal, and observed removal with a fresh addition identity. An old removed camera and its replacement must not look like the same tagged object. The ranger does not order CRDT merges.",
+      "altDraft": "Fieldworkers compare a camera record, a removed camera, and its separately tagged replacement."
     },
     {
       "id": "structures-g-set",
@@ -103,10 +103,10 @@
       "title": "GSet",
       "source": "src/pages/structures/g-set.astro",
       "asset": "/illustrations/lessons/structures-g-set.svg",
-      "alt": "A beacon beside a notebook with distinct beacon sketches and a loose copy of one existing report.",
-      "scenePrompt": "Alice crouches beside a compact trail beacon and adds its simple outline to a field notebook. On the open page are a few existing, distinct beacon sketches that remain untouched. A spare copy of the same report lies beside the notebook, visibly repeating the same sketch rather than adding another physical beacon. Crop close around the observation and record.",
-      "semanticGuardrails": "This is a permanent record of distinct observed members, not a count of reports and not necessarily an active-beacon inventory. No erasing, retirement mark, ranger approval, or duplicated member caused by the spare report.",
-      "altDraft": "A hiker adds a beacon sketch to a notebook that retains earlier observations."
+      "alt": "A wildlife camera strapped to a tree beside a notebook with distinct camera sketches and a loose copy of one existing report.",
+      "scenePrompt": "Alice crouches beside a wildlife camera strapped to a trailside tree and adds its simple outline to a field notebook. On the open page are a few existing, distinct camera sketches that remain untouched. A spare copy of the same report lies beside the notebook, visibly repeating the same sketch rather than adding another physical camera. Crop close around the observation and record.",
+      "semanticGuardrails": "This is a permanent record of distinct observed members, not a count of reports and not necessarily an active-camera inventory. No erasing, retirement mark, ranger approval, or duplicated member caused by the spare report.",
+      "altDraft": "A hiker adds a camera sketch to a notebook that retains earlier observations."
     },
     {
       "id": "structures-two-p-set",
@@ -115,10 +115,10 @@
       "title": "TwoPSet",
       "source": "src/pages/structures/two-p-set.astro",
       "asset": "/illustrations/lessons/structures-two-p-set.svg",
-      "alt": "An open folio keeps a beacon sketch and retirement tag beside a dismantled beacon and empty mount.",
-      "scenePrompt": "An old beacon rests on its side beside its empty mounting base. Alice places its identity tag into a clearly separate retained-record pocket in her notebook; the original observation page remains visible. Bob arrives with another report showing the same beacon outline and tag shape. Focus on the durable tag and the two retained records, not a graveyard or a dramatic demolition.",
+      "alt": "An open folio keeps a camera sketch and retirement tag beside a removed camera and its empty, unbuckled strap.",
+      "scenePrompt": "An old wildlife camera rests on its side beside its empty, unbuckled tree strap. Alice places its identity tag into a clearly separate retained-record pocket in her notebook; the original observation page remains visible. Bob arrives with another report showing the same camera outline and tag shape. Focus on the durable tag and the two retained records, not a graveyard or a dramatic demolition.",
       "semanticGuardrails": "Retirement permanently excludes that member identity, even when an old or repeated addition returns. Do not depict the same named member being successfully restored. Keep removal evidence rather than shredding or erasing it. This is a data-retirement metaphor, not a physical safety incident.",
-      "altDraft": "A retired beacon's tag is kept in a notebook while another hiker brings a report of that beacon."
+      "altDraft": "A removed camera's tag is kept in a notebook while another hiker brings a report of that camera."
     },
     {
       "id": "structures-observed-remove-set",
@@ -127,10 +127,10 @@
       "title": "Observed-remove set",
       "source": "src/pages/structures/observed-remove-set.astro",
       "asset": "/illustrations/lessons/structures-observed-remove-set.svg",
-      "alt": "A retired beacon has a rounded tag, while an upright replacement has a diamond tag; the notebook retains separate records.",
-      "scenePrompt": "Alice removes the old compact beacon from a trail mounting base while Bob, separated by a bend in the path, carries a replacement. Both beacons have the same housing shape but unmistakably different identity-tag silhouettes. In the foreground, an open notebook keeps the old tag in a folded record pocket. The replacement stands upright in the final visual focus, without a numbered timeline.",
+      "alt": "A removed camera has a rounded tag, while a replacement camera strapped to a tree has a diamond tag; the notebook retains separate records.",
+      "scenePrompt": "Alice unstraps the old wildlife camera from a trailside tree while Bob, separated by a bend in the path, carries a replacement. Both cameras have the same housing shape but unmistakably different identity-tag silhouettes. In the foreground, an open notebook keeps the old tag in a folded record pocket. The replacement, strapped to the tree, is the final visual focus, without a numbered timeline.",
       "semanticGuardrails": "Removal applies only to observed addition identities; an unseen concurrent replacement survives. The old identity stays retired. Do not use arrival order as the explanation, erase all history, or show the ranger approving the replacement.",
-      "altDraft": "An old beacon is removed while a replacement with a different identity tag is brought to the trail."
+      "altDraft": "An old camera is removed while a replacement with a different identity tag is strapped to the tree."
     },
     {
       "id": "structures-registers",
@@ -391,10 +391,10 @@
       "title": "Local history",
       "source": "src/content/sheets/local-history.mdx",
       "asset": "/illustrations/lessons/atlas-local-history.svg",
-      "alt": "An earlier report travels between two desks in an envelope while a fresh yellow-tabbed page remains at the sender's desk.",
-      "scenePrompt": "Two separate observation desks face the same open white space. At the near desk, a fieldworker adds a fresh page to an existing notebook. Between the desks, a messenger carries a closed envelope containing an earlier copied page, visible as a fixed folded insert protruding slightly from the envelope. The receiving desk has not acquired the fresh page. Emphasize the distance and the old copy in transit.",
+      "alt": "An earlier report travels in an envelope between two trail rocks while a fresh yellow-tabbed page stays on the sender's rock.",
+      "scenePrompt": "Two flat trail rocks face the same open ground. At the near rock, a hiker adds a fresh page to an existing notebook. Between the rocks, a closed envelope carries an earlier copied page, visible as a fixed folded insert protruding slightly from the envelope. The receiving hiker's notebook has not acquired the fresh page. Emphasize the distance and the old copy in transit.",
       "semanticGuardrails": "The message payload is fixed when sent; it cannot gain later sender events while traveling. Local execution and learned history differ. The overview is for the reader, not evidence that either observer can inspect the other's current notebook.",
-      "altDraft": "An earlier copied report travels between desks while its sender adds a new notebook entry."
+      "altDraft": "An earlier copied report travels between two hikers' rocks while its sender adds a new notebook entry."
     },
     {
       "id": "atlas-partial-order",
@@ -403,10 +403,10 @@
       "title": "Partial order",
       "source": "src/content/sheets/partial-order.mdx",
       "asset": "/illustrations/lessons/atlas-partial-order.svg",
-      "alt": "A report envelope lies between two observation desks; a third desk has a separate notebook and no connecting message.",
-      "scenePrompt": "Three small observation desks arranged as a loose triangle with ample white between them. One worker hands a closed report envelope to a second, who has a matching open receiving notebook. The third worker records an independent observation at a separate desk with no connecting message. Use the handoff as the foreground action; avoid paths, arrows, rails, or a unifying ribbon.",
+      "alt": "A report envelope lies between two trail rocks; a third rock holds a separate notebook with no connecting message.",
+      "scenePrompt": "Three flat trail rocks arranged as a loose triangle with ample open ground between them. One hiker hands a closed report envelope to a second, who has a matching open receiving notebook. The third hiker records an independent observation on a separate rock with no connecting message. Use the handoff as the foreground action; avoid paths, arrows, rails, or a unifying ribbon.",
       "semanticGuardrails": "The handoff establishes one causal relationship. The separate observer has no causal path to that event in the depicted execution. Spatial layout is not a total time order; unrelated events need not be physically simultaneous. Do not join all three records into one authoritative log.",
-      "altDraft": "A report passes between two observation desks while a third observer records an independent event."
+      "altDraft": "A report passes between two hikers while a third hiker records an independent observation."
     },
     {
       "id": "atlas-lamport-clocks",
@@ -415,8 +415,8 @@
       "title": "Lamport clocks",
       "source": "src/content/sheets/lamport-clocks.mdx",
       "asset": "/illustrations/lessons/atlas-lamport-clocks.svg",
-      "alt": "Two desks have local event counters with blank readouts; a stamped envelope lies beside the receiving counter's knob.",
-      "scenePrompt": "Two observation desks each hold a compact mechanical event counter with a single blank readout. A worker receiving an envelope adjusts the local counter; the envelope carries the outline of a matching counter stamp. The sender's desk retains its own counter. Use close, precise equipment drawing and keep physical clock faces entirely absent.",
+      "alt": "Two trail rocks hold local event counters with blank readouts; a stamped envelope lies beside the receiving counter's knob.",
+      "scenePrompt": "Two flat trail rocks each hold a compact mechanical event counter with a single blank readout. A hiker receiving an envelope adjusts the local counter; the envelope carries the outline of a matching counter stamp. The sender's rock retains its own counter. Use close, precise equipment drawing and keep physical clock faces entirely absent.",
       "semanticGuardrails": "These are logical event counters, not synchronized wall clocks. Reception advances beyond both the local count and the received count. A smaller scalar does not establish causality, and concurrent events may have equal or unequal counts. Do not fabricate counter values in the image.",
       "altDraft": "An observer adjusts a local event counter after receiving a report with a counter stamp."
     },
@@ -439,10 +439,10 @@
       "title": "Dots and causal context",
       "source": "src/content/sheets/dots-and-causal-context.mdx",
       "asset": "/illustrations/lessons/atlas-dots-and-causal-context.svg",
-      "alt": "A beacon report has a writer-and-event seal beside a notebook of retained identity slips and a separate fresh report.",
-      "scenePrompt": "On an observation bench, a single beacon report has an attached two-part identity seal: a writer-shape emblem and a small blank sequence slot. Beside it, an open notebook has a pocket of previously received identity slips, including a retained old seal whose physical beacon has been removed. A fresh differently sealed beacon report remains separate and intact. Draw paper fibers only through edges, not background texture.",
+      "alt": "A camera report has a writer-and-event seal beside a notebook of retained identity slips and a separate fresh report.",
+      "scenePrompt": "On a flat trail rock, a single wildlife-camera report has an attached two-part identity seal: a writer-shape emblem and a small blank sequence slot. Beside it, an open notebook has a pocket of previously received identity slips, including a retained old seal whose camera has been removed. A fresh, differently sealed camera report remains separate and intact. Draw paper fibers only through edges, not background texture.",
       "semanticGuardrails": "A dot identifies one writer event; it is not a timestamp or just a decorative point. Causal context records observed identities even when values disappear. Do not let the notebook claim knowledge of a fresh unseen identity, or erase the old evidence needed to reject stale replay.",
-      "altDraft": "A beacon report has an individual identity seal beside a notebook retaining earlier observed identities."
+      "altDraft": "A camera report has an individual identity seal beside a notebook retaining earlier observations."
     },
     {
       "id": "atlas-multi-value-registers",
@@ -451,10 +451,10 @@
       "title": "Multi-value registers",
       "source": "src/content/sheets/multi-value-registers.mdx",
       "asset": "/illustrations/lessons/atlas-multi-value-registers.svg",
-      "alt": "Two signal-lens reports with different hatching and writer seals share one holder above a blank decision slip.",
-      "scenePrompt": "Inside a signal observation room, two report slips for one signal sit in the same transparent-front holder. Each carries a distinct writer-shaped seal and a small lamp-lens drawing with different hatching. An observer has placed a fresh blank decision slip below them after looking at both. Unlike the trail-status illustration, make this an equipment-and-record still life without a gate or outdoor scene.",
-      "semanticGuardrails": "The lesson's red and blue choices remain separate concurrent versions; do not blend them into a third lens. Hatching distinguishes the records without violating the collection's limited palette. A later resolving write must observe the siblings it replaces. Do not depict the resolution as automatic or as last-arrival selection.",
-      "altDraft": "Two separately sealed signal reports remain in one holder above a blank resolution slip."
+      "alt": "Two reports of a painted trail blaze, with different hatching and writer seals, share one holder above a blank decision slip.",
+      "scenePrompt": "Two report slips for one trail-marker color sit in the same open-front holder. Each carries a distinct writer-shaped seal and a small sketch of a painted blaze on a tree trunk, with different hatching for the two colors. A hiker has placed a fresh blank decision slip below them after looking at both. Unlike the trail-status illustration, make this a record still life without a gate or wide outdoor scene.",
+      "semanticGuardrails": "The lesson's red and blue choices remain separate concurrent versions; do not blend them into a third blaze. Hatching distinguishes the records without violating the collection's limited palette. A later resolving write must observe the siblings it replaces. Do not depict the resolution as automatic or as last-arrival selection.",
+      "altDraft": "Two separately sealed trail-blaze reports remain in one holder above a blank resolution slip."
     },
     {
       "id": "atlas-observed-remove-sets",
@@ -463,10 +463,10 @@
       "title": "Observed-remove sets",
       "source": "src/content/sheets/observed-remove-sets.mdx",
       "asset": "/illustrations/lessons/atlas-observed-remove-sets.svg",
-      "alt": "A delayed beacon report has the same rounded tag as a retained retirement record; a diamond-tagged replacement report remains separate.",
-      "scenePrompt": "A close tabletop scene: an observer opens a creased delayed envelope containing a report of an old beacon. Beside it, a retained retirement record carries the same old identity-tag silhouette, while a fresh report with a different tag depicts the replacement beacon still upright. The observer compares the old seal with the retained evidence rather than discarding the whole beacon name. No landscape; the late envelope is the main subject.",
-      "semanticGuardrails": "Reject the retired old addition on stale replay while preserving the unseen concurrent replacement. Removal evidence outlives visible membership. The ranger may read the survey but does not sequence these CRDT updates. Reconnecting alone does not deliver messages or immediately synchronize records.",
-      "altDraft": "An old beacon report is checked against retained retirement evidence beside a separately tagged replacement report."
+      "alt": "A delayed camera report has the same rounded tag as a retained retirement record; a diamond-tagged replacement report remains separate.",
+      "scenePrompt": "A close scene on a flat trail rock: a hiker opens a creased delayed envelope containing a report of an old wildlife camera. Beside it, a retained retirement record carries the same old identity-tag silhouette, while a fresh report with a different tag depicts the replacement camera still strapped to its tree. The hiker compares the old seal with the retained evidence rather than discarding the whole camera name. No landscape; the late envelope is the main subject.",
+      "semanticGuardrails": "Reject the retired old addition on stale replay while preserving the unseen concurrent replacement. Removal evidence outlives visible membership. No ranger sequences these CRDT updates. Reconnecting alone does not deliver messages or immediately synchronize records.",
+      "altDraft": "An old camera report is checked against retained retirement evidence beside a separately tagged replacement."
     }
   ]
 }

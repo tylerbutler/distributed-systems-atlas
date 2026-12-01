@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="lamport-title lamport-desc">
   <title id="lamport-title">Lamport clocks: local event counters</title>
-  <desc id="lamport-desc">Two desks each hold a mechanical event counter with one blank rectangular readout. A report envelope with a matching counter-stamp box rests beside the receiving counter's adjustment knob. No wall-clock faces or values are shown.</desc>
+  <desc id="lamport-desc">Two flat trail rocks each hold a mechanical event counter with one blank rectangular readout. A report envelope with a matching counter-stamp box rests beside the receiving counter's adjustment knob. No wall-clock faces or values are shown.</desc>
   <defs><pattern id="lamport-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V8" stroke="#78909a" stroke-width="1"/></pattern></defs>
   <style>
     .ink{fill:none;stroke:#264653;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -8,11 +8,12 @@
     .fine{fill:none;stroke:#78909a;stroke-width:1.5;stroke-linecap:round}
     .light{fill:#f0f5f6;stroke:#264653;stroke-width:2.2;stroke-linejoin:round}
   </style>
-  <path class="fine" d="M103 352L312 373M453 477L782 505"/>
-  <path class="light" d="M113 251L273 221L369 273V289L207 322L113 269Z"/>
-  <path class="paper" d="M113 251L273 221L369 273L207 306Z"/>
-  <path d="M113 251L207 306V322L113 269Z" fill="url(#lamport-hatch)"/>
-  <path class="ink" d="M140 284V329M342 295V341"/>
+  <path class="light" d="M113 251L116 275L160 321L206 350L287 323L363 299L369 273L284 288L207 306L162 284Z"/>
+  <path d="M113 251L162 284L207 306L206 350L160 321L116 275Z" fill="url(#lamport-hatch)"/>
+  <path class="paper" d="M113 251L181 240L273 221L308 236L369 273L284 288L207 306L162 284Z"/>
+  <path class="ink" d="M207 306L206 350"/>
+  <path class="fine" d="M273 221L263 240L308 236M320 283L318 304L301 318M102 362Q244 349 387 307"/>
+  <path class="fine" d="M124 285l4-13M131 287l0-11M137 289l6-10"/>
   <path class="light" d="M145 170L259 149L312 181V256L196 280L145 248Z"/>
   <path class="paper" d="M145 170L196 201L312 181V256L196 280L145 248Z"/>
   <path d="M150 181L190 205V268L150 245Z" fill="url(#lamport-hatch)"/>
@@ -21,9 +22,12 @@
   <path class="ink" d="M196 201V280M215 166V146H249V160"/>
   <ellipse class="light" cx="321" cy="224" rx="9" ry="16"/>
   <circle class="ink" cx="166" cy="229" r="7"/>
-  <path class="light" d="M441 399L660 347L804 424V442L583 495L441 417Z"/>
-  <path class="paper" d="M441 399L660 347L804 424L583 477Z"/>
-  <path d="M441 399L583 477V495L441 417Z" fill="url(#lamport-hatch)"/>
+  <path class="light" d="M441 399L444 424L507 471L582 523L681 493L798 452L804 424L678 456L583 477L509 432Z"/>
+  <path d="M441 399L509 432L583 477L582 523L507 471L444 424Z" fill="url(#lamport-hatch)"/>
+  <path class="paper" d="M441 399L544 373L660 347L720 383L804 424L678 456L583 477L509 432Z"/>
+  <path class="ink" d="M583 477L582 523"/>
+  <path class="fine" d="M660 347L648 376L720 383M738 440L733 463L711 478M430 535Q626 511 822 460"/>
+  <path class="fine" d="M452 434l4-13M459 436l0-11M465 438l6-10"/>
   <path class="light" d="M526 314L675 282L747 322V418L596 452L526 410Z"/>
   <path class="paper" d="M526 314L596 354L747 322V418L596 452L526 410Z"/>
   <path d="M533 327L589 360V438L533 405Z" fill="url(#lamport-hatch)"/>
