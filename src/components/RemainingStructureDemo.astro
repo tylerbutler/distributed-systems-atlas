@@ -120,9 +120,9 @@ const hasSequencer = isTextCrdt || isCoordination;
             )}
           </section>
           {hasExchange && index === 0 && (
-            <section class="remaining-exchange" aria-label={hasSequencer ? "Sequencer and operation log" : "Trail exchange"}>
+            <section class="remaining-exchange" aria-label={hasSequencer ? "Sequencer and operation log" : "Trail relay"}>
               <div class="remaining-relay" data-relay-node>
-                <h3>{hasSequencer ? "Sequencer" : "Trail exchange"}</h3>
+                <h3>{hasSequencer ? "Sequencer" : "Trail relay"}</h3>
                 <p>
                   {isTextCrdt
                     ? "Assigns one shared order to character operations"

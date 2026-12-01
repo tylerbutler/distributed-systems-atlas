@@ -15,7 +15,7 @@ import "../../styles/set-lesson.css";
   illustrationId="structures-lww-register"
 >
     <Fragment slot="summary">
-      Alice, Bob, and Carol need one trail status for the morning bulletin.
+      Alice, Bob, and Carol need one status for the Eagle Creek trail.
       Alice reports open while Bob reports closed. Carol may receive either report
       first, but every notebook must choose the same answer.
     </Fragment>
@@ -24,7 +24,7 @@ import "../../styles/set-lesson.css";
       structure="LWWRegister"
       family="CRDT"
       model="State-based last-writer-wins register"
-      updates="String writes with an ordering value"
+      updates="Text writes with a timestamp"
       merge="Keep the greatest timestamp; break ties by writer ID."
       delivery="Safe under repeated and out-of-order delivery"
       bestFor="One deterministic value when losing a concurrent write is acceptable"
@@ -60,14 +60,12 @@ import "../../styles/set-lesson.css";
             <tr><th scope="row">Winner</th><td>Trail closed</td><td>2 is greater</td></tr>
           </tbody>
         </table>
-        <figcaption>Carol gets the same winner even if the network delivers Alice's report last.</figcaption>
+        <figcaption>Carol gets the same winner even if the trail delivers Alice's report last.</figcaption>
       </figure>
       <p>
-        An LWW register needs no sequencer. Writers attach their own
-        timestamps. If two writes have the same
-        timestamp, the greater writer ID breaks the tie, so every notebook
-        chooses the same value. A fast watch could also make an earlier report
-        look later; the chosen clock determines what "last" means.
+        An LWW register needs no sequencer: writers attach their own
+        timestamps. If two writes have the same timestamp, the greater writer
+        ID breaks the tie, so every notebook chooses the same value.
       </p>
     </section>
 
@@ -79,28 +77,39 @@ import "../../styles/set-lesson.css";
       raceLabel="Stamp and share the reports"
     />
 
+    <PolicyComparison kind="register" />
+
     <section aria-labelledby="limit-title">
-      <h2 id="limit-title">The losing report disappears</h2>
+      <h2 id="limit-title">Two limits</h2>
       <p>
-        The rule gives every notebook one answer, but it cannot show whether Alice
-        and Bob disagreed. If both reports are valid evidence, choosing a winner
-        is too destructive. The next register keeps both concurrent values.
+        The rule gives every notebook one answer, but it cannot show whether
+        Alice and Bob disagreed. If both reports are valid evidence, choosing a
+        winner discards one of them.
+      </p>
+      <p>
+        The clock also decides what "last" means. If Bob's watch runs fast,
+        his earlier report can look later and win.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/multi-value-register/">MvRegister</a>, keeps both
+        reports when neither writer saw the other's.
       </p>
     </section>
-
-    <PolicyComparison kind="register" />
 
     <section aria-labelledby="source-title">
       <h2 id="source-title">Sources and implementation</h2>
       <p>
         <strong>Sources:</strong> Watershed's{" "}
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/lww_register_kernel.gleam">LWWRegister kernel</a>
-        {" "}defines the timestamp-and-writer comparison.
+        {" "}defines the timestamp-and-writer comparison. The last-writer-wins
+        register is described in{" "}
+        <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls the kernel through the
-        Gleam toolkit to assign integer timestamps and merge writes across three
-        clients.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit, using integer timestamps. The trail
+        relay carries notes without ordering them.
       </p>
     </section>
 
