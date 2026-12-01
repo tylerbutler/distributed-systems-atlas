@@ -208,7 +208,7 @@ export function updateSetReplica(
           operation.action === "add" ? "reported" : "retired"
         } ${operation.element}${
           operation.tag ? ` as ${operation.tag}` : ""
-        }. The record is in transit.`,
+        }. The note is in transit.`,
       },
     };
   } catch (error) {
@@ -238,10 +238,10 @@ export function stageSetDemoRace(state: SetDemoState): SetDemoResult {
         queuedOperations: operations,
         orSetNotebooks,
         result: state.kind === "g-set"
-          ? "Alice and Bob reported different cameras. Both records are in transit."
+          ? "Alice and Bob reported different cameras. Both notes are in transit."
           : state.kind === "two-p-set"
-            ? "Alice retired Eagle Creek while Bob reported it again. The records are in transit."
-            : "Alice removed the old installation while Bob reported a fresh replacement. The records are in transit.",
+            ? "Alice retired Eagle Creek while Bob reported it again. The notes are in transit."
+            : "Alice removed the old installation while Bob reported a fresh replacement. The notes are in transit.",
       },
     };
   } catch (error) {
@@ -292,7 +292,7 @@ function mergeOrSetNotebooks(
 
 export function deliverSetDemoOperations(state: SetDemoState): SetDemoResult {
   if (!state.view.pending) {
-    return failure(state, "Record delivery", "record a change first");
+    return failure(state, "Note delivery", "record a change first");
   }
   try {
     const delivered = value(deliverSetOperations(state.room));
@@ -309,8 +309,8 @@ export function deliverSetDemoOperations(state: SetDemoState): SetDemoResult {
       : state.kind === "two-p-set"
         ? "The retirement tombstone was delivered to every hiker. Eagle Creek stays absent."
         : deliveredRemoval && deliveredAddition
-          ? "Both tagged records were delivered to every hiker. The fresh Eagle Creek installation remains."
-          : "The tagged record was delivered to every hiker. Their notebook pages now match.";
+          ? "Both tagged notes were delivered to every hiker. The fresh Eagle Creek installation remains."
+          : "The tagged note was delivered to every hiker. Their notebook pages now match.";
     return {
       ok: true,
       state: {
@@ -327,7 +327,7 @@ export function deliverSetDemoOperations(state: SetDemoState): SetDemoResult {
       },
     };
   } catch (error) {
-    return failure(state, "Record delivery", error);
+    return failure(state, "Note delivery", error);
   }
 }
 

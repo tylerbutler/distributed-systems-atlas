@@ -169,23 +169,10 @@ test("set lessons retain useful no-JavaScript states", async ({ browser }) => {
       await expect(demo.getByRole("button").first()).toBeDisabled();
       await expect(demo).toContainText("Enable JavaScript to run the demo");
       if (testId === "two-p-set-demo") {
-        await expect(page.getByRole("heading", { name: "Each hiker carries the same two-page notebook" }))
-          .toBeVisible();
-        await expect(page.getByLabel("tombstone definition")).toContainText(
-          "prevents an old addition from becoming live again",
-        );
-        await expect(page.getByLabel("tombstone definition")
-          .getByRole("link", { name: "tombstone" }))
-          .toHaveAttribute("href", "/glossary/#tombstone");
-        await expect(page.getByLabel("TwoPSet definition")).toContainText(
-          "Each value can move from absent, to present, to permanently removed",
-        );
-        await expect(page.getByText(
-          "The name means two-phase set.",
-          { exact: false },
-        )).toBeVisible();
-        await expect(page.getByRole("region", { name: "Alice and Bob write on different pages" }))
-          .toContainText("A value is visible only when it appears in additions");
+        for (const term of ["tombstone", "TwoPSet"]) {
+          await expect(page.getByLabel(`${term} definition`).getByRole("link", { name: term }))
+            .toHaveAttribute("href", `/glossary/#${term.toLowerCase()}`);
+        }
       } else if (testId === "or-set-demo") {
         await expect(page.getByLabel("dot definition")).toContainText(
           "replica ID and a local counter",

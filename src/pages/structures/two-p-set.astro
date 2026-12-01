@@ -37,13 +37,21 @@ const tombstoneTerm = {
     />
 
     <section aria-labelledby="notebook-setup-title">
-      <h2 id="notebook-setup-title">Each hiker carries the same two-page notebook</h2>
+      <h2 id="notebook-setup-title">A second page for removals</h2>
       <p>
-        Each page is a separate GSet. The additions page records every camera
-        name a hiker has received. The removals page records every name that a
-        hiker knows is permanently retired. Both pages only grow, and the
-        hikers merge each page by union.
+        The hikers make the same move the PN-counter made: when a structure
+        can only grow, they record the undo on a second page. Each page is a
+        GSet. The additions page records every camera name a hiker has
+        received. The removals page records every name a hiker knows is
+        permanently retired. Both pages only grow and merge by union.
       </p>
+      <p>
+        This is a <dfn><a href="/glossary/#twopset">TwoPSet</a></dfn>, short
+        for two-phase set. A name is visible only when it is on the additions
+        page and not on the removals page. A name can be added, then removed,
+        and never added again.
+      </p>
+      <TermCallout {...twoPSetTerm} />
       <p>
         Before they set out again, Alice's Eagle Creek report has
         reached all three hikers. Alice, Bob, and Carol each have{" "}
@@ -68,12 +76,6 @@ const tombstoneTerm = {
         visible again.
       </p>
       <TermCallout {...tombstoneTerm} />
-      <p>
-        A <dfn><a href="/glossary/#twopset">TwoPSet</a></dfn> is composed of
-        those two GSets. A value is visible only when it appears in additions
-        and does not appear in removals.
-      </p>
-      <TermCallout {...twoPSetTerm} />
       <figure class="notebook">
         <table aria-label="TwoPSet notebook contents at three steps">
           <thead>
@@ -108,7 +110,7 @@ const tombstoneTerm = {
           </tbody>
           <tbody>
             <tr>
-              <th scope="rowgroup" rowspan="3">Records apart</th>
+              <th scope="rowgroup" rowspan="3">Notes in transit</th>
               <th scope="row">Alice</th>
               <td><code>{"{ Eagle Creek }"}</code></td>
               <td><code>{"{ Eagle Creek }"}</code></td>
@@ -129,7 +131,7 @@ const tombstoneTerm = {
           </tbody>
           <tbody>
             <tr>
-              <th scope="rowgroup" rowspan="3">After exchange</th>
+              <th scope="rowgroup" rowspan="3">After the notes arrive</th>
               <th scope="row">Alice</th>
               <td><code>{"{ Eagle Creek }"}</code></td>
               <td><code>{"{ Eagle Creek }"}</code></td>
@@ -156,11 +158,9 @@ const tombstoneTerm = {
         </figcaption>
       </figure>
       <p>
-        When the hikers exchange records, each notebook takes the union of the
-        additions pages and the union of the removals pages. Every notebook
-        ends with Eagle Creek on both pages, so all three visible lists are
-        empty. A delayed or repeated additions page cannot erase the retained
-        removal.
+        Whichever note arrives first, each notebook ends with Eagle Creek on
+        both pages, so all three visible lists are empty. A delayed or
+        repeated addition note cannot undo the retained removal.
       </p>
     </section>
 
@@ -173,12 +173,15 @@ const tombstoneTerm = {
     />
 
     <section aria-labelledby="replacement-title">
-      <h2 id="replacement-title">The replacement cannot return</h2>
+      <h2 id="replacement-title">A removed name can never return</h2>
       <p>
-        The name means <strong>two-phase set</strong>. Each camera name can
-        move from never added, to present, to permanently removed. A TwoPSet
-        cannot distinguish two installations that use the same name. The next
-        set gives every addition its own identity, so Alice can remove the old
+        Bob's replacement camera is real, but the hikers can never list it. A
+        TwoPSet cannot tell two installations with the same name apart.
+      </p>
+      <p>
+        The next lesson, the{" "}
+        <a href="/structures/observed-remove-set/">observed-remove set</a>,
+        gives every addition its own identity, so Alice can remove the old
         camera while Bob's replacement survives.
       </p>
     </section>
@@ -191,10 +194,13 @@ const tombstoneTerm = {
         <strong>Sources:</strong> Watershed's{" "}
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/two_p_set_kernel.gleam">TwoPSet kernel</a>
         {" "}stores additions and permanent removals as two grow-only sets.
+        The two-phase set is described in{" "}
+        <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls Watershed through the Gleam toolkit
-        to deliver Alice's removal and Bob's report to three clients.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit. The trail relay carries notes
+        without ordering them.
       </p>
     </section>
 

@@ -293,7 +293,7 @@ class SetStructureDemoElement extends HTMLElement {
       : note.dataset.initialNote ?? "";
     this.querySelector<HTMLElement>(`[data-replica-state="${replica.id}"]`)!.textContent =
       view.canDeliver
-        ? "Local view · record in transit"
+        ? "Local view · note in transit"
         : view.phase === "initial"
           ? this.kind === "g-set" ? "No reports yet" : "Eagle Creek is active"
           : "Matches the other notebooks";
@@ -332,8 +332,8 @@ class SetStructureDemoElement extends HTMLElement {
         );
       })
       : [node("li", view.canDeliver
-        ? `${view.queuedOperations} ${view.queuedOperations === 1 ? "record is" : "records are"} in transit.`
-        : "No records shared yet.")]));
+        ? `${view.queuedOperations} ${view.queuedOperations === 1 ? "note is" : "notes are"} in transit.`
+        : "No notes shared yet.")]));
 
     const evidence = this.querySelector<HTMLElement>("[data-evidence]")!;
     if (this.kind === "g-set") {
@@ -359,7 +359,7 @@ class SetStructureDemoElement extends HTMLElement {
 
     const operationCount = new Set(view.deliveries.map(({ sequenceNumber }) => sequenceNumber)).size;
     this.querySelector<HTMLOutputElement>("[data-message-count]")!.value =
-      `${operationCount} ${operationCount === 1 ? "record" : "records"} shared`;
+      `${operationCount} ${operationCount === 1 ? "note" : "notes"} shared`;
     this.querySelector<HTMLElement>('[role="status"]')!.textContent = view.result;
     this.renderControls();
   }
