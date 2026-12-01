@@ -9,19 +9,18 @@ import "../../styles/set-lesson.css";
 
 <StructureLessonLayout title="SharedDirectory" description="Alice and Bob concurrently create one stable Eagle Creek folder." articleClass="register-lesson" illustrationId="structures-shared-directory">
     <Fragment slot="summary">
-      The ranger's trail report began as one flat table of named lines.
-      Alice wants a folder for the Eagle Creek gate and bridge notes.
-      Bob makes a folder by the same name before he sees Alice's work,
-      while Carol has notes from another trail to file.
+      The ranger station returns. So far each notebook held one flat page
+      of named lines. Alice wants a folder for the Eagle Creek gate and
+      bridge notes. Bob makes a folder by the same name before he sees
+      Alice's, while Carol has notes from another trail to file.
     </Fragment>
-    <StructureFacts structure="SharedDirectory" family="DDS" model="Sequenced hierarchical map" updates="Make or remove folders; add or remove their notes" merge="Keep old notes with the old folder, even if its name is reused." delivery="One server-ordered operation stream" bestFor="Shared folders whose names can be reused" cost="A distinct mark for each folder and its entries" />
+    <StructureFacts structure="SharedDirectory" family="DDS" model="Sequenced hierarchical map" updates="Make or remove folders; add or remove their notes" merge="Keep old notes with the old folder, even if its name is reused." delivery="One server-ordered operation stream" bestFor="Shared folders whose names can be reused" cost="A distinct ID for each folder and its entries" />
     <section aria-labelledby="folder-title">
       <h2 id="folder-title">Give each trail its own folder</h2>
       <p>
         A <dfn><a href="/glossary/#shareddirectory">SharedDirectory</a></dfn>
-        keeps the ranger's numbered change stream from{" "}
-        <a href="/structures/shared-map/">SharedMap</a>, but adds structure.
-        Each folder has its own map of named entries and can hold more
+        works like <a href="/structures/shared-map/">SharedMap</a> (the
+        ranger numbers every change) but adds folders. Each folder has its own map of named entries and can hold more
         folders. Alice makes <code>/eagle-creek</code> and files
         <code>gate-status: Report pending</code> inside it. She can put
         <code>bridge-status: Inspection due</code> in a child folder at
@@ -36,12 +35,12 @@ import "../../styles/set-lesson.css";
         while she waits for the ranger's number. Bob also makes
         <code>/eagle-creek</code> before he sees Alice's folder. The
         ranger numbers both creates, so all three hikers end up with one
-        shared folder. He also numbers changes to the entries inside it,
-        just as he did for the flat table.
+        shared folder. The ranger also numbers changes to the entries
+        inside it, as in SharedMap.
       </p>
       <figure><table aria-label="SharedDirectory concurrent folder creation"><thead><tr><th scope="col">Hiker</th><th scope="col">Action</th><th scope="col">After sharing</th></tr></thead><tbody><tr><th scope="row">Alice</th><td>Make /eagle-creek</td><td rowspan="2">One shared /eagle-creek folder</td></tr><tr><th scope="row">Bob</th><td>Make /eagle-creek</td></tr></tbody></table><figcaption>Both hikers' notebooks refer to the same folder.</figcaption></figure>
       <p>
-        The simulation below shows creating and removing folders at the
+        The demo below shows creating and removing folders at the
         root. SharedDirectory also supports notes inside folders and
         folders inside other folders.
       </p>
@@ -57,6 +56,26 @@ import "../../styles/set-lesson.css";
         path is the same. When Bob's note arrives, it cannot change
         Carol's new folder. She does not find an old survey note in it.
       </p>
+      <p>
+        This is the{" "}
+        <a href="/structures/observed-remove-set/">observed-remove set</a>'s
+        lesson again: a name is not an identity. There, dots told two Eagle
+        Creek cameras apart. Here, the ranger gives each folder its own
+        identity.
+      </p>
+    </section>
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">The ranger station must be reachable</h2>
+      <p>
+        Like every sequenced structure, SharedDirectory needs the ranger to
+        number folder and note changes. Inside a folder, each note follows
+        SharedMap's rule: the last numbered change wins.
+      </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/json-ot/">JsonOt</a>, edits one JSON document,
+        where two hikers can insert into the same list at the same position.
+      </p>
     </section>
     <section aria-labelledby="source-title">
       <h2 id="source-title">Sources and implementation</h2>
@@ -65,9 +84,9 @@ import "../../styles/set-lesson.css";
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/directory_kernel.gleam">SharedDirectory kernel</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls Watershed through the Gleam toolkit
-        and connects three clients in a <a href="/glossary/#sluice">Sluice</a> room
-        to resolve folder identities.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit and connects three clients through{" "}
+        <a href="/glossary/#sluice">Sluice</a>, which plays the ranger station.
       </p>
     </section>
 </StructureLessonLayout>
