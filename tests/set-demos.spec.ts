@@ -156,7 +156,7 @@ test("set lessons retain useful no-JavaScript states", async ({ browser }) => {
     for (const [path, heading, testId, notebookTable] of [
       ["/structures/g-set/", "GSet", "g-set-demo", "Eagle Creek GSet delivery"],
       ["/structures/two-p-set/", "TwoPSet", "two-p-set-demo", "TwoPSet notebook contents at three steps"],
-      ["/structures/observed-remove-set/", "Observed-remove set", "or-set-demo", "Observed-remove notebooks before records meet"],
+      ["/structures/observed-remove-set/", "Observed-remove set", "or-set-demo", "Observed-remove notebooks while notes are blocked"],
     ]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
@@ -180,21 +180,15 @@ test("set lessons retain useful no-JavaScript states", async ({ browser }) => {
         await expect(page.getByLabel("dot definition")
           .getByRole("link", { name: "dot" }))
           .toHaveAttribute("href", "/glossary/#dot");
-        await expect(page.locator("main")).toContainText(
-          /Carol makes no\s+later change, so her notebook remains a stale copy/,
-        );
-        await expect(page.locator("main")).toContainText(
-          /The counter is shared across the dots in this set, not restarted for\s+each writer/,
-        );
         const notebooks = page.getByRole("table", {
-          name: "Observed-remove notebooks before records meet",
+          name: "Observed-remove notebooks while notes are blocked",
         });
         await expect(page.locator(".notebook-checkpoints figure")).toHaveCount(3);
         await expect(page.getByRole("table", {
           name: "Observed-remove notebooks before contact is lost",
         })).toBeVisible();
         await expect(page.getByRole("table", {
-          name: "Observed-remove notebooks after records meet",
+          name: "Observed-remove notebooks after every note arrives",
         })).toBeVisible();
         await expect(notebooks.getByRole("columnheader")).toHaveText([
           "Notebook",
@@ -212,7 +206,7 @@ test("set lessons retain useful no-JavaScript states", async ({ browser }) => {
         await expect(notebooks.getByRole("row", { name: /^Alice / }).locator("code"))
           .toHaveText(["1"]);
         const converged = page.getByRole("table", {
-          name: "Observed-remove notebooks after records meet",
+          name: "Observed-remove notebooks after every note arrives",
         });
         await expect(converged.getByRole("row", { name: /^Bob / }).locator("code"))
           .toHaveText(["2"]);

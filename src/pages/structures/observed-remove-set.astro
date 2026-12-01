@@ -52,7 +52,7 @@ const notebookCheckpoints: Array<{
   },
   {
     title: "While notes are blocked",
-    label: "Observed-remove notebooks before records meet",
+    label: "Observed-remove notebooks while notes are blocked",
     note: "Alice records the removal while Bob records the replacement. Carol still has the earlier page.",
     rows: [
       {
@@ -83,7 +83,7 @@ const notebookCheckpoints: Array<{
   },
   {
     title: "After every note arrives",
-    label: "Observed-remove notebooks after records meet",
+    label: "Observed-remove notebooks after every note arrives",
     note: "All three notebooks retain the replacement dot and the old dot's removal.",
     rows: [
       {
@@ -119,10 +119,11 @@ const notebookCheckpoints: Array<{
   illustrationId="structures-observed-remove-set"
 >
     <Fragment slot="summary">
-      Alice must remove the old Eagle Creek camera while Bob reports its
-      replacement from another trail. Carol still has an older notebook and
-      may receive their records in either order. All three notebooks must keep
-      the replacement without restoring the old camera.
+      The TwoPSet hid Bob's replacement camera forever. This time, Alice
+      removes the old Eagle Creek camera while Bob reports its replacement
+      from another trail. Carol still has an older notebook and may receive
+      their notes in either order. All three notebooks must keep the
+      replacement without restoring the old camera.
     </Fragment>
 
     <StructureFacts
@@ -141,9 +142,7 @@ const notebookCheckpoints: Array<{
       <p>
         Alice's original report gave the old camera a{" "}
         <dfn><a href="/glossary/#dot">dot</a></dfn>: <code>A:1</code>. A dot
-        combines the writer's replica ID with a local counter. After Alice
-        observes that installation, her removal targets <code>A:1</code>. It
-        does not remove every future camera called Eagle Creek.
+        combines the writer's replica ID with a local counter.
       </p>
       <TermCallout
         term="dot"
@@ -158,13 +157,17 @@ const notebookCheckpoints: Array<{
         already wrote.
       </p>
       <p>
-        Bob then adds the replacement while he and Alice
-        cannot exchange notes. He increments the stored counter from
-        <code>1</code> to <code>2</code> and combines it with his replica ID,
-        so the replacement receives <code>B:2</code>. An{" "}
+        Alice finds the old camera gone and removes Eagle Creek. The only
+        Eagle Creek dot she has seen is <code>A:1</code>, so she copies the
+        pair Eagle Creek <code>A:1</code> onto her removals page.
+      </p>
+      <p>
+        Bob has not seen Alice's removal. He adds the replacement. Each
+        hiker's next counter is one more than the highest counter they have
+        seen from any writer, so Bob's replacement gets <code>B:2</code>, not
+        <code>B:1</code>. An{" "}
         <dfn><a href="/glossary/#observed-remove-set">observed-remove set</a></dfn>
-        {" "}removes only the addition identities that the removing replica
-        observed.
+        {" "}removes only the dots the remover has seen.
       </p>
       <TermCallout
         term="observed-remove set"
@@ -172,10 +175,10 @@ const notebookCheckpoints: Array<{
       />
       <p>
         Each additions-page row pairs a camera name with its dot. Each
-        removals-page row copies the same pair, so an old note cannot restore
-        that installation. The notebook also keeps the highest dot counter seen.
-        The counter is shared across the dots in this set, not restarted for
-        each writer.
+        removals-page row is a{" "}
+        <a href="/glossary/#tombstone">tombstone</a>: it copies the same pair,
+        so an old note cannot restore that installation. The notebook also
+        keeps the highest dot counter seen.
       </p>
       <div class="notebook-checkpoints">
         {notebookCheckpoints.map((checkpoint) => (
@@ -245,16 +248,22 @@ const notebookCheckpoints: Array<{
       <aside class="term-callout perspective-note" aria-labelledby="perspective-title">
         <h3 class="term-callout-label" id="perspective-title">Alternative perspective</h3>
         <p>
-          The dots make the two Eagle Creek installations separate entries.
-          Alice can remove the <code>A:1</code> entry she saw. Bob's
-          <code>B:2</code> entry is not in her notebook yet, so she cannot
-          remove it.
+          Think of a dot as a serial number stamped on each installation.
+          Alice retires serial <code>A:1</code>, the only one she has seen.
+          Bob's camera carries serial <code>B:2</code>, so her removal cannot
+          touch it.
         </p>
       </aside>
       <p>
         The visible value is still Eagle Creek, but the surviving
         <code>B:2</code> dot identifies Bob's replacement, not the old camera.
       </p>
+    </section>
+
+    <PolicyComparison kind="replay" />
+
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">Removal records pile up</h2>
       <p>
         This OR-set keeps <code>A:1</code>'s removal record after the live dot
         disappears. The demo does not garbage-collect tombstones. If Alice
@@ -271,20 +280,25 @@ const notebookCheckpoints: Array<{
       <p class="lesson-entry">
         <a href={`/atlas/${pairedSheets["observed-remove-set"].sheet}/`}>Open the in-depth observed-remove set sheet and lab</a>
       </p>
+      <p>
+        The next lesson,{" "}
+        <a href="/structures/lww-register/">LWWRegister</a>, moves from a list
+        to a single answer: is the Eagle Creek trail open?
+      </p>
     </section>
-
-    <PolicyComparison kind="replay" />
 
     <section aria-labelledby="notes-title">
       <h2 id="notes-title">Sources and implementation</h2>
       <p>
         <strong>Sources:</strong> Watershed's{" "}
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/or_set_kernel.gleam">OR-set kernel</a>.
+        The observed-remove set is described in{" "}
+        <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls the kernel through the
-        Gleam toolkit. It keeps removal records so old notes
-        cannot restore an installation Alice removed.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit. The trail relay carries notes
+        without ordering them.
       </p>
     </section>
 
