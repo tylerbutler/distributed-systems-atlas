@@ -136,7 +136,7 @@ test("every SharedMap client can change either line", async ({ page }) => {
     ]);
   }
 
-  await demo.getByRole("checkbox", { name: "Broadcast" }).uncheck();
+  await demo.getByRole("checkbox", { name: "Auto-deliver" }).uncheck();
   await clients[1]!.getByRole("button", { name: "Write Trail open" }).click();
   await clients[2]!.getByRole("button", { name: "Write Trail closed" }).click();
   await clients[0]!.getByRole("button", { name: "Write Bridge clear" }).click();
@@ -148,7 +148,7 @@ test("every SharedMap client can change either line", async ({ page }) => {
   await expect(clients[2]!.locator("[data-map-entries] div:not(.map-entry-heading)"))
     .toHaveText(["bridge-statusInspection due", "gate-statusTrail closed"]);
 
-  await demo.getByRole("checkbox", { name: "Broadcast" }).check();
+  await demo.getByRole("checkbox", { name: "Auto-deliver" }).check();
   for (const client of clients) {
     await expect(client.locator("[data-map-entries] div:not(.map-entry-heading)"))
       .toHaveText(["bridge-statusBridge clear", "gate-statusTrail closed"]);
@@ -166,13 +166,13 @@ test("every directory client can create and remove named folders", async ({ page
     await expect(client.getByRole("button", { name: "Remove folder" })).toBeEnabled();
   }
 
-  await demo.getByRole("checkbox", { name: "Broadcast" }).uncheck();
+  await demo.getByRole("checkbox", { name: "Auto-deliver" }).uncheck();
   await clients[0]!.getByRole("button", { name: "Create folder" }).click();
   await clients[1]!.getByRole("button", { name: "Create folder" }).click();
   await expect(clients[0]!.locator("[data-map-entries] div")).toHaveText(["eagle-creekfolder"]);
   await expect(clients[1]!.locator("[data-map-entries] div")).toHaveText(["eagle-creekfolder"]);
   await expect(clients[2]!.locator("[data-map-entries] div")).toHaveText(["No folders"]);
-  await demo.getByRole("checkbox", { name: "Broadcast" }).check();
+  await demo.getByRole("checkbox", { name: "Auto-deliver" }).check();
   for (const client of clients) {
     await expect(client.locator("[data-map-entries] div")).toHaveText(["eagle-creekfolder"]);
   }

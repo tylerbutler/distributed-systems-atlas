@@ -34,7 +34,7 @@ const { live = false } = Astro.props;
         {live ? <p>Your assigned notebook has the controls. The other two are local copies in this browser, not views into the other devices.</p> : <p>
           Use the controls in each notebook to explore the counter. Each hiker
           leaves their running count at a known checkpoint. Turn off
-          Broadcast to hold several notes before delivery.
+          Auto-deliver to hold several notes before delivery.
         </p>}
       </div>
       <p class="merge-rule">
@@ -113,7 +113,7 @@ const { live = false } = Astro.props;
     {live ? (
       <details class="live-delivery-controls">
         <summary>Optional: local delivery model</summary>
-        <p>Speed, Jitter, and Broadcast affect delivery among the three copies in this browser. They do not pause the WebSocket connection or the server's storage. Rejoin to load the stored counts.</p>
+        <p>Speed, Jitter, and Auto-deliver affect delivery among the three copies in this browser. They do not pause the WebSocket connection or the server's storage. Rejoin to load the stored counts.</p>
         <DemoTransportControls />
       </details>
     ) : <DemoTransportControls />}
@@ -165,7 +165,7 @@ const { live = false } = Astro.props;
         </p>
       </div>
       <p class="guided-callout" data-guided-callout aria-live="polite">
-        Turn off Broadcast to hold several checkpoint notes.
+        Turn off Auto-deliver to hold several checkpoint notes.
       </p>
     </aside>
 

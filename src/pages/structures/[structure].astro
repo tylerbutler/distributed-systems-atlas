@@ -758,9 +758,9 @@ const operationNames = structure.operations.length === 1
         <h2>Run the conflict</h2>
         <p>
           {isTextCrdt
-            ? "Type in any notebook, or run a worked conflict. Pause Broadcast to compare local copies before the edits travel."
+            ? "Type in any notebook, or run a worked conflict. Turn off Auto-deliver to compare local copies before the edits travel."
             : isClaims
-              ? "Pause Broadcast, submit concurrent claims, and inspect the pending requests. Resume Broadcast to let the sequencer choose the permanent value."
+              ? "Turn off Auto-deliver, submit concurrent claims, and inspect the pending requests. Turn Auto-deliver back on to let the sequencer choose the permanent value."
               : isFifoWorkQueue
                 ? "Follow several jobs through queued, in progress, released, and done states."
                 : isTaskManager
@@ -768,7 +768,7 @@ const operationNames = structure.operations.length === 1
                   : isPactMap
                     ? "Keep the accepted plan visible while signoffs and roster changes clear a pending replacement."
                     : isJsonOt
-                      ? "Pause Broadcast to compare three optimistic JSON documents. Resume it to watch same-index list operations transform and converge."
+                      ? "Turn off Auto-deliver to compare three optimistic JSON documents. Resume it to watch same-index list operations transform and converge."
             : "Alice and Bob act before either receives the other's slip. Carol receives their notes too and checks that all three copies agree."}
         </p>
       </section>

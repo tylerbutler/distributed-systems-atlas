@@ -19,10 +19,10 @@ import {
   illustrationId="structures-g-counter"
 >
     <Fragment slot="summary">
-      Alice, Bob, and Carol count birds on three trails.
-      Each hiker tracks their own sightings in a shared three-row format,
-      then leaves notes with their name and running count. The notes may
-      arrive late, out of order, or more than once. By the end of the hike,
+      Alice, Bob, and Carol count birds on three trails. Each hiker writes
+      their own sightings in a notebook and leaves notes with their running
+      count at checkpoints. The notes may arrive late, out of order, or more
+      than once. By the end of the hike,
       all three notebooks must show the same total.
     </Fragment>
 
@@ -33,11 +33,12 @@ import {
     </nav>
 
     <section aria-labelledby="notebook-setup-title">
-      <h2 id="notebook-setup-title">Three hikers copy the same notebook</h2>
+      <h2 id="notebook-setup-title">Three hikers, three notebooks</h2>
       <p>
-        Each notebook has one row for Alice, one for Bob, and one for Carol.
-        A hiker writes new sightings in their own row. The other rows record
-        the latest running counts received from checkpoint notes.
+        Alice takes the ridge trail, and Bob takes the river trail. Each
+        notebook has one row for Alice, one for Bob, and one for Carol. A
+        hiker adds one to their own row for each bird they see. The other
+        rows hold the latest counts received from the other hikers.
       </p>
       <figure class="notebook notebook-setup">
         <table aria-label="The hikers' notebooks before they share notes">
@@ -64,9 +65,9 @@ import {
         </figcaption>
       </figure>
       <p>
-        Alice does not send seven separate sightings. She leaves one
-        cumulative note that says her row has reached 7. Bob leaves the same
-        kind of note when his row reaches 3.
+        To share counts, the hikers leave notes at checkpoints. Alice does
+        not send seven separate sightings. She leaves one note that says her
+        row has reached 7. Bob leaves one note when his row reaches 3.
       </p>
       <div
         class="checkpoint-notes"
@@ -76,6 +77,28 @@ import {
         <p><strong>Alice</strong><span>Running bird count</span><output>7</output></p>
         <p><strong>Bob</strong><span>Running bird count</span><output>3</output></p>
       </div>
+      <p>
+        Each notebook is a{" "}
+        <dfn><a href="/glossary/#replica">replica</a></dfn> of the shared
+        counter. The notes let the replicas catch up with each other.
+      </p>
+      <TermCallout {...replicaTerm} />
+    </section>
+
+    <section aria-labelledby="rule-title">
+      <h2 id="rule-title">Keep the largest note from each hiker</h2>
+      <p>
+        When a hiker finds a note, they compare its count with the row that
+        the note names. If the note's count is larger, they copy it into
+        that row. The three rows add up to the bird count.
+      </p>
+      <p>
+        This is a grow-only counter, or{" "}
+        <dfn><a href="/glossary/#g-counter">G-counter</a></dfn>. A note
+        carries a running count, not new sightings, so a hiker never adds a
+        note to a row. If Bob's note for 3 arrives twice, his row stays at 3.
+      </p>
+      <TermCallout {...gCounterTerm} />
     </section>
 
     <StructureFacts
@@ -83,54 +106,15 @@ import {
       family="CRDT"
       model="State-based grow-only counter"
       updates="Increment only"
-      merge="Keep the largest count from each replica, then sum the components."
+      merge="Keep the largest count for each replica, then add the counts."
       delivery="Safe under repeated and out-of-order delivery"
       bestFor="Distributed tallies that never decrease"
       cost="One integer for each replica"
     />
     <CounterIllustration kind="g-counter" />
 
-    <section aria-labelledby="one-counter-title">
-      <h2 id="one-counter-title">Alice fills in her row</h2>
-      <p>
-        Alice takes the ridge trail. Each time she spots a bird, she adds one
-        to her row. After seven sightings, Alice sees
-        <code>[Alice: 7, Bob: 0, Carol: 0]</code> in her notebook, so her local total is 7.
-      </p>
-      <p>
-        Alice's local copy of the shared counter is a{" "}
-        <dfn><a href="/glossary/#replica">replica</a></dfn>. Bob and Carol each
-        keep their own replica. The hikers exchange cumulative messages by
-        leaving notes at known checkpoints.
-      </p>
-      <TermCallout {...replicaTerm} />
-    </section>
-
-    <section aria-labelledby="second-counter-title">
-      <h2 id="second-counter-title">Bob takes a different trail</h2>
-      <p>
-        Bob counts birds along the river trail. Alice changes only Alice's
-        count, and Bob changes only Bob's count. If Alice has seen 7 birds and
-        Bob has seen 3, their shared total is 10.
-      </p>
-      <p>
-        This is a grow-only counter, or{" "}
-        <dfn><a href="/glossary/#g-counter">G-counter</a></dfn>. Each replica
-        keeps the largest note it has received from each hiker, then adds those
-        counts. It does not add every message. If Bob leaves the same
-        checkpoint note twice, both messages contain the same count of 3
-        birds. His count stays 3.
-      </p>
-      <TermCallout {...gCounterTerm} />
-    </section>
-
     <section aria-labelledby="race-title">
       <h2 id="race-title">Their checkpoint notes cross</h2>
-      <p>
-        When a hiker finds a note, they copy its running count into the named
-        row only if the number is larger than the count already there. The
-        three rows add up to the bird count.
-      </p>
       <p>
         On Carol's route, the first note at the north fork is from
         Alice: 7 birds. At the river bridge, she finds Bob's note for 3. Carol
@@ -166,10 +150,10 @@ import {
         leads to the same notebook and the same total.
       </p>
       <p>
-        Elsewhere on the trails, the three notebooks can still disagree. Alice
-        may know only her 7, Bob only his 3, and Carol neither. In the sandbox,
-        record sightings for any hiker and control when notes arrive. The
-        worked example leaves Alice's and Bob's notes together.
+        In the sandbox, record sightings for any hiker and control when notes
+        arrive. The worked example follows the story: Alice records 7, Bob
+        records 3, and they leave their notes at the same time. Until the
+        notes arrive, the three notebooks disagree.
       </p>
     </section>
 
@@ -185,10 +169,9 @@ import {
       <p>
         This is{" "}
         <dfn><a href="/glossary/#eventual-consistency">eventual consistency</a></dfn>.
-        For each hiker, merge keeps the larger count from their checkpoint
-        notes. The rule is commutative, associative, and idempotent. Arrival
-        order does not change the answer, and the network can deliver the same
-        checkpoint note more than once.
+        For each hiker, merge keeps the larger count. Arrival order does not
+        change the answer, because the rule is commutative and associative. A
+        repeated note changes nothing, because the rule is idempotent.
       </p>
       <TermCallout {...eventualConsistencyTerm} />
     </section>
@@ -196,16 +179,19 @@ import {
     <PolicyComparison kind="counter" />
 
     <section aria-labelledby="limit-title">
-      <h2 id="limit-title">The count cannot go down</h2>
+      <h2 id="limit-title">Two limits</h2>
       <p>
-        Every hiker needs a unique replica ID. If two hikers share an ID,
-        pairwise maximum can discard one concurrent update.
+        Every hiker needs a unique ID. If two hikers share one, they write in
+        the same row, and keeping the larger count can discard one hiker's
+        sightings.
       </p>
       <p>
-        The merge rule can only keep or raise each component. If a hiker finds
-        a counting mistake, lowering a component is unsafe because an older,
-        larger note could restore the mistake. The next structure records
-        corrections without changing this merge rule.
+        The count also cannot go down. The merge rule can only keep or raise
+        each row. If a hiker finds a counting mistake, lowering their row is
+        unsafe, because an older note with a larger count could restore the
+        mistake. The next lesson,{" "}
+        <a href="/structures/pn-counter/">PN-counter</a>, records corrections
+        without changing this merge rule.
       </p>
     </section>
 
@@ -218,9 +204,8 @@ import {
         <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
       </p>
       <p>
-        <strong>Implementation:</strong> The demo calls the kernel through the Gleam toolkit
-        for the three-client demo. Each hiker's largest cumulative count
-        determines the merged value.
+        <strong>Implementation:</strong> The demo calls the Watershed kernel
+        through the site's Gleam toolkit.
       </p>
     </section>
 

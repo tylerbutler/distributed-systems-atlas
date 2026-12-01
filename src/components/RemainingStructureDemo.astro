@@ -37,11 +37,11 @@ const hasSequencer = isTextCrdt || isCoordination;
         </h2>
         <p>
           {structure.id === "sequence-crdt"
-            ? "Each hiker can add trail stops to their notebook. Turn off Broadcast to see their routes before insertion notes arrive."
+            ? "Each hiker can add trail stops to their notebook. Turn off Auto-deliver to see their routes before insertion notes arrive."
             : isTextCrdt
-              ? "Type in any notebook. Turn off Broadcast to hold edits locally, then turn it on to watch every copy converge."
+              ? "Type in any notebook. Turn off Auto-deliver to hold edits locally, then turn it on to watch every copy converge."
               : isClaims
-                ? "Each client can submit one request for gate-key. Pause Broadcast to inspect the pending requests before the sequencer accepts them."
+                ? "Each client can submit one request for gate-key. Turn off Auto-deliver to inspect the pending requests before the sequencer accepts them."
                 : structure.story}
         </p>
       </div>

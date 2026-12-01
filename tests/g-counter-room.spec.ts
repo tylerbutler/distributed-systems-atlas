@@ -21,7 +21,7 @@ test("room counts update before confirmation and merge echoed state once", async
   await expect(demo.getByRole("heading", { name: "Room connection" })).toBeVisible();
   await demo.locator(".live-delivery-controls > summary").click();
   const totals = demo.locator("[data-total]");
-  const broadcast = demo.getByRole("checkbox", { name: "Broadcast" });
+  const broadcast = demo.getByRole("checkbox", { name: "Auto-deliver" });
   const alice = demo.locator('[data-replica="A"][data-increment="7"]');
   await expect(alice).toBeEnabled();
   await expect(demo.locator('[data-replica="B"][data-increment="3"]')).toBeDisabled();

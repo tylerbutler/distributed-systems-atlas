@@ -64,7 +64,7 @@ test("multiple checkpoint notes can wait before sharing", async ({ page }) => {
   await page.goto("/structures/g-counter/");
   const demo = page.getByTestId("g-counter-demo");
   const totals = demo.locator("[data-total]");
-  const autoDeliver = demo.getByRole("checkbox", { name: "Broadcast" });
+  const autoDeliver = demo.getByRole("checkbox", { name: "Auto-deliver" });
 
   await expect(autoDeliver).toBeChecked();
   await autoDeliver.uncheck();
@@ -167,10 +167,11 @@ test("G-counter remains useful without JavaScript", async ({ browser }) => {
       name: "Three trail notebooks merge into one G-counter",
     })).toBeVisible();
     await expect(page.getByTestId("pn-counter-demo")).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Alice starts counting birds" }))
-      .toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Three hikers copy the same notebook" }))
-      .toBeVisible();
+    const lessonMap = page.getByRole("navigation", { name: "G-counter lesson map" });
+    for (const link of await lessonMap.getByRole("link").all()) {
+      const target = (await link.getAttribute("href"))!.slice(1);
+      await expect(page.locator(`[id="${target}"]`)).toBeVisible();
+    }
     await expect(page.getByRole("table", {
       name: "The hikers' notebooks before they share notes",
     }).locator("tbody tr")).toHaveText([
@@ -185,17 +186,10 @@ test("G-counter remains useful without JavaScript", async ({ browser }) => {
       "AliceRunning bird count7",
       "BobRunning bird count3",
     ]);
-    await expect(page.getByRole("heading", { name: "Alice fills in her row" }))
-      .toBeVisible();
-    await expect(page.getByText("Alice's local copy of the shared counter is a replica")).toBeVisible();
     const replicaDefinition = page.getByLabel("replica definition");
     await expect(replicaDefinition).toContainText("can change independently");
     await expect(replicaDefinition.getByRole("link", { name: "replica" }))
       .toHaveAttribute("href", "/glossary/#replica");
-    await expect(page.getByRole("heading", {
-      name: "Bob takes a different trail",
-    })).toBeVisible();
-    await expect(page.getByText("It does not add every message")).toBeVisible();
     const gCounterDefinition = page.getByLabel("G-counter definition");
     await expect(gCounterDefinition).toContainText(
       "merges each component by maximum",
@@ -218,18 +212,14 @@ test("G-counter remains useful without JavaScript", async ({ browser }) => {
     await expect(eventualConsistencyDefinition.getByRole("link", {
       name: "eventual consistency",
     })).toHaveAttribute("href", "/glossary/#eventual-consistency");
-    await expect(page.getByRole("region", { name: "Every trail catches up" })).toContainText(
-      "For each hiker, merge keeps the larger count",
-    );
     await expect(page.getByTestId("g-counter-demo").locator("[data-total]")).toHaveText(["0", "0", "0"]);
-    await expect(page.getByText("After delivery of both checkpoint notes")).toBeVisible();
     await expect(page.getByRole("button", { name: "Record 1 bird for Alice" })).toBeDisabled();
     await expect(page.getByRole("button", { name: "Leave Alice +7 and Bob +3 together" })).toBeDisabled();
     await expect(page.getByRole("slider", { name: "Speed" })).toBeDisabled();
     await expect(page.getByRole("slider", { name: "Speed" })).toHaveAttribute("min", "0.25");
     await expect(page.getByRole("checkbox", { name: "Jitter" })).toBeDisabled();
-    await expect(page.getByRole("checkbox", { name: "Broadcast" })).toBeChecked();
-    await expect(page.getByRole("checkbox", { name: "Broadcast" })).toBeDisabled();
+    await expect(page.getByRole("checkbox", { name: "Auto-deliver" })).toBeChecked();
+    await expect(page.getByRole("checkbox", { name: "Auto-deliver" })).toBeDisabled();
     await expect(page.getByRole("checkbox", { name: "Guided observations" })).toBeDisabled();
     await expect(page.locator("[data-guided-panel]")).toBeHidden();
     const explanation = page.getByText("Open the hikers' count tables", { exact: true });
@@ -248,7 +238,7 @@ test("G-counter controls meet the keyboard and responsive layout contract", asyn
   await page.goto("/structures/g-counter/");
   const demo = page.getByTestId("g-counter-demo");
   const jitterToggle = demo.getByRole("checkbox", { name: "Jitter" });
-  const broadcastToggle = demo.getByRole("checkbox", { name: "Broadcast" });
+  const broadcastToggle = demo.getByRole("checkbox", { name: "Auto-deliver" });
   const controls = demo.locator("demo-transport-controls");
   await expect(jitterToggle).not.toBeChecked();
   await expect(broadcastToggle).toBeChecked();

@@ -19,7 +19,7 @@ test("native optimistic edits use numbered signed echoes once and recover missin
   await expect(demo.getByRole("heading", { name: "Room connection" })).toBeVisible();
   await demo.locator(".live-delivery-controls > summary").click();
   const totals = demo.locator("[data-shared-total]");
-  const broadcast = demo.getByRole("checkbox", { name: "Broadcast" });
+  const broadcast = demo.getByRole("checkbox", { name: "Auto-deliver" });
   await expect(demo.getByRole("button", { name: "Send +3 for Alice" })).toBeEnabled();
   await expect(demo.locator('[data-replica="B"][data-update="-1"]')).toBeDisabled();
   await expect(demo.locator('[data-action="race"]')).toBeHidden();
