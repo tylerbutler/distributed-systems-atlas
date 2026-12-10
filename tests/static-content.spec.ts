@@ -56,10 +56,16 @@ test("both multiplayer demos link to one architecture explainer without JavaScri
     for (const term of ["Durable Object", "WebSocket", "optimistic update", "state snapshot", "epoch", "hibernation"]) {
       await expect(page.getByLabel(`${term} definition`, { exact: true })).toBeVisible();
     }
+    await expect(page.locator(".sheet-body").getByRole("link", { name: "G-counter lesson", exact: true }))
+      .toHaveAttribute("href", "/structures/g-counter/");
+    await expect(page.locator(".sheet-body").getByRole("link", { name: "SharedCounter lesson", exact: true }))
+      .toHaveAttribute("href", "/structures/shared-counter/");
     await expect(page.locator(".sheet-body").getByRole("link", { name: "G-counter live lab", exact: true }))
       .toHaveAttribute("href", "/labs/g-counter/");
     await expect(page.locator(".sheet-body").getByRole("link", { name: "SharedCounter live lab", exact: true }))
       .toHaveAttribute("href", "/labs/shared-counter/");
+    await expect(page.locator(".sheet-header").getByRole("link", { name: "Local history", exact: true }))
+      .toHaveAttribute("href", "/atlas/local-history/");
     const roomDefinition = await page.getByLabel("Durable Object definition", { exact: true })
       .locator(".term-callout-copy").innerText();
     await page.goto("/labs/shared-counter/");
@@ -88,6 +94,15 @@ test("the multiplayer reference preserves storage examples and lifetimes without
     await page.goto("/atlas/multiplayer-rooms/");
     const body = page.locator(".sheet-body");
     const epoch = "9df10f6c-c764-46d8-a3c8-54eec6227005";
+    const incrementMessage = JSON.parse(await body.locator("pre code").filter({ hasText: '"type": "increment"' }).innerText());
+    expect(incrementMessage).toEqual({
+      type: "increment",
+      epoch,
+      id: "11111111-1111-4111-8111-111111111111",
+      amount: 3,
+    });
+    const historyRequest = JSON.parse(await body.locator("pre code").filter({ hasText: '"type": "history"' }).innerText());
+    expect(historyRequest).toEqual({ type: "history", epoch, after: 1 });
     const counter = JSON.parse(await body.locator("pre code").filter({ hasText: '"counter":' }).innerText());
     expect(counter).toEqual({ counter: { singleton: 1, epoch, a: 7, b: 3, c: 0 } });
     const history = JSON.parse(await body.locator("pre code").filter({ hasText: '"operations":' }).innerText());
@@ -101,7 +116,7 @@ test("the multiplayer reference preserves storage examples and lifetimes without
     await expect(page.getByRole("region", { name: "G-counter storage fields" })
       .locator("tbody tr td:first-child code")).toHaveText(["singleton", "epoch", "a", "b", "c"]);
     await expect(page.getByRole("region", { name: "SharedCounter storage fields" })
-      .locator("tbody tr td:first-child code")).toHaveText(["sequenceNumber", "id", "author", "amount"]);
+      .locator("tbody tr td:nth-child(2) code")).toHaveText(["singleton", "epoch", "sequenceNumber", "id", "author", "amount"]);
     await expect(page.getByRole("region", { name: "Room data lifetimes" }))
       .toContainText("Survives hibernation while that connection remains open");
     for (const text of [

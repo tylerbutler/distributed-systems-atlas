@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="room-title room-desc">
   <title id="room-title">Multiplayer rooms: local notebooks and durable storage</title>
-  <desc id="room-desc">Three field notebooks marked with a circle, diamond, and hexagon each contain a local record. Beside them, a storage box holds a yellow-tabbed shared record, with outgoing copies on the bench.</desc>
+  <desc id="room-desc">Three field notebooks marked with a circle, diamond, and hexagon each hold a local record. Beside them, an open storage box holds both a yellow-tabbed three-row snapshot card and a sequenced operation-log card, with outgoing copies on the bench.</desc>
   <defs>
     <pattern id="room-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
       <path d="M0 0V8" stroke="#78909a" stroke-width="1"/>
@@ -39,9 +39,16 @@
   <path d="M480 309L598 369V469L480 405Z" fill="url(#room-hatch)"/>
   <path class="paper" d="M478 294L666 255L789 318L598 359Z"/>
   <path class="light" d="M500 297L665 264L767 317L600 350Z"/>
-  <path class="paper" d="M541 199L668 173L717 199V296L590 323L541 296Z"/>
-  <path d="M644 178L661 175L670 180V195L653 199L644 194Z" fill="#ebcd42"/>
-  <path class="fine" d="M602 225L691 206M602 243L691 224M602 261L691 242"/>
+  <path class="paper" d="M533 184L653 160L675 172V284L555 308L533 296Z"/>
+  <path class="light" d="M533 184L555 196V308L533 296Z"/>
+  <path d="M626 165L644 161L654 167V182L636 186L626 180Z" fill="#ebcd42"/>
+  <path class="fine" d="M566 205L648 189M566 218L648 202M566 231L648 215"/>
+  <path class="paper" d="M586 232L702 209L724 221V305L608 328L586 316Z"/>
+  <path class="light" d="M586 232L608 244V328L586 316Z"/>
+  <circle cx="624" cy="257" r="2.8" fill="#264653"/>
+  <circle cx="624" cy="273" r="2.8" fill="#264653"/>
+  <circle cx="624" cy="289" r="2.8" fill="#264653"/>
+  <path class="fine" d="M635 255L706 241M635 271L706 257M635 287L688 276"/>
   <path class="ink" d="M598 359V473M478 321L598 382L789 339"/>
   <path class="paper" d="M656 382L725 367L740 376V401L670 417L656 409Z"/>
   <path class="fine" d="M675 388L721 378M675 399L721 389"/>
