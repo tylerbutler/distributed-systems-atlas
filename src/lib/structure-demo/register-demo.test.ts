@@ -23,7 +23,7 @@ describe("register demos", () => {
     expect(delivered.view).toMatchObject({ winnerAuthor: "B", timestamp: 2 });
   });
 
-  test("MV preserves concurrent alternatives", () => {
+  test("MV preserves concurrent alternatives with write identities and lets Carol resolve them", () => {
     const delivered = state(deliverRegisterOperations(
       state(stageRegisterRace(createRegisterDemo("mv-register"))),
     ));
@@ -32,6 +32,31 @@ describe("register demos", () => {
       ["Trail closed", "Trail open"],
       ["Trail closed", "Trail open"],
     ]);
+    for (const replica of delivered.view.replicas) {
+      expect(replica.entries).toEqual([
+        { tag: { replicaId: "B", counter: 1 }, value: "Trail closed" },
+        { tag: { replicaId: "A", counter: 1 }, value: "Trail open" },
+      ]);
+      expect(replica.clock).toEqual([
+        { replicaId: "A", counter: 1 },
+        { replicaId: "B", counter: 1 },
+      ]);
+    }
+    const resolved = state(deliverRegisterOperations(state(updateRegisterReplica(delivered, {
+      author: "C",
+      key: "trail-status",
+      value: "Inspect bridge",
+    }))));
+    for (const replica of resolved.view.replicas) {
+      expect(replica.entries).toEqual([
+        { tag: { replicaId: "C", counter: 1 }, value: "Inspect bridge" },
+      ]);
+      expect(replica.clock).toEqual([
+        { replicaId: "A", counter: 1 },
+        { replicaId: "B", counter: 1 },
+        { replicaId: "C", counter: 1 },
+      ]);
+    }
   });
 
   test("RegisterMap retains atomic and latest reads", () => {

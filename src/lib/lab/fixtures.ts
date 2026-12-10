@@ -196,41 +196,41 @@ export const acceptanceFixtures = [
     id: "mv-register-concurrent-writes-observed-resolution",
     topic: "multi-value register concurrent writes and observed resolution",
     actions: [
-      { id: "write-a-red", type: "write", input: { replica: "A", value: "red", version: "A:1" } },
-      { id: "write-b-blue", type: "write", input: { replica: "B", value: "blue", version: "B:1" } },
-      { id: "deliver-red", type: "deliver", input: { message: "m1:A:B" } },
-      { id: "deliver-blue", type: "deliver", input: { message: "m2:B:A" } },
-      { id: "write-a-green", type: "write", input: { replica: "A", value: "green", version: "A:2" } },
-      { id: "deliver-green", type: "deliver", input: { message: "m3:A:B" } },
+      { id: "write-a-open", type: "write", input: { replica: "A", value: "Trail open", version: "A:1" } },
+      { id: "write-b-closed", type: "write", input: { replica: "B", value: "Trail closed", version: "B:1" } },
+      { id: "deliver-open", type: "deliver", input: { message: "m1:A:B" } },
+      { id: "deliver-closed", type: "deliver", input: { message: "m2:B:A" } },
+      { id: "write-a-inspect", type: "write", input: { replica: "A", value: "Inspect bridge", version: "A:2" } },
+      { id: "deliver-inspect", type: "deliver", input: { message: "m3:A:B" } },
     ],
     expected: {
       checkpoints: [
         {
-          afterAction: "deliver-blue",
+          afterAction: "deliver-closed",
           visibleState: {
-            A: { values: ["red", "blue"] },
-            B: { values: ["red", "blue"] },
+            A: { values: ["Trail open", "Trail closed"] },
+            B: { values: ["Trail open", "Trail closed"] },
           },
           causalMetadata: {
             A: {
               context: { A: 1, B: 1 },
-              versions: { red: { A: 1, B: 0 }, blue: { A: 0, B: 1 } },
+              versions: { "Trail open": { A: 1, B: 0 }, "Trail closed": { A: 0, B: 1 } },
             },
             B: {
               context: { A: 1, B: 1 },
-              versions: { red: { A: 1, B: 0 }, blue: { A: 0, B: 1 } },
+              versions: { "Trail open": { A: 1, B: 0 }, "Trail closed": { A: 0, B: 1 } },
             },
           },
         },
       ],
       visibleState: {
-        A: { values: ["green"] },
-        B: { values: ["green"] },
+        A: { values: ["Inspect bridge"] },
+        B: { values: ["Inspect bridge"] },
       },
       causalMetadata: {
-        A: { context: { A: 2, B: 1 }, versions: { green: { A: 2, B: 1 } } },
-        B: { context: { A: 2, B: 1 }, versions: { green: { A: 2, B: 1 } } },
-        superseded: ["red@A:1", "blue@B:1"],
+        A: { context: { A: 2, B: 1 }, versions: { "Inspect bridge": { A: 2, B: 1 } } },
+        B: { context: { A: 2, B: 1 }, versions: { "Inspect bridge": { A: 2, B: 1 } } },
+        superseded: ["Trail open@A:1", "Trail closed@B:1"],
       },
       messages: [],
       invariants: {

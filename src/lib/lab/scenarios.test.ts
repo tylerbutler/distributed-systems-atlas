@@ -71,7 +71,7 @@ test.each(scenarioIds().filter((id) => id !== "dots-concurrent-add-remove")
     expect(onReference()).toBe(true);
     for (const action of actions.slice(0, deviationIndex)) dispatch(action);
     dispatch(scenario.kind === "mv-register"
-      ? { type: "write", replica: "B", value: "red" }
+      ? { type: "write", replica: "B", value: "Trail open" }
       : scenario.kind === "or-set"
         ? { type: "add", replica: "A", value: "other" }
         : { type: "local-event", replica: "B" });

@@ -51,25 +51,26 @@ describe("acceptance fixtures", () => {
     const fixture = acceptanceFixtures[5];
     const checkpoint = fixture.expected.checkpoints[0];
 
-    expect(checkpoint.afterAction).toBe("deliver-blue");
+    expect(checkpoint.afterAction).toBe("deliver-closed");
     expect(checkpoint.visibleState).toEqual({
-      A: { values: ["red", "blue"] },
-      B: { values: ["red", "blue"] },
+      A: { values: ["Trail open", "Trail closed"] },
+      B: { values: ["Trail open", "Trail closed"] },
     });
 
     for (const replica of ["A", "B"] as const) {
       const metadata = checkpoint.causalMetadata[replica];
       expect(metadata.context).toEqual({ A: 1, B: 1 });
       expect(metadata.versions).toEqual({
-        red: { A: 1, B: 0 },
-        blue: { A: 0, B: 1 },
+        "Trail open": { A: 1, B: 0 },
+        "Trail closed": { A: 0, B: 1 },
       });
-      expect(compareVectors(metadata.versions.red, metadata.versions.blue)).toBe("concurrent");
+      expect(compareVectors(metadata.versions["Trail open"], metadata.versions["Trail closed"]))
+        .toBe("concurrent");
     }
 
     expect(fixture.expected.visibleState).toEqual({
-      A: { values: ["green"] },
-      B: { values: ["green"] },
+      A: { values: ["Inspect bridge"] },
+      B: { values: ["Inspect bridge"] },
     });
   });
 

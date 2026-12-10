@@ -21,7 +21,7 @@ const cases: Record<string, LessonCase> = {
   "two-p-set": { replicas: "[data-member-list]", result: "[data-member-list]", expected: three("Empty set") },
   "observed-remove-set": { id: "or-set-demo", replicas: "[data-member-list]", metadata: "[data-additions-page], [data-highest-tag]", result: "[data-member-list] > span", expected: three("Eagle CreekB:2") },
   "lww-register": { replicas: "[data-register-values]", initial: "No status", result: "[data-register-values] > span", expected: three("Trail closed") },
-  "multi-value-register": { id: "mv-register-demo", replicas: "[data-register-values]", initial: "No status", result: "[data-register-values] > span", expected: Array(3).fill(["Trail closed", "Trail open"]).flat() },
+  "multi-value-register": { id: "mv-register-demo", replicas: "[data-register-values]", metadata: "[data-causal-context]", initial: "No status", result: "[data-register-values] > span", expected: Array(3).fill(["Trail closedB:1", "Trail openA:1"]).flat() },
   "register-map": { replicas: "[data-register-values]", initial: "No lines", result: "[data-register-values] > span", expected: Array(3).fill(["radio-channel: Channel 4", "trail-status: Trail open"]).flat() },
   "shared-map": { replicas: "[data-map-entries]", result: "[data-map-entries] div", expected: Array(3).fill(["LineReport", "bridge-statusInspection due", "gate-statusTrail closed"]).flat() },
   "lww-map": { replicas: "[data-map-entries]", result: "[data-map-entries]", expected: three("gate-statusTrail closed") },

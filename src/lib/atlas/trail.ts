@@ -8,8 +8,8 @@ export interface TrailStep {
 }
 
 export const firstTrail = [
-  { id: "multi-value-registers", title: "Multi-value registers", territory: "structures", complexity: "intermediate" },
-  { id: "observed-remove-sets", title: "Observed-remove sets", territory: "structures", complexity: "advanced" },
+  { id: "multi-value-registers", title: "Multi-value registers", territory: "structures", complexity: "advanced" },
+  { id: "observed-remove-sets", title: "Observed-remove sets", territory: "structures", complexity: "expert" },
   { id: "dots-and-causal-context", title: "Dots and causal context", territory: "mechanisms", complexity: "advanced" },
   { id: "local-history", title: "Local history", territory: "mechanisms", complexity: "introductory" },
   { id: "partial-order", title: "Partial order", territory: "mechanisms", complexity: "intermediate" },

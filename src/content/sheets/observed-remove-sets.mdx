@@ -3,7 +3,7 @@ title: Observed-remove sets
 summary: Remove observed addition dots while preserving a concurrent add and rejecting stale replay.
 territory: structures
 status: published
-complexity: advanced
+complexity: expert
 requires: [dots-and-causal-context]
 structureLessons: [two-p-set, observed-remove-set, or-map]
 introduces: [observed-remove set, tombstone, add-wins]
@@ -40,21 +40,27 @@ seen, but it could not remove the old installation. A TwoPSet could retire it,
 but then Alice could not add its replacement under the same name. The
 observed-remove set must support the full story.
 
-Alice first sends the old installation's `A:1` note to Bob and Carol. Both
-copy it into their notebooks and record `1` as the highest dot counter seen.
-Alice then removes the old installation while Bob reports its replacement
-after they lose contact. Carol makes no later change, so her notebook remains
-a stale copy containing `A:1`. Losing contact blocks new notes; it does not
-erase what anyone already wrote. Carol asks what their shared list must show
-after delivery of the delayed records. No ranger numbers these updates. The
-lab isolates Alice's and Bob's conflicting replicas: Bob eventually receives a stale copy of the
-original addition. You need to preserve Bob's replacement without restoring
-the installation Alice removed.
+In distributed-systems papers, each hiker holding local state is a *replica*,
+and each shared update is a *message* (or *delta*). Alice (A) first sends the
+old installation's `A:1` message to Bob (B) and Carol (C). Both merge it into
+their local state and record `1` as the highest dot counter seen. After the
+hikers lose contact, Alice removes the old installation while Bob reports its
+replacement. Carol makes no later change, so her replica remains a stale copy
+containing `A:1`. Losing contact blocks new messages; it does not erase state
+a replica already merged.
+
+The three-hiker lesson demonstrates that Bob's replacement survives the race.
+This sheet goes one layer deeper into the protocol: the lab isolates Alice's
+and Bob's conflicting replicas and explicitly duplicates Alice's `m1` add
+message to model a stale copy arriving after the partition heals. You can
+partition the link manually, step through sparse add and remove deltas, and
+verify that replaying `A:1` does not resurrect the removed installation even
+while `camera` is already visible.
 
 The visible string cannot distinguish those cases. Both messages contain
 `camera`. Give each addition a unique <dfn><a href="/glossary/#dot">dot</a></dfn>,
 and have each removal target only the dots the replica observed. Then an old
-add and a new add can receive different treatment even though their value text
+add and a new add receive different treatment even though their value text
 matches.
 
 <TermCallout
@@ -70,18 +76,20 @@ arrival must win.
 
 ## Retain the identity after membership changes
 
-The dot model still applies. A pair `(replica, counter)` identifies an
-addition; the replica component separates allocators.
+In the general dot model, a pair `(replica, counter)` identifies each
+addition. Even when two replicas allocate counter `1` independently, their
+distinct replica IDs keep `(A, 1)` and `(B, 1)` separate:
 
 <DotDiagram />
 
-The identity diagram shows why equal counters at different replicas do not
-collide. The lab below uses a set-wide counter instead of restarting the
-counter for each writer. Bob received `A:1` before communication stopped, so
-his notebook already records counter `1`. His next local add increments that
-stored counter and creates `B:2`, even though it is Bob's first addition in
-this run. The disconnection prevents later messages from arriving; it does not
-reset the state Bob already has.
+Different implementations can advance the counter differently while preserving
+that uniqueness guarantee. The Dots sheet increments a per-writer counter, so
+Bob's first addition is `B:1`. The kernel in the lab below uses a set-wide
+monotonic counter instead. Because Bob merged `A:1` before the partition, his
+replica already records counter `1`; his next local add increments that stored
+counter and creates `B:2`, even though it is Bob's first addition in this run.
+Partitioning blocks new deliveries; it does not reset the counter Bob already
+observed.
 
 Keep that literal dot in the records. Renaming it to `B:1` would hide which
 implementation you are inspecting. A's remove targets `A:1`. It cannot
@@ -112,7 +120,7 @@ until the final step.
 1. **Reference step 1: add** adds camera at A as `A:1`.
 2. **Reference step 2: duplicate** saves a copy of `m1`.
 3. **Reference step 3: deliver** delivers the original `m1` to B.
-4. **Reference step 4: block delivery** stops notes between A and B.
+4. **Reference step 4: block delivery** blocks message delivery between A and B.
 5. **Reference step 5: remove** removes camera at A, targeting `A:1`.
 6. **Reference step 6: add** adds camera at B as `B:2`.
 7. **Reference step 7: heal** opens the link without delivering anything.

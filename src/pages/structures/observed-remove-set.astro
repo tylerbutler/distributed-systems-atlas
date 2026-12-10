@@ -257,6 +257,12 @@ const notebookCheckpoints: Array<{
       <p>
         The visible value is still Eagle Creek, but the surviving
         <code>B:2</code> dot identifies Bob's replacement, not the old camera.
+        To partition Alice and Bob manually, duplicate an old <code>A:1</code>
+        message, exchange sparse add and remove deltas, and inspect the live
+        dots and tombstones at every step, try the paired causal lab:
+      </p>
+      <p class="lesson-entry">
+        <a href={`/atlas/${pairedSheets["observed-remove-set"].sheet}/`}>Open the in-depth observed-remove set sheet and lab</a>
       </p>
     </section>
 
@@ -273,14 +279,6 @@ const notebookCheckpoints: Array<{
         {" "}explains the storage cost and what safe cleanup requires.
       </p>
       <p>
-        The in-depth sheet and lab let you temporarily block notes between
-        Alice and Bob, preserve a stale copy, exchange the conflicting deltas,
-        and inspect the live dots and tombstones.
-      </p>
-      <p class="lesson-entry">
-        <a href={`/atlas/${pairedSheets["observed-remove-set"].sheet}/`}>Open the in-depth observed-remove set sheet and lab</a>
-      </p>
-      <p>
         The next lesson,{" "}
         <a href="/structures/lww-register/">LWWRegister</a>, moves from a list
         to a single answer: is the Eagle Creek trail open?
@@ -293,12 +291,15 @@ const notebookCheckpoints: Array<{
         <strong>Sources:</strong> Watershed's{" "}
         <a href="https://github.com/tylerbutler/watershed/blob/4a8739323ee491f353fcaa8ccfb0488419c1cd43/src/watershed/or_set_kernel.gleam">OR-set kernel</a>.
         The observed-remove set is described in{" "}
-        <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>.
+        <a href="https://inria.hal.science/inria-00555588/document">A comprehensive study of Convergent and Commutative Replicated Data Types</a>
+        {" "}and{" "}
+        <a href="https://arxiv.org/abs/1210.3368">An Optimized Conflict-free Replicated Set</a>.
       </p>
       <p>
         <strong>Implementation:</strong> The demo calls the Watershed kernel
-        through the site's Gleam toolkit. The trail relay carries notes
-        without ordering them.
+        through the site's Gleam toolkit (the same kernel executes both
+        state-based and sparse-delta merges in the reference lab). The trail
+        relay carries notes without ordering them.
       </p>
     </section>
 

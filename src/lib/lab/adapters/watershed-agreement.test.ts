@@ -114,7 +114,7 @@ test("canonical MV fixture agrees with the package at every step, including the 
       }).toEqual(expected.causalMetadata[id]);
     }
   }
-  const siblingFrame = checkpoints.get("deliver-blue")!;
+  const siblingFrame = checkpoints.get("deliver-closed")!;
   expect(siblingFrame.invariants.converged).toBe(true);
   expect(siblingFrame.replicas[0].value).toHaveLength(2);
   expect(engine.current().messages).toEqual(fixture.expected.messages);

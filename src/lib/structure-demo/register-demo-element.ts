@@ -29,6 +29,18 @@ function node<K extends keyof HTMLElementTagNameMap>(
   return element;
 }
 
+function formatClock(clock: ReadonlyArray<{ replicaId: string; counter: number }>): string {
+  return clock.length
+    ? clock.map(({ replicaId, counter }) => `${replicaId}:${counter}`).join(", ")
+    : "None";
+}
+
+function mvValueNode(value: string, dot: string): HTMLSpanElement {
+  const span = document.createElement("span");
+  span.append(document.createTextNode(value), node("sup", dot));
+  return span;
+}
+
 class RegisterStructureDemoElement extends HTMLElement {
   private state!: RegisterDemoState;
   private delivering = false;
@@ -245,10 +257,17 @@ class RegisterStructureDemoElement extends HTMLElement {
     this.button("race").disabled = this.delivering;
     const followUp = this.querySelector<HTMLButtonElement>('[data-action="follow-up"]');
     if (followUp) {
-      followUp.disabled = this.delivering
-        || this.state.view.pending > 0
-        || this.state.view.sequenceNumber < 3
-        || this.state.view.atomicValue === "Inspect bridge";
+      if (this.kind === "mv-register") {
+        const carol = this.state.view.replicas.find(({ id }) => id === "C");
+        followUp.disabled = this.delivering
+          || this.state.view.pending > 0
+          || (carol?.entries.length ?? 0) < 2;
+      } else {
+        followUp.disabled = this.delivering
+          || this.state.view.pending > 0
+          || this.state.view.sequenceNumber < 3
+          || this.state.view.atomicValue === "Inspect bridge";
+      }
     }
     this.button("reset").disabled = false;
   }
@@ -259,19 +278,33 @@ class RegisterStructureDemoElement extends HTMLElement {
     const values = this.querySelector<HTMLElement>(
       `[data-register-values="${replica.id}"]`,
     )!;
-    values.replaceChildren(...(replica.values.length
-      ? replica.values.map((value) => node("span", value))
-      : [node("em", this.kind === "register-map" ? "No lines" : "No status")]));
+    if (this.kind === "mv-register") {
+      values.replaceChildren(...(replica.entries.length
+        ? replica.entries.map((entry) =>
+          mvValueNode(entry.value, `${entry.tag.replicaId}:${entry.tag.counter}`))
+        : [node("em", "No status")]));
+      const context = this.querySelector<HTMLElement>(
+        `[data-causal-context="${replica.id}"]`,
+      );
+      if (context) context.textContent = formatClock(replica.clock);
+    } else {
+      values.replaceChildren(...(replica.values.length
+        ? replica.values.map((value) => node("span", value))
+        : [node("em", this.kind === "register-map" ? "No lines" : "No status")]));
+    }
+    const visibleCount = this.kind === "mv-register"
+      ? replica.entries.length
+      : replica.values.length;
     this.querySelector<HTMLElement>(`[data-replica-state="${replica.id}"]`)!.textContent =
       this.state.view.pending > 0
         ? this.kind === "register-map"
           ? "Write pending · not visible"
           : "Local view · write in transit"
-        : replica.values.length > 1
+        : visibleCount > 1
           ? this.kind === "register-map"
-            ? `${replica.values.length} named lines`
-            : `${replica.values.length} concurrent alternatives`
-          : replica.values.length === 1
+            ? `${visibleCount} named lines`
+            : `${visibleCount} concurrent alternatives`
+          : visibleCount === 1
             ? "One visible value"
             : "No status received";
   }
@@ -300,9 +333,12 @@ class RegisterStructureDemoElement extends HTMLElement {
         )}'s write wins.`
         : "No stamped write yet.";
     } else if (this.kind === "mv-register") {
-      const count = this.state.view.replicas[0]?.values.length ?? 0;
-      evidence.textContent = count
-        ? `${count} ${count === 1 ? "alternative" : "concurrent alternatives"} retained.`
+      const entries = this.state.view.replicas[0]?.entries ?? [];
+      const clock = this.state.view.replicas[0]?.clock ?? [];
+      evidence.textContent = entries.length
+        ? entries.length === 1
+          ? `1 value retained (${entries[0].tag.replicaId}:${entries[0].tag.counter}) · context ${formatClock(clock)}.`
+          : `${entries.length} concurrent alternatives retained · context ${formatClock(clock)}.`
         : "No alternatives yet.";
     } else {
       const count = this.state.view.versions.length;

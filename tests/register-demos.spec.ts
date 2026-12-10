@@ -14,8 +14,12 @@ for (const example of [
     path: "/structures/multi-value-register/",
     testId: "mv-register-demo",
     race: "Race Alice's and Bob's reports",
-    values: [["Trail closed", "Trail open"], ["Trail closed", "Trail open"], ["Trail closed", "Trail open"]],
-    evidence: "2 concurrent alternatives retained.",
+    values: [
+      ["Trail closedB:1", "Trail openA:1"],
+      ["Trail closedB:1", "Trail openA:1"],
+      ["Trail closedB:1", "Trail openA:1"],
+    ],
+    evidence: "2 concurrent alternatives retained · context A:1, B:1.",
     inputLabel: "Trail status",
     writeLabel: "Write status",
   },
@@ -82,14 +86,42 @@ test("register replicas update after the shared write arrives", async ({ page })
   await alice.getByRole("button", { name: "Write status" }).click();
   await expect(demo.locator(".register-operation-pulse.shared").first()).toBeVisible();
   await expect(demo.locator("[data-register-values] span")).toHaveText([
-    "Trail open",
+    "Trail openA:1",
   ]);
 
   await expect(demo.locator("[data-register-values] span")).toHaveText([
-    "Trail open",
-    "Trail open",
-    "Trail open",
+    "Trail openA:1",
+    "Trail openA:1",
+    "Trail openA:1",
   ], { timeout: 10_000 });
+});
+
+test("MvRegister displays causal context and lets Carol resolve both observed siblings", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/structures/multi-value-register/");
+  const demo = page.getByTestId("mv-register-demo");
+  const resolve = demo.getByRole("button", { name: "Resolve as Carol: Inspect bridge" });
+
+  await expect(resolve).toBeDisabled();
+  await expect(demo.locator("[data-causal-context]")).toHaveText(["None", "None", "None"]);
+
+  await demo.getByRole("button", { name: "Race Alice's and Bob's reports" }).click();
+  await expect(demo.locator("[data-causal-context]")).toHaveText(["A:1, B:1", "A:1, B:1", "A:1, B:1"]);
+  await expect(resolve).toBeEnabled();
+
+  await resolve.click();
+  for (const replica of await demo.locator("[data-register-values]").all()) {
+    await expect(replica.locator("span")).toHaveText(["Inspect bridgeC:1"]);
+  }
+  await expect(demo.locator("[data-causal-context]")).toHaveText([
+    "A:1, B:1, C:1",
+    "A:1, B:1, C:1",
+    "A:1, B:1, C:1",
+  ]);
+  await expect(demo.locator("[data-evidence]")).toHaveText(
+    "1 value retained (C:1) · context A:1, B:1, C:1.",
+  );
+  await expect(resolve).toBeDisabled();
 });
 
 test("register lessons remain useful without JavaScript", async ({ browser }) => {

@@ -143,10 +143,15 @@ export function deliverRegisterOperations(
   }
   try {
     const delivered = value(deliverRegisterDemo(state.room));
+    const mvEntries = delivered.view.replicas[0]?.entries ?? [];
     const result = state.kind === "lww-register"
       ? `Both writes were delivered. Bob's timestamp 2 is greater than Alice's 1, so every hiker reads "${delivered.view.replicas[0]?.values[0]}".`
       : state.kind === "mv-register"
-        ? "Both writes were delivered. Every hiker keeps Trail closed and Trail open as concurrent alternatives."
+        ? mvEntries.length > 1
+          ? `All writes were delivered. Every hiker keeps ${mvEntries.map((entry) => `${entry.value} (${entry.tag.replicaId}:${entry.tag.counter})`).join(" and ")} as concurrent alternatives.`
+          : mvEntries.length === 1
+            ? `The write was delivered. ${registerUserName(mvEntries[0].tag.replicaId as ReplicaId)}'s write "${mvEntries[0].value}" (${mvEntries[0].tag.replicaId}:${mvEntries[0].tag.counter}) replaced observed siblings, so every hiker reads "${mvEntries[0].value}".`
+            : "All writes were delivered."
         : state.queuedOperations.length === 3
           ? `All three writes were delivered. trail-status reads "${delivered.view.atomicValue}" atomically and "${delivered.view.latestValue}" as latest. radio-channel reads "Channel 4".`
           : `Carol referenced sequence ${delivered.view.sequenceNumber - 1}. Her write can replace the atomic trail-status, so atomic and latest both read "${delivered.view.atomicValue}".`;

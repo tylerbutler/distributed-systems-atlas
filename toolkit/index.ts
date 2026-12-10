@@ -15,9 +15,10 @@ declare global {
 }
 
 export type Tag = { replicaId: string; counter: number };
+export type MvEntry = { tag: Tag; value: string };
 export type MvRegister = {
   version: 1; kind: "mv-register"; replicaId: string;
-  entries: { tag: Tag; value: string }[]; clock: Tag[];
+  entries: MvEntry[]; clock: Tag[];
 };
 export type OrSet = {
   version: 1; kind: "or-set"; replicaId: string; counter: number;
@@ -178,8 +179,14 @@ export type SetTransportResult = {
 export type RegisterDemoKind = "lww-register" | "mv-register" | "register-map";
 declare const registerDemoRoomBrand: unique symbol;
 export type RegisterDemoRoom = { readonly [registerDemoRoomBrand]: true };
+export type RegisterDemoReplicaView = {
+  id: "A" | "B" | "C";
+  values: string[];
+  entries: MvEntry[];
+  clock: Tag[];
+};
 export type RegisterDemoView = {
-  replicas: Array<{ id: "A" | "B" | "C"; values: string[] }>;
+  replicas: RegisterDemoReplicaView[];
   pending: number;
   sequenceNumber: number;
   winnerAuthor: string;
@@ -544,6 +551,16 @@ function setRoomView(handle: sluiceCore.SetRoom$): SetRoomView {
   };
 }
 
+function mvSnapshotParts(snapshot: core.MvSnapshot$): { entries: MvEntry[]; clock: Tag[] } {
+  return {
+    entries: Array.from(core.MvSnapshot$MvSnapshot$entries(snapshot), (entry) => ({
+      tag: snapshotTag(core.MvEntry$MvEntry$tag(entry)),
+      value: core.MvEntry$MvEntry$value(entry),
+    })).sort((a, b) => lexical(a.value, b.value) || byTag(a.tag, b.tag)),
+    clock: Array.from(core.MvSnapshot$MvSnapshot$clock(snapshot), snapshotTag).sort(byTag),
+  };
+}
+
 function registerDemoView(handle: core.RegisterDemoRoom$): RegisterDemoView {
   const snapshot = core.register_demo_snapshot(handle);
   return {
@@ -553,18 +570,27 @@ function registerDemoView(handle: core.RegisterDemoRoom$): RegisterDemoView {
         values: Array.from(
           core.RegisterDemoSnapshot$RegisterDemoSnapshot$a(snapshot),
         ).filter(Boolean),
+        ...mvSnapshotParts(
+          core.RegisterDemoSnapshot$RegisterDemoSnapshot$a_mv(snapshot),
+        ),
       },
       {
         id: "B",
         values: Array.from(
           core.RegisterDemoSnapshot$RegisterDemoSnapshot$b(snapshot),
         ).filter(Boolean),
+        ...mvSnapshotParts(
+          core.RegisterDemoSnapshot$RegisterDemoSnapshot$b_mv(snapshot),
+        ),
       },
       {
         id: "C",
         values: Array.from(
           core.RegisterDemoSnapshot$RegisterDemoSnapshot$c(snapshot),
         ).filter(Boolean),
+        ...mvSnapshotParts(
+          core.RegisterDemoSnapshot$RegisterDemoSnapshot$c_mv(snapshot),
+        ),
       },
     ],
     pending: core.RegisterDemoSnapshot$RegisterDemoSnapshot$pending(snapshot),

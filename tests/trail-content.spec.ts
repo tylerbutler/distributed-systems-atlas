@@ -36,7 +36,7 @@ const lessons = [
   {
     id: "multi-value-registers", title: "Multi-value registers", scenario: "mv-register-concurrent-writes-observed-resolution",
     outcome: "An observed write replaces both siblings",
-    figure: "Register siblings at each step", evidence: ["red and blue", "[A:2, B:1]"],
+    figure: "Register siblings at each step", evidence: ["Trail open and Trail closed", "[A:2, B:1]"],
     initial: ["Empty register", "No register siblings", "A:0, B:0"], replicas: ["A", "B"],
     terms: ["multi-value register", "sibling"], reference: "shapiro-crdt-catalogue",
   },
@@ -61,7 +61,7 @@ for (const lesson of [
   },
   {
     route: "multi-value-registers", scenario: "mv-register-concurrent-writes-observed-resolution",
-    deviation: ["Write red at B", "Write blue at B"],
+    deviation: ["Write Trail open at B", "Write Trail closed at B"],
   },
 ]) {
   test(`${lesson.route}: a deviation requires reset before reference steps resume`, async ({ page }) => {
@@ -96,16 +96,16 @@ for (const lesson of [
   });
 }
 
-test("a register write made before observing blue preserves that concurrent sibling", async ({ page }) => {
+test("a register write made before observing Trail closed preserves that concurrent sibling", async ({ page }) => {
   await page.goto("/atlas/multi-value-registers/");
   const lab = page.getByTestId("causal-lab");
-  for (const name of ["Write red at A", "Write blue at B", "Write green at A",
+  for (const name of ["Write Trail open at A", "Write Trail closed at B", "Write Inspect bridge at A",
     "Deliver m3 from A to B", "Deliver m2 from B to A", "Deliver m1 from A to B"]) {
     await lab.getByRole("button", { name, exact: true }).click();
   }
   for (const id of ["A", "B"]) {
     const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
-    await detail(replica, "Register siblings", "green [A:2, B:0]; blue [A:0, B:1]");
+    await detail(replica, "Register siblings", "Inspect bridge [A:2, B:0]; Trail closed [A:0, B:1]");
   }
   await expect(lab.getByRole("region", { name: "Observation complete" })).toHaveCount(0);
   await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: yes");
@@ -227,7 +227,7 @@ for (const lesson of lessons) {
         }
         if (lesson.id === "multi-value-registers" && index === 3) {
           for (const id of ["A", "B"]) {
-            await detail(replica(id), "Register siblings", "red [A:1, B:0]; blue [A:0, B:1]");
+            await detail(replica(id), "Register siblings", "Trail open [A:1, B:0]; Trail closed [A:0, B:1]");
             await detail(replica(id), "Causal context", "A:1, B:1");
           }
           await expect(lab.getByRole("region", { name: "Observation complete" })).toHaveCount(0);
@@ -268,7 +268,7 @@ for (const lesson of lessons) {
         for (const id of ["A", "B"]) await detail(replica(id), "Clock", "A:0, B:0");
       } else if (lesson.id === "multi-value-registers") {
         for (const id of ["A", "B"]) {
-          await detail(replica(id), "Register siblings", "green [A:2, B:1]");
+          await detail(replica(id), "Register siblings", "Inspect bridge [A:2, B:1]");
           await detail(replica(id), "Causal context", "A:2, B:1");
         }
       } else {

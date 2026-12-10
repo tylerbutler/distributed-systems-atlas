@@ -3,7 +3,7 @@ title: Multi-value registers
 summary: Retain concurrent writes, then replace only the versions a later writer has observed.
 territory: structures
 status: published
-complexity: intermediate
+complexity: advanced
 requires: [vector-clocks, dots-and-causal-context]
 structureLessons: [multi-value-register]
 introduces: [multi-value register, sibling]
@@ -29,29 +29,37 @@ import VectorComparison from "../../components/VectorComparison.astro";
 
 <div class="sheet-opening">
 
-## Alice and Bob choose a marker color
+## Alice and Bob report conflicting trail status
 
-Alice (A) and Bob (B) each keep a replica of a shared register. Alice writes
-`red`. Before receiving that write, Bob writes `blue`. Both writes are valid local actions, and neither writer has observed
-the other version. After delivery of both messages, which color should the register
-return?
+In distributed-systems papers, each hiker carrying a local state copy is a
+*replica*. Alice (A) and Bob (B) each keep a replica of Eagle Creek's trail
+status. Alice writes `Trail open`. Before receiving that message, Bob writes
+`Trail closed`. Both writes are valid local actions, and neither writer has
+observed the other version. After delivery of both messages, which status
+should the register return?
 
-A last-writer rule could select one, but that would require a conflict policy
-that this application has not supplied. A **multi-value register** retains
-both concurrent writes. Its result can contain more than one value even
-though each write assigns one value.
+A last-writer rule could select one, but that would discard a conflicting
+field report without anyone checking the bridge. A **multi-value register**
+retains both concurrent writes. Its result can contain more than one value
+even though each write assigns one value.
 
-Later, Alice reads both colors and writes `green`. That new write
-can replace both observed versions. Its authority comes from the causal
-history of the write, not from the name `green`, its position in a list, or
-the time on a hiker's watch.
+In the three-hiker MvRegister lesson, Carol resolves the conflict after
+receiving both reports. This lab isolates Alice (A) and Bob (B) so you can
+step through individual deliveries and inspect the causal metadata directly:
+Alice reads both reports, checks the bridge, and writes `Inspect bridge`.
+That new write replaces both observed versions. Its authority comes from the
+causal history of the write, not from the text `Inspect bridge`, its position
+in a list, or the time on a hiker's watch.
 
 ## Keep a version beside each value
 
 Call each surviving version a <dfn><a href="/glossary/#sibling">sibling</a></dfn>.
-In this experiment, red starts with version `[A:1, B:0]`, while blue starts
-with `[A:0, B:1]`. Each version records a write that lacks the other writer's
-progress.
+Every write allocates a unique write tag—a <a href="/glossary/#dot">dot</a>
+`(writer, counter)`, such as `A:1` or `B:1`—and pairs it with an authored
+version vector recording what the writer had observed. In this experiment,
+`Trail open` starts with dot `A:1` and version `[A:1, B:0]`, while
+`Trail closed` starts with dot `B:1` and version `[A:0, B:1]`. Each version
+records a write that lacks the other writer's progress.
 
 <TermCallout
   term="sibling"
@@ -61,20 +69,22 @@ progress.
 
 <VectorComparison left={{ A: 1, B: 0 }} right={{ A: 0, B: 1 }} />
 
-The table compares the hikers' initial records. After merging, a hiker can
-hold both siblings and a combined context `[A:1, B:1]`. That context describes
-what the hiker knows. It must not replace the individual versions shown
-beside red and blue: neither original write observed both events.
+The table compares the two replicas' initial versions. After merging, a
+replica can hold both siblings and a combined causal context `[A:1, B:1]`.
+That context describes what the replica knows. It must not replace the
+individual authored versions shown beside `Trail open` and `Trail closed`:
+neither original write observed both events.
 
 A later local write increments the writer's component in the combined
-context. At A, green therefore receives `[A:2, B:1]`. This version is after
-both red and blue. A can discard those siblings while retaining enough
-context to reject them if the network delivers an old message again.
+context. At A, `Inspect bridge` therefore receives dot `A:2` and version
+`[A:2, B:1]`. This version is after both `Trail open` and `Trail closed`. A
+can discard those siblings while retaining enough context to reject them if
+the network delivers an old message again.
 
 The lab uses unique write tags inside the register and displays the authored
 version of each sibling. Two writes with equal value text still have distinct
-identities. Comparing strings alone cannot establish that two replicas have
-the same register metadata.
+dots. Comparing strings alone cannot establish that two replicas have the
+same register metadata.
 
 ## Stop at the two-sibling step
 
@@ -82,19 +92,19 @@ Reset the lab, then use the numbered reference controls. There is no need to
 create a partition: withholding delivery is enough to keep the first writes
 concurrent.
 
-1. **Reference step 1: write** writes red at A and queues `m1`.
-2. **Reference step 2: write** writes blue at B and queues `m2`.
-3. **Reference step 3: deliver** delivers red to B.
-4. **Reference step 4: deliver** delivers blue to A. Stop and inspect both
-   **Register siblings** fields before writing again.
-5. **Reference step 5: write** writes green at A after A has observed both
-   siblings.
-6. **Reference step 6: deliver** delivers green to B.
+1. **Reference step 1: write** writes `Trail open` at A (`A:1`) and queues `m1`.
+2. **Reference step 2: write** writes `Trail closed` at B (`B:1`) and queues `m2`.
+3. **Reference step 3: deliver** delivers `Trail open` to B.
+4. **Reference step 4: deliver** delivers `Trail closed` to A. Stop and
+   inspect both **Register siblings** fields before writing again.
+5. **Reference step 5: write** writes `Inspect bridge` at A (`A:2`) after A
+   has observed both siblings.
+6. **Reference step 6: deliver** delivers `Inspect bridge` to B.
 
-The ordinary **Write red at A**, **Write blue at B**, and **Write green at A**
-buttons perform those same writes. The numbered controls keep the article's
-sequence explicit. Message controls also let you duplicate or delay a delta
-when exploring a different run.
+The ordinary **Write Trail open at A**, **Write Trail closed at B**, and
+**Write Inspect bridge at A** buttons perform those same writes. The numbered
+controls keep the article's sequence explicit. Message controls also let you
+duplicate or delay a delta when exploring a different run.
 
 Without JavaScript, the lab starts with two empty registers. The article's
 version records and step table remain available. Use **Back** and
@@ -109,63 +119,69 @@ frame does not undo a write in the latest state.
 
 ## Agreement can contain a conflict
 
-After the first write, A holds red and B remains empty. After the second,
-B holds blue but still knows nothing about red. The clicks have a browser
-order; the writes have no causal path between them.
+After the first write, A holds `Trail open` and B remains empty. After the
+second, B holds `Trail closed` but still knows nothing about `Trail open`.
+The clicks have a browser order; the writes have no causal path between them.
 
-Delivering red gives B two siblings. It also raises B's context to
-`[A:1, B:1]`. A still has only red until delivery of the blue message. At step
-4, both replicas retain the same siblings and context, and the queue is empty.
-They have converged even though the register still presents an application
-conflict.
+Delivering `Trail open` gives B two siblings. It also raises B's context to
+`[A:1, B:1]`. A still has only `Trail open` until delivery of the
+`Trail closed` message. At step 4, both replicas retain the same siblings
+and context, and the queue is empty. They have converged even though the
+register still presents an application conflict.
 
 <figure aria-label="Register siblings at each step">
   <table>
     <thead><tr><th scope="col">Step</th><th scope="col">At A</th><th scope="col">At B</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Two writes, no delivery</th><td>red</td><td>blue</td></tr>
-      <tr><th scope="row">Both first deltas delivered</th><td>red and blue</td><td>red and blue</td></tr>
-      <tr><th scope="row">A writes green</th><td>green</td><td>red and blue</td></tr>
-      <tr><th scope="row">Green delivered</th><td>green</td><td>green</td></tr>
+      <tr><th scope="row">Two writes, no delivery</th><td>Trail open</td><td>Trail closed</td></tr>
+      <tr><th scope="row">Both first deltas delivered</th><td>Trail open and Trail closed</td><td>Trail open and Trail closed</td></tr>
+      <tr><th scope="row">A writes Inspect bridge</th><td>Inspect bridge</td><td>Trail open and Trail closed</td></tr>
+      <tr><th scope="row">Inspect bridge delivered</th><td>Inspect bridge</td><td>Inspect bridge</td></tr>
     </tbody>
   </table>
-  <figcaption>At the two-sibling step, red retains [A:1, B:0] and blue
-  retains [A:0, B:1]. The final green version is [A:2, B:1].</figcaption>
+  <figcaption>At the two-sibling step, Trail open retains [A:1, B:0] and Trail
+  closed retains [A:0, B:1]. The final Inspect bridge version is [A:2, B:1].</figcaption>
 </figure>
 
-Writing green changes A first. B continues to show two siblings until step
-6. The merge then recognizes that green's context covers the old write tags
-and that green no longer retains those old entries. Both replicas end with
-one sibling, green, and context `[A:2, B:1]`.
+Writing `Inspect bridge` changes A first. B continues to show two siblings
+until step 6. The merge then recognizes that `Inspect bridge`'s context
+covers the old write tags (`A:1` and `B:1`) and that the incoming state no
+longer retains those old entries. Both replicas end with one sibling,
+`Inspect bridge`, and context `[A:2, B:1]`.
 
-Resolution requires observation. For a second run, reset, write red at A and
-blue at B, then write green at A before delivering blue. Green has version
-`[A:2, B:0]`. It supersedes red but cannot supersede the unobserved blue
-write. After delivery of the queued deltas, blue and green remain concurrent.
+Resolution requires observation. For a second run, reset, write `Trail open`
+at A and `Trail closed` at B, then write `Inspect bridge` at A before
+delivering `Trail closed`. `Inspect bridge` has version `[A:2, B:0]`. It
+supersedes `Trail open` (`A:1`) but cannot supersede the unobserved
+`Trail closed` write (`B:1`). After delivery of the queued deltas,
+`Inspect bridge` and `Trail closed` remain concurrent.
 
-No algorithm can infer that a hiker intended to dismiss an unseen write.
+No algorithm can infer that a replica intended to dismiss an unseen write.
 The register supplies causal replacement semantics; the application decides
-what value to write after reading the siblings. The canonical run's green is
-an explicit choice, not an automatic mixture of red and blue.
+what value to write after reading the siblings. The canonical run's
+`Inspect bridge` is an explicit choice, not an automatic merge of
+`Trail open` and `Trail closed`.
 
 <section class="sheet-break" aria-labelledby="break-it-keep-only-the-last-arrival">
 
 ## Break it: keep only the last arrival
 
 Replace the merge with "assign the incoming value." In the canonical
-exchange, B receives red after writing blue, so B finishes with red. A
-receives blue after writing red, so A finishes with blue. All messages have
-been delivered, but the replicas disagree.
+exchange, B receives `Trail open` after writing `Trail closed`, so B finishes
+with `Trail open`. A receives `Trail closed` after writing `Trail open`, so A
+finishes with `Trail closed`. All messages have been delivered, but the
+replicas disagree.
 
 Sorting by a scalar timestamp could make that policy deterministic, yet it
 would still discard one concurrent write. That is a different register
 contract. This sheet promises to retain the conflict until a write observes
 the versions it replaces.
 
-The useful check is the intermediate step, not just the final green.
-A broken implementation could lose blue early and still display green at
-the end. Require both authored sibling versions at both replicas after
-step 4, then require exactly green after step 6.
+The useful check is the intermediate step, not just the final
+`Inspect bridge`. A broken implementation could lose `Trail closed` early and
+still display `Inspect bridge` at the end. Require both authored sibling
+versions at both replicas after step 4, then require exactly `Inspect bridge`
+after step 6.
 
 </section>
 
@@ -211,8 +227,8 @@ history;
 Watershed decides writes and merges.
 
 The following pseudocode describes the tag-and-context rule used by the
-pinned register. `entries` maps write tags to values. `context` is a version
-vector; a tag `(writer, n)` is covered when `context[writer] >= n`.
+pinned register. `entries` maps write tags (dots) to values. `context` is a
+version vector; a tag `(writer, n)` is covered when `context[writer] >= n`.
 All merge tests use the two input states before taking their component maxima.
 
 ```text

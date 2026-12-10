@@ -7,7 +7,7 @@ const labs = [
   { route: "partial-order", edit: "Local event at A", queue: "Send from A to B" },
   { route: "lamport-clocks", edit: "Local event at A", queue: "Send from A to B" },
   { route: "vector-clocks", edit: "Local event at A", queue: "Send from A to B" },
-  { route: "multi-value-registers", edit: "Write red at A", queue: "Write red at A" },
+  { route: "multi-value-registers", edit: "Write Trail open at A", queue: "Write Trail open at A" },
   { route: "observed-remove-sets", edit: "Add camera at A", queue: "Add camera at A" },
 ] as const;
 

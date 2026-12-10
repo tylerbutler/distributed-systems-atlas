@@ -296,7 +296,7 @@ const structureScenarios: LabScenario[] = [acceptanceFixtures[5], acceptanceFixt
   const register = kind === "mv-register";
   return {
     id: fixture.id, kind, replicas: ["A", "B"], initialValues: [], actions,
-    complexity: register ? "intermediate" : "advanced",
+    complexity: register ? "advanced" : "expert",
     presentation: {
       title: register ? "Multi-value register lab" : "Observed-remove set lab",
       instructions: "Follow the reference steps to reproduce the article. Reset before a new run. Delivery controls determine which queued delta is delivered.",
@@ -316,7 +316,7 @@ const structureScenarios: LabScenario[] = [acceptanceFixtures[5], acceptanceFixt
         const controls: PresentedControl[] = [];
         for (const replica of frame.replicas) {
           if (register) {
-            for (const value of ["red", "blue", "green"]) controls.push({
+            for (const value of ["Trail open", "Trail closed", "Inspect bridge"]) controls.push({
               kind: "action", label: `Write ${value} at ${replica.id}`,
               action: { type: "write", replica: replica.id, value }, reason: "",
             });
@@ -339,11 +339,11 @@ const structureScenarios: LabScenario[] = [acceptanceFixtures[5], acceptanceFixt
         if (!referenceRun || !frame.invariants.converged) return null;
         if (register && frame.replicas.every((replica) =>
           replica.observation === "mv-register" && replica.siblings.length === 1
-          && replica.siblings[0].value === "green"
+          && replica.siblings[0].value === "Inspect bridge"
           && replica.siblings[0].version.A === 2 && replica.siblings[0].version.B === 1)) {
           return {
             heading: "An observed write replaces both siblings",
-            explanation: "Red and blue coexisted before A wrote green with context A:2, B:1. Both replicas now retain only green.",
+            explanation: "Trail open and Trail closed coexisted before A wrote Inspect bridge with context A:2, B:1. Both replicas now retain only Inspect bridge.",
           };
         }
         if (!register && frame.replicas.every((replica) =>

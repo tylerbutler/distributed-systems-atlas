@@ -86,6 +86,12 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
           <div class="register-values" data-register-values={replica.id}>
             <em>{kind === "register-map" ? "No lines" : "No status"}</em>
           </div>
+          {kind === "mv-register" && (
+            <p class="mv-context" aria-label={`${registerUserName(replica.id)}'s causal context`}>
+              <span>Causal context</span>
+              <strong data-causal-context={replica.id}>None</strong>
+            </p>
+          )}
           <p class="paper-note">
             <span>Field note</span>
             <strong>{raceNote(replica.id).body}</strong>
@@ -150,9 +156,11 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
 
     <div class="register-controls">
       <button type="button" data-action="race" disabled>{raceLabel}</button>
-      {kind === "register-map" && (
+      {(kind === "mv-register" || kind === "register-map") && (
         <button type="button" data-action="follow-up" disabled>
-          Submit Carol's caught-up write
+          {kind === "mv-register"
+            ? "Resolve as Carol: Inspect bridge"
+            : "Submit Carol's caught-up write"}
         </button>
       )}
       <button type="button" data-action="reset" disabled>Reset</button>
@@ -309,7 +317,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
     font-size: 0.8rem;
   }
 
-  .register-values span {
+  .register-values :global(span) {
     padding: 0.35rem 0.55rem;
     border-left: var(--rule-signal) solid var(--signal);
     color: var(--clear);
@@ -317,9 +325,36 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
     font: 700 0.78rem/1.3 var(--font-data);
   }
 
-  .register-values em {
+  .register-values :global(sup) {
+    margin-left: 0.25rem;
+    color: var(--signal);
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 0;
+  }
+
+  .register-values :global(em) {
     color: color-mix(in oklch, var(--clear) 58%, transparent);
     font-size: 0.875rem;
+  }
+
+  .mv-context {
+    display: grid;
+    margin: 0 0 var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border: var(--rule-width) solid color-mix(in oklch, var(--clear) 22%, transparent);
+    gap: var(--space-1);
+    font-family: var(--font-ui);
+  }
+
+  .mv-context span {
+    color: color-mix(in oklch, var(--clear) 68%, transparent);
+    font-size: 0.7rem;
+  }
+
+  .mv-context strong {
+    color: var(--signal);
+    font: 700 0.75rem/1.35 var(--font-data);
   }
 
   .register-instrument button {
