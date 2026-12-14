@@ -444,7 +444,7 @@ export const remainingFamilies: Record<RemainingFamily, {
   sequences: {
     name: "Sequences",
     tagline: "Keep lists and text in order while several people edit them.",
-    intro: "The hikers now edit things in order: the stops on their inspection route and the text of their reports. Positions shift: if Bob inserts a stop first, \"position 2\" in Alice's edit no longer means the same place. SequenceCrdt gives each item its own ID, so an insert names its neighbors instead of a position. TextCrdt does the same for each character of a note. RichTextOt brings back the ranger station: it numbers each edit, and each hiker's client rewrites incoming edits so text and formatting both survive.",
+    intro: "The hikers now edit things in order: the stops on their inspection route and the text of their reports. Positions shift: if Bob inserts a stop first, \"position 2\" in Alice's edit no longer means the same place. SequenceCrdt gives each item its own ID, so an insert names its neighbors instead of a position. TextCrdt does the same for each character of a note; neither merge depends on the ranger station. RichTextOt does: the station numbers each edit, and each hiker's client rewrites incoming edits so text and formatting both survive.",
   },
   coordination: {
     name: "Coordination",

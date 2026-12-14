@@ -12,7 +12,7 @@ const models = [
     body: [
       "A CRDT gives each copy enough information to combine work safely. Changes can arrive late, out of order, or more than once and still produce the same result.",
       "Each CRDT has its own combine rule. Counters keep the highest known counts, sets keep addition and removal evidence, registers compare times or keep competing answers, and sequences give each item a stable identity.",
-      "In the lessons, the hikers exchange notes without a ranger station.",
+      "The merge never needs the ranger station. Most CRDT lessons leave it out; the TextCrdt demo sends edits through it only so each author can confirm a pending edit.",
     ],
     tradeoff: "It tolerates unreliable delivery, but may keep extra history to make that safe.",
     members: [

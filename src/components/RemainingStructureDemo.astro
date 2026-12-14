@@ -125,7 +125,7 @@ const hasSequencer = isTextCrdt || isCoordination;
                 <h3>{hasSequencer ? "Sequencer" : "Trail relay"}</h3>
                 <p>
                   {isTextCrdt
-                    ? "Assigns one shared order to character operations"
+                    ? "Confirms each edit; the merge does not depend on this order"
                     : isCoordination
                       ? "Numbers accepted operations before replicas apply them"
                       : "Insertion notes travel to all three hikers"}

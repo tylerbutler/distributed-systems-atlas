@@ -6,7 +6,7 @@ each task when its commit lands on `main`.
 
 ## 1. Contradictions
 
-- [ ] 1.1 TextCrdt sequencer role: align the Sequences table, the models
+- [x] 1.1 TextCrdt sequencer role: align the Sequences table, the models
       page, and the lesson's quick facts.
 - [ ] 1.2 Dot allocation: make the dot definition fit all three allocation
       schemes; call the Dots sheet a sheet, not a lesson.
