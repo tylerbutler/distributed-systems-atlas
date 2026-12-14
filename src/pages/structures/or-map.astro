@@ -68,8 +68,10 @@ import "../../styles/set-lesson.css";
       <p>
         When the hikers exchange notes, they keep the Eagle Creek line
         because Alice had not seen Bob's update when she crossed it out.
-        Bob's tally includes the original 5 crates and the 3 he added, so
-        all three notebooks show 8. If Alice had seen Bob's update before
+        Her crossing-out decides whether the line is listed; it does not
+        subtract the 5 crates she saw from the tally. The line survives
+        with its whole tally, the original 5 crates and Bob's 3, so all
+        three notebooks show 8. If Alice had seen Bob's update before
         crossing out the line, she could have removed that entry too.
       </p>
     </section>
@@ -91,20 +93,19 @@ import "../../styles/set-lesson.css";
         <p>
           In the OR-set, each addition carried a dot. Here each change to a
           line carries one. Alice's crossing-out removes the dots she has
-          seen. Bob's delivery added a new dot, so the line survives.
+          seen. Bob's delivery added a new dot, so the line survives. The
+          dots decide whether the line is listed; the counter underneath
+          still holds all 8 crates.
         </p>
       </aside>
       <p>
-        The crate count is one choice. Watershed's OR-map can hold other
-        values under each name, and each keeps its own merge rule: a{" "}
-        <a href="/structures/lww-register/">last-writer-wins register</a>
-        {" "}(<code>RegisterMode</code>), a{" "}
-        <a href="/structures/multi-value-register/">multi-value register</a>
-        {" "}(<code>MvRegisterMode</code>), or a{" "}
-        <a href="/structures/observed-remove-set/">set of names</a>
-        {" "}(<code>OrSetMode</code>). Removing a name always uses observed
-        removal. This demo uses only the crate-count mode,{" "}
-        <code>TallyMode</code>.
+        The crate count is one choice. An OR-map can hold other values
+        under each name, and each keeps its own merge rule: a{" "}
+        <a href="/structures/lww-register/">last-writer-wins register</a>,
+        a <a href="/structures/multi-value-register/">multi-value register</a>,
+        or a <a href="/structures/observed-remove-set/">set of names</a>.
+        Removing a name always uses observed removal. This demo uses only
+        the crate count.
       </p>
     </section>
     <section aria-labelledby="limit-title">
@@ -129,8 +130,10 @@ import "../../styles/set-lesson.css";
       </p>
       <p>
         <strong>Implementation:</strong> The demo calls the Watershed kernel's
-        tally mode through the site's Gleam toolkit. The trail relay carries
-        notes without ordering them.
+        <code>TallyMode</code> through the site's Gleam toolkit. The kernel
+        also offers <code>RegisterMode</code>, <code>MvRegisterMode</code>,
+        and <code>OrSetMode</code>. The trail relay carries notes without
+        ordering them.
       </p>
     </section>
 </StructureLessonLayout>

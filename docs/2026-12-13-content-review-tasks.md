@@ -12,7 +12,7 @@ each task when its commit lands on `main`.
       schemes; call the Dots sheet a sheet, not a lesson.
 - [x] 1.3 SequenceCrdt positions: use one index base in prose, lab, and
       move comparison.
-- [ ] 1.4 OR-map: say that removal decides listing, not the tally (why 8,
+- [x] 1.4 OR-map: say that removal decides listing, not the tally (why 8,
       not 3).
 - [ ] 1.5 SharedDirectory: state when a create joins an existing folder and
       when it makes a new identity.

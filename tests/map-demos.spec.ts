@@ -276,8 +276,9 @@ test("OR-map shows each hiker's notebook before and after the removal", async ({
   try {
     const page = await context.newPage();
     await page.goto("/structures/or-map/");
-    await expect(page.getByRole("region", { name: "Cross out only what you have seen" }))
-      .toContainText("Alice had not seen Bob's update");
+    const crossOut = page.getByRole("region", { name: "Cross out only what you have seen" });
+    await expect(crossOut).toContainText("Alice had not seen Bob's update");
+    await expect(crossOut).toContainText("does not subtract the 5 crates she saw");
     const notebooks = page.getByRole("table", { name: "OR-map notebooks at three steps" });
     await expect(notebooks.locator("thead th")).toHaveText([
       "Hiker", "Before either note", "Notes not yet shared", "After sharing",
@@ -303,9 +304,9 @@ test("OR-map shows each hiker's notebook before and after the removal", async ({
       "Eagle Creek · 8 crates",
     ]);
     const modes = page.getByRole("region", { name: "A merge rule inside each line" });
-    await expect(modes.locator("code")).toHaveText([
-      "RegisterMode", "MvRegisterMode", "OrSetMode", "TallyMode",
-    ]);
+    await expect(modes.locator("code")).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Sources and implementation" }).locator("code"))
+      .toHaveText(["TallyMode", "RegisterMode", "MvRegisterMode", "OrSetMode"]);
     for (const href of ["/structures/lww-register/", "/structures/multi-value-register/", "/structures/observed-remove-set/"]) {
       await expect(modes.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
