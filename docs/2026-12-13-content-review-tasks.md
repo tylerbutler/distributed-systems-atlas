@@ -10,7 +10,7 @@ each task when its commit lands on `main`.
       page, and the lesson's quick facts.
 - [x] 1.2 Dot allocation: make the dot definition fit all three allocation
       schemes; call the Dots sheet a sheet, not a lesson.
-- [ ] 1.3 SequenceCrdt positions: use one index base in prose, lab, and
+- [x] 1.3 SequenceCrdt positions: use one index base in prose, lab, and
       move comparison.
 - [ ] 1.4 OR-map: say that removal decides listing, not the tally (why 8,
       not 3).

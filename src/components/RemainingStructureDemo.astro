@@ -106,7 +106,7 @@ const hasSequencer = isTextCrdt || isCoordination;
                   <select data-insert-position disabled>
                     <option value="0">At start</option>
                     {structure.initial.slice(1).map((stop, position) => (
-                      <option value={position + 1} data-before={stop} selected={position === 0}>Before {stop} (position {position + 2})</option>
+                      <option value={position + 1} data-before={stop} selected={position === 0}>Before {stop} (position {position + 1})</option>
                     ))}
                     <option value={structure.initial.length}>At end</option>
                   </select>
@@ -678,7 +678,7 @@ const hasSequencer = isTextCrdt || isCoordination;
       const selectedStop = selectedOption?.dataset.before;
       const atEnd = selectedOption?.textContent === "At end";
       const options = values.map((value, index) => {
-        const option = new Option(index === 0 ? "At start" : `Before ${value} (position ${index + 1})`, String(index));
+        const option = new Option(index === 0 ? "At start" : `Before ${value} (position ${index})`, String(index));
         if (index > 0) option.dataset.before = value;
         return option;
       });

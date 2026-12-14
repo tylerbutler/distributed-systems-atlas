@@ -14,7 +14,7 @@ async function stageAndDeliver(demo: Locator, reverse = false) {
   await expect(demo).toHaveAttribute("data-stage", "delivered");
 }
 
-test("native move/field composition retains target in both orders; stale-index toy does not", async ({ page }) => {
+test("native move/field composition retains target in both orders; stale-position toy does not", async ({ page }) => {
   await page.goto("/structures/sequence-crdt/");
   const demo = page.getByTestId("sequence-move-comparison");
   await expect(demo).toHaveAttribute("data-ready", "true");
@@ -29,7 +29,7 @@ test("native move/field composition retains target in both orders; stale-index t
       const client = native.locator(`[data-client="${id}"]`);
       await expect(client.locator("[data-record-id] code")).toHaveText(["0: weir", "1: bridge", "2: north-gate"]);
       await expect(client.locator("[data-value]")).toHaveText(["blocked", "open", "open"]);
-      await expect(client.locator("[data-target]")).toContainText("current index: 0");
+      await expect(client.locator("[data-target]")).toContainText("current position: 0");
     }
     const toy = demo.locator('[data-path="toy"]');
     await expect(toy.locator('[data-client="A"] [data-target]')).toHaveAttribute("data-target-id", "bridge");

@@ -557,9 +557,9 @@ test("SequenceCrdt shows each local route and the insertion notes in transit", a
   const bob = demo.locator('[data-client="B"] [data-sequence-insert]');
   const carol = demo.locator('[data-client="C"] [data-sequence-insert]');
   await alice.getByLabel("Trail stop name").selectOption("Falls");
-  await alice.getByLabel("Position").selectOption({ label: "Before Weir (position 2)" });
+  await alice.getByLabel("Position").selectOption({ label: "Before Weir (position 1)" });
   await alice.getByRole("button", { name: "Insert trail stop" }).click();
-  await expect(alice.getByLabel("Position").locator("option:checked")).toHaveText("Before Weir (position 3)");
+  await expect(alice.getByLabel("Position").locator("option:checked")).toHaveText("Before Weir (position 2)");
   await expect(demo.locator('[data-client="A"] [data-local-record] sup')).toHaveCount(0);
   await expect(demo.locator("[data-local-record]")).toHaveText([
     "Bridge · Falls · Weir · North gate",

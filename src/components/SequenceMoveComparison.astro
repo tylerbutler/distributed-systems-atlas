@@ -11,13 +11,13 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
     <h2 id="sequence-move-title">Moving a stop changes its position, not its ID</h2>
     <p>
       Both paths start with the same three trail stops, all marked open.
-      Alice moves Weir from index 1 to index 0. From the original view, Bob
+      Alice moves Weir from position 1 to position 0. From the original view, Bob
       marks Weir blocked. Carol has received neither change.
     </p>
     <p class="authored">
       <strong>Shared inputs</strong>
       <code>Alice: move(1, 0)</code>
-      <code>Bob: index 1 = weir; status = blocked</code>
+      <code>Bob: position 1 = weir; status = blocked</code>
     </p>
     <div class="controls">
       <label>Carol's delivery order
@@ -33,20 +33,20 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
     <section class="path" data-path="toy" aria-labelledby="sequence-toy-title">
       <h3 id="sequence-toy-title">Without IDs: edit by position</h3>
       <p>
-        This path applies <code>status[1] = blocked</code> to the stop at index
+        This path applies <code>status[1] = blocked</code> to the stop at position
         1 when the edit arrives. After the move, that stop is Bridge, not Weir.
-        This path intentionally uses no merge kernel.
+        This path is a deliberately broken toy, not a real structure.
       </p>
       <div class="clients">
         {clients.map((client) => (
-          <section data-client={client.id} aria-label={`${client.name}'s numeric-index toy`}>
+          <section data-client={client.id} aria-label={`${client.name}'s numeric-position toy`}>
             <header><StationMark station={client.id as "A" | "B" | "C"} /><h4>{client.name}</h4></header>
             <ol start="0" data-records>
               {moveInitialRecords.map((record, index) => (
                 <li data-record-id={record.id} data-index={index}><code>{index}: {record.id}</code><span data-value>{record.value}</span></li>
               ))}
             </ol>
-            <p class="target" data-target data-target-id="weir">Intended field target: weir at index 1</p>
+            <p class="target" data-target data-target-id="weir">Intended field target: weir at position 1</p>
           </section>
         ))}
       </div>
@@ -55,9 +55,9 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
       <h3 id="sequence-native-title">With IDs: SequenceCrdt plus an LWWMap</h3>
       <p>
         The SequenceCrdt stores each stop's ID. An LWWMap stores each stop's
-        status under that ID. Bob sends <code>p2p_set("weir", "blocked")</code>,
-        not an edit at index 1. The move changes order; the map keeps the
-        intended stop.
+        status under that ID. Bob's edit names the ID <code>weir</code>, not
+        position 1. The move changes the order; the map keeps the intended
+        stop.
       </p>
       <div class="clients">
         {clients.map((client) => (
@@ -68,7 +68,7 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
                 <li data-record-id={record.id} data-index={index}><code>{index}: {record.id}</code><span data-value>{record.value}</span></li>
               ))}
             </ol>
-            <p class="target" data-target data-target-id="weir">Map key: weir; current index: 1</p>
+            <p class="target" data-target data-target-id="weir">Map key: weir; current position: 1</p>
           </section>
         ))}
       </div>
@@ -157,7 +157,7 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
           const target = root.querySelector<HTMLElement>("[data-target]")!;
           target.dataset.targetId = blocked?.id ?? "weir";
           target.textContent = path === "native"
-            ? `Map key: weir; current index: ${client.records.findIndex((record) => record.id === "weir")}`
+            ? `Map key: weir; current position: ${client.records.findIndex((record) => record.id === "weir")}`
             : `Intended: weir; ${blocked ? `actual blocked record: ${blocked.id}` : "no field edit received"}`;
         }
       }
@@ -169,7 +169,7 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
         ? "Ready: all three copies share the same IDs, order, and open status."
         : view.phase === "staged"
           ? "Staged: Alice sees Weir first; Bob sees Weir blocked; Carol has received neither change."
-          : "Delivered: the native copies agree on Weir first and blocked. Alice's stale-index toy blocks Bridge instead.";
+          : "Delivered: the native copies agree on Weir first and blocked. Alice's stale-position toy blocks Bridge instead.";
       const evidence = view.evidence.map((line) => {
         const pre = document.createElement("pre");
         pre.textContent = line;
