@@ -142,11 +142,11 @@ const notebookCheckpoints: Array<{
       <p>
         Alice's original report gave the old camera a{" "}
         <dfn><a href="/glossary/#dot">dot</a></dfn>: <code>A:1</code>. A dot
-        combines the writer's replica ID with a local counter.
+        pairs the writer's replica ID with a counter value that the writer never reuses.
       </p>
       <TermCallout
         term="dot"
-        definition="A unique event identifier made from a replica ID and a local counter."
+        definition="A unique event identifier: a replica ID paired with a counter value that replica never reuses."
       />
       <p>
         Before the hikers lose contact, both Bob and Carol receive Alice's

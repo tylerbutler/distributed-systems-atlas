@@ -11,7 +11,7 @@ related: [dots-and-causal-context, multi-value-registers]
 scenarios: [or-set-concurrent-add-remove-stale-replay]
 terms:
   - term: dot
-    definition: A unique event identifier made from a replica ID and a local counter.
+    definition: "A unique event identifier: a replica ID paired with a counter value that replica never reuses."
   - term: observed-remove set
     definition: A replicated set whose remove operation targets only addition dots observed by the removing replica.
   - term: tombstone
@@ -65,7 +65,7 @@ matches.
 
 <TermCallout
   term="dot"
-  definition="A unique event identifier made from a replica ID and a local counter."
+  definition="A unique event identifier: a replica ID paired with a counter value that replica never reuses."
   inlineOnly
 />
 
@@ -106,7 +106,7 @@ conceal different answers to the second question.
   inlineOnly
 />
 
-Unlike the Dots lesson's full causal-state snapshots, this lab sends sparse
+Unlike the Dots sheet's full causal-state snapshots, this lab sends sparse
 deltas. An add delta contains its new dot, while a remove delta contains
 the observed dots it removes. The displayed **Causal context** is a
 per-writer maximum over live and removed dots. It is not a gap-free vector

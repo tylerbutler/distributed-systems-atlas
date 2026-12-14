@@ -14,7 +14,7 @@ scenarios:
   - dots-concurrent-add-remove
 terms:
   - term: dot
-    definition: A unique event identifier made from a replica ID and a local counter.
+    definition: "A unique event identifier: a replica ID paired with a counter value that replica never reuses."
   - term: causal context
     definition: A compact record of the dots a replica has observed.
 references:
@@ -63,7 +63,7 @@ other because their replica IDs differ.
 
 <TermCallout
   term="dot"
-  definition="A unique event identifier made from a replica ID and a local counter."
+  definition="A unique event identifier: a replica ID paired with a counter value that replica never reuses."
   inlineOnly
 />
 
@@ -74,6 +74,12 @@ allocator, and that allocator must not reuse a counter. Restarting A with its
 old ID and a counter reset to zero could assign `A:1` to a second addition.
 After that collision, a peer could mistake a new add for an old, removed one.
 Persistence or a fresh replica identity is part of making the name unique.
+
+Implementations advance the counter differently. This sheet's model keeps a
+separate counter for each replica, so Bob's first addition is `B:1`. The
+Watershed kernels in the structure lessons take one more than the highest
+counter seen from any replica, so the same addition there is `B:2`. Both
+schemes keep each dot unique, which is all the merge needs.
 
 Within one allocator, the counter records allocation order: A created `A:1`
 before `A:2`. Across allocators, the numbers provide no such information.

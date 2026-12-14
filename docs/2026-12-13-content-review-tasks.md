@@ -8,7 +8,7 @@ each task when its commit lands on `main`.
 
 - [x] 1.1 TextCrdt sequencer role: align the Sequences table, the models
       page, and the lesson's quick facts.
-- [ ] 1.2 Dot allocation: make the dot definition fit all three allocation
+- [x] 1.2 Dot allocation: make the dot definition fit all three allocation
       schemes; call the Dots sheet a sheet, not a lesson.
 - [ ] 1.3 SequenceCrdt positions: use one index base in prose, lab, and
       move comparison.
