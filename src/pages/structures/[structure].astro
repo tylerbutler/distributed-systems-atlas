@@ -763,8 +763,8 @@ const operationNames = structure.operations.length === 1
             <p>
               This single-operation-in-flight rule avoids the
               <dfn><a href="/glossary/#dopt-problem"> dOPT problem</a></dfn>.
-              The server remains a general sequencer; the JsonOt kernel owns
-              the document-specific transformation rules.
+              The sequencer only numbers operations; each copy applies the
+              JsonOt transformation rules itself.
             </p>
             <TermCallout
               term="dOPT problem"

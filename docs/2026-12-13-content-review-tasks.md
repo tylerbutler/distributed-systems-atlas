@@ -47,7 +47,7 @@ each task when its commit lands on `main`.
 
 - [x] 4.1 Quick facts: rename the "Merge rule" row for DDS and OT lessons.
 - [x] 4.2 Labs: use one label for the rule panel per model.
-- [ ] 4.3 Terminology: "sequencer" or "ranger station", not "server".
+- [x] 4.3 Terminology: "sequencer" or "ranger station", not "server".
 - [ ] 4.4 Family pages: one card layout and one comparison-table column name.
 - [ ] 4.5 Small copy fixes: TaskManager line/queue, PactMap lab title and
       limit, "Add 1 crates", JsonOt path notation, trailing periods.
