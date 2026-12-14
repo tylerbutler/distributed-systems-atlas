@@ -1,4 +1,5 @@
 ---
+import { ruleLabels } from "../lib/structure-demo/rule-labels";
 import DemoTransportControls from "./DemoTransportControls.astro";
 import StationMark from "./StationMark.astro";
 import { demoReplicaName, REPLICA_IDS } from "../lib/structure-demo/replicas";
@@ -14,7 +15,7 @@ import "../styles/structure-demo-shell.css";
         <h2 id="fifo-work-queue-demo-title">Dispatch the trail jobs</h2>
         <p>Take the oldest queued job. Complete it, or release it to the back of the queue.</p>
       </div>
-      <p class="queue-rule"><span>Ordering rule</span><strong>First in, first out</strong></p>
+      <p class="queue-rule"><span>{ruleLabels.DDS}</span><strong>First in, first out</strong></p>
     </header>
 
     <div class="queue-board" aria-label="Work queue state">

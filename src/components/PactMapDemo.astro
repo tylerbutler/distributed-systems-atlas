@@ -1,4 +1,5 @@
 ---
+import { ruleLabels } from "../lib/structure-demo/rule-labels";
 import DemoTransportControls from "./DemoTransportControls.astro";
 import StationMark from "./StationMark.astro";
 import { demoReplicaName, REPLICA_IDS } from "../lib/structure-demo/replicas";
@@ -11,10 +12,10 @@ import "../styles/structure-demo-shell.css";
     <div class="structure-demo-operation-layer" data-operation-layer aria-hidden="true"></div>
     <header>
       <div>
-        <h2 id="pact-map-demo-title">Approve the closure plan</h2>
+        <h2 id="pact-map-demo-title">Agree on the route plan</h2>
         <p>Keep the current plan readable while every required hiker reviews its replacement.</p>
       </div>
-      <p class="queue-rule"><span>Agreement rule</span><strong>Everyone on the signer list must sign or leave</strong></p>
+      <p class="queue-rule"><span>{ruleLabels.DDS}</span><strong>Everyone on the signer list must sign or leave</strong></p>
     </header>
 
     <div class="queue-board" aria-label="PactMap agreement state">
@@ -68,7 +69,7 @@ import "../styles/structure-demo-shell.css";
     <div class="queue-controls">
       <div>
         <h3>Run the worked example</h3>
-        <p>Alice proposes ridge-pass. Alice and Bob sign. Carol leaves the roster, which clears the last signoff.</p>
+        <p>Alice proposes ridge-pass. Alice and Bob sign. Carol leaves the roster, which removes the last name from the signer list.</p>
       </div>
       <button type="button" data-worked-example disabled>Run roster-change example</button>
       <button type="button" data-reset disabled>Reset</button>

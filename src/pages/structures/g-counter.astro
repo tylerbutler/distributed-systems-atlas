@@ -37,7 +37,7 @@ import {
       family="CRDT"
       model="State-based grow-only counter"
       updates="Increment only"
-      merge="Keep the largest count for each replica, then add the counts."
+      merge="Keep the largest count for each replica, then add the counts"
       delivery="Safe under repeated and out-of-order delivery"
       bestFor="Distributed tallies that never decrease"
       cost="One integer for each replica"

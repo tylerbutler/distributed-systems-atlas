@@ -58,7 +58,7 @@ function operationFor(replica: ReplicaId): MapOperation {
 
 function buttonLabel(operation: MapOperation): string {
   if (operation.action === "remove") return "Remove Eagle Creek";
-  if (operation.action === "increment") return `Add ${operation.value} crates`;
+  if (operation.action === "increment") return `Add ${operation.value} ${operation.value === "1" ? "crate" : "crates"}`;
   return `Write ${operation.value}`;
 }
 

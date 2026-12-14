@@ -548,15 +548,15 @@ const operationNames = structure.operations.length === 1
           <section aria-labelledby="task-manager-mechanics-title">
             <h2 id="task-manager-mechanics-title">From volunteers to automatic replacement</h2>
             <ol class="text-mechanics">
-              <li><strong>Volunteer for a named task.</strong> Accepted volunteers join that task's queue in sequence-number order.</li>
-              <li><strong>Assign the queue head.</strong> The first connected client is active. The remaining clients wait in a known order.</li>
+              <li><strong>Volunteer for a named task.</strong> Accepted volunteers join that task's line in sequence-number order.</li>
+              <li><strong>Assign the first in line.</strong> The first connected client is active. The remaining clients wait in a known order.</li>
               <li><strong>Promote after departure.</strong> A voluntary leave or a disconnect removes that client. If the client was active, the next connected volunteer becomes active.</li>
-              <li><strong>Complete the task.</strong> Only the active client can submit completion. Completion closes the task and clears its full volunteer queue.</li>
+              <li><strong>Complete the task.</strong> Only the active client can submit completion. Completion closes the task and clears its full volunteer line.</li>
             </ol>
             <p>
               A disconnect is not another volunteer operation. The runtime
-              updates the connected-client roster, and the kernel removes that
-              client from every task queue.
+              updates the connected-client roster, and TaskManager removes that
+              client from every task's line.
             </p>
           </section>
         </>

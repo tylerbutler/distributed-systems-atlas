@@ -25,7 +25,7 @@ import "../../styles/set-lesson.css";
       family="CRDT"
       model="State-based last-writer-wins register"
       updates="Text writes with a timestamp"
-      merge="Keep the greatest timestamp; break ties by writer ID."
+      merge="Keep the greatest timestamp; break ties by writer ID"
       delivery="Safe under repeated and out-of-order delivery"
       bestFor="One deterministic value when losing a concurrent write is acceptable"
       cost="One value, timestamp, and writer ID"

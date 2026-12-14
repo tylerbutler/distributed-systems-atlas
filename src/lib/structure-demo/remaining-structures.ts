@@ -292,7 +292,7 @@ export const remainingStructures: RemainingStructure[] = [
     storyTitle: "Three hikers agree on one plan",
     localVisibility: "A proposal does not replace the accepted plan. Once the ranger numbers it and fixes the signer list, each hiker can send one signoff. The plan changes only when the signer list is empty.",
     raceLabel: "Run roster-change example",
-    recordLabel: "Closure agreement",
+    recordLabel: "Route plan",
     messageLabel: "Agreement note",
     sources: [{ name: "pact_map_kernel", path: "pact_map_kernel.gleam" }],
     operations: [
@@ -316,11 +316,11 @@ export const remainingStructures: RemainingStructure[] = [
       C: "Carol signs off",
     },
     result: "North-gate remains readable while ridge-pass is pending. Alice and Bob sign off. When Carol leaves the roster, the signer list is empty, so ridge-pass becomes the accepted plan.",
-    resultTitle: "The plan changes when the last signer clears",
+    resultTitle: "The plan changes when the signer list empties",
     limit: {
       title: "Agreement covers only who was connected",
       paragraphs: [
-        "PactMap gives unanimity among the hikers connected when the proposal was numbered. It does not wait for hikers who join later, and a hiker who leaves cannot block the change forever. Each key can hold only one pending proposal, and every step needs the ranger station.",
+        "PactMap gives unanimity among the hikers connected when the proposal was numbered. It does not wait for hikers who join later, and a hiker who leaves cannot block the change. A hiker who stays connected but never signs can: nothing times out, so the proposal stays pending. Each key can hold only one pending proposal, and every step needs the ranger station.",
       ],
     },
     next: {
@@ -362,9 +362,9 @@ export const remainingStructures: RemainingStructure[] = [
     },
     local: { A: "Insert Cy at crew[0]", B: "Insert Dot at crew[0]", C: "Add 1 to gauge.stage" },
     evidence: {
-      A: 'list insert · path /crew/0 · "Cy"',
-      B: 'list insert · path /crew/0 · "Dot"',
-      C: "number add · path /gauge/stage · +1",
+      A: 'list insert · crew[0] · "Cy"',
+      B: 'list insert · crew[0] · "Dot"',
+      C: "number add · gauge.stage · +1",
     },
     result: "All three reports contain Cy and Dot in one deterministic crew order, and the nested gauge stage is 25. Bob's insertion path shifts when it is transformed past Alice's earlier sequenced insertion.",
     resultTitle: "Bob's insert shifts past Alice's",

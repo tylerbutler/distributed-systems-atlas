@@ -27,7 +27,7 @@ import {
       family="CRDT"
       model="State-based positive-negative counter"
       updates="Increment and decrement"
-      merge="Merge positive and negative per-replica counts by maximum, then subtract."
+      merge="Merge positive and negative per-replica counts by maximum, then subtract"
       delivery="Safe under repeated and out-of-order delivery"
       bestFor="Offline or unreliable counters that need corrections"
       cost="Two integers for each replica"

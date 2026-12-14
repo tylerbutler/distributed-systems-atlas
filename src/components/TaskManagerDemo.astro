@@ -1,4 +1,5 @@
 ---
+import { ruleLabels } from "../lib/structure-demo/rule-labels";
 import DemoTransportControls from "./DemoTransportControls.astro";
 import StationMark from "./StationMark.astro";
 import { demoReplicaName, REPLICA_IDS } from "../lib/structure-demo/replicas";
@@ -14,7 +15,7 @@ import "../styles/structure-demo-shell.css";
         <h2 id="task-manager-demo-title">Staff the dispatch desk</h2>
         <p>Build one ordered volunteer line, then watch the next connected hiker take over.</p>
       </div>
-      <p class="queue-rule"><span>Assignment rule</span><strong>Queue head owns the task</strong></p>
+      <p class="queue-rule"><span>{ruleLabels.DDS}</span><strong>The first volunteer in line holds the task</strong></p>
     </header>
 
     <div class="queue-board" aria-label="Dispatcher task state">
@@ -69,7 +70,7 @@ import "../styles/structure-demo-shell.css";
     <div class="queue-controls">
       <div>
         <h3>Run the worked example</h3>
-        <p>Queue all three volunteers, disconnect Alice, then let promoted dispatcher Bob complete the task.</p>
+        <p>Line up all three volunteers, disconnect Alice, then let promoted dispatcher Bob complete the task.</p>
       </div>
       <button type="button" data-worked-example disabled>Run promotion example</button>
       <button type="button" data-reset disabled>Reset</button>

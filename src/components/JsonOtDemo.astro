@@ -1,4 +1,5 @@
 ---
+import { ruleLabels } from "../lib/structure-demo/rule-labels";
 import DemoTransportControls from "./DemoTransportControls.astro";
 import StationMark from "./StationMark.astro";
 import { demoReplicaName, REPLICA_IDS } from "../lib/structure-demo/replicas";
@@ -21,7 +22,7 @@ const initialDocument = {
         <p>Turn off Auto-deliver to compare the three local documents, then turn it on to watch the sequencer order the operations and each copy transform them.</p>
       </div>
       <p class="queue-rule">
-        <span>Transform rule</span>
+        <span>{ruleLabels.OT}</span>
         <strong>Rebase stale paths before applying them</strong>
       </p>
     </header>
