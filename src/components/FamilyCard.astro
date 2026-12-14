@@ -1,0 +1,42 @@
+---
+import ComplexityBadge from "./ComplexityBadge.astro";
+import StructureKindTag from "./StructureKindTag.astro";
+import { structureComplexity } from "../lib/learning-complexity";
+import { ruleLabels, type StructureFamily } from "../lib/structure-demo/rule-labels";
+
+interface Props {
+  /** The lesson's route slug. */
+  slug: string;
+  name: string;
+  tagline: string;
+  family: StructureFamily;
+  updates: string;
+  rule: string;
+  remembers: string;
+  bestFor: readonly string[];
+}
+
+const { slug, name, tagline, family, updates, rule, remembers, bestFor } = Astro.props;
+---
+
+<section class="family-card" aria-labelledby={`${slug}-title`}>
+  <header>
+    <StructureKindTag kind={family} />
+    <ComplexityBadge complexity={structureComplexity(slug)} />
+    <h2 id={`${slug}-title`}>{name}</h2>
+    <p>{tagline}</p>
+  </header>
+  <div class="structure-body">
+    <div>
+      <slot />
+      <h3>Best for</h3>
+      <ul>{bestFor.map((item) => <li>{item}</li>)}</ul>
+    </div>
+    <dl>
+      <div><dt>Updates</dt><dd>{updates}</dd></div>
+      <div><dt>{ruleLabels[family]}</dt><dd>{rule}</dd></div>
+      <div><dt>What it remembers</dt><dd>{remembers}</dd></div>
+    </dl>
+  </div>
+  <a class="structure-link" href={`/structures/${slug}/`}>Open the {name} lesson</a>
+</section>

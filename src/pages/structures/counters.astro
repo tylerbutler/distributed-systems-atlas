@@ -2,9 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StructureNext from "../../components/StructureNext.astro";
 import LessonIllustration from "../../components/LessonIllustration.astro";
-import StructureKindTag from "../../components/StructureKindTag.astro";
-import ComplexityBadge from "../../components/ComplexityBadge.astro";
-import { structureComplexity } from "../../lib/learning-complexity";
+import FamilyCard from "../../components/FamilyCard.astro";
+import "../../styles/structure-family.css";
 ---
 
 <BaseLayout
@@ -13,7 +12,7 @@ import { structureComplexity } from "../../lib/learning-complexity";
   territory="Structures"
   sheetTitle="Counters"
 >
-  <article class="counter-family">
+  <article class="structure-family">
     <header class="page-intro">
       <p class="territory-label">Structure family</p>
       <h1>Counters</h1>
@@ -28,220 +27,76 @@ import { structureComplexity } from "../../lib/learning-complexity";
       <LessonIllustration id="structures-counters" />
     </header>
 
-    <section aria-labelledby="g-counter-title">
-      <header>
-        <div>
-          <StructureKindTag kind="CRDT" />
-          <ComplexityBadge complexity={structureComplexity("g-counter")} />
-          <h2 id="g-counter-title">G-counter</h2>
-          <p>A counter that can only go up.</p>
-        </div>
-        <code>g_counter_kernel</code>
-      </header>
-      <div class="structure-body">
-        <div>
-          <p>
-            Each person keeps their own count. When people share their counts,
-            the counter keeps the highest number reported by each person and
-            adds them together. A repeated or late message cannot add the same
-            work twice.
-          </p>
-          <h3>Best for</h3>
-          <ul>
-            <li>Totals that only increase</li>
-            <li>Offline work and unreliable delivery</li>
-          </ul>
-        </div>
-        <dl>
-          <div><dt>Updates</dt><dd>Increment only</dd></div>
-          <div><dt>How copies combine</dt><dd>Keep each person's highest count</dd></div>
-          <div><dt>What it remembers</dt><dd>One number per person</dd></div>
-        </dl>
-      </div>
-      <a class="structure-link" href="/structures/g-counter/">Open the G-counter lesson</a>
-    </section>
+    <FamilyCard
+      slug="g-counter"
+      name="G-counter"
+      tagline="A counter that can only go up."
+      family="CRDT"
+      updates="Increment only"
+      rule="Keep each person's highest count"
+      remembers="One number per person"
+      bestFor={["Totals that only increase", "Offline work and unreliable delivery"]}
+    >
+      <p>
+        Each person keeps their own count. When people share their counts,
+        the counter keeps the highest number reported by each person and
+        adds them together. A repeated or late message cannot add the same
+        work twice.
+      </p>
+    </FamilyCard>
 
-    <section aria-labelledby="pn-counter-title">
-      <header>
-        <div>
-          <StructureKindTag kind="CRDT" />
-          <ComplexityBadge complexity={structureComplexity("pn-counter")} />
-          <h2 id="pn-counter-title">PN-counter</h2>
-          <p>A counter that can go up or down.</p>
-        </div>
-        <code>pn_counter_kernel</code>
-      </header>
-      <div class="structure-body">
-        <div>
-          <p>
-            A PN-counter uses two G-counters. One records increases and the
-            other records decreases. The visible total is the increases minus
-            the decreases.
-          </p>
-          <h3>Best for</h3>
-          <ul>
-            <li>Totals that need corrections</li>
-            <li>Offline work and unreliable delivery</li>
-          </ul>
-        </div>
-        <dl>
-          <div><dt>Updates</dt><dd>Increment and decrement</dd></div>
-          <div><dt>How copies combine</dt><dd>Keep each person's highest count in both tables</dd></div>
-          <div><dt>What it remembers</dt><dd>Two numbers per person</dd></div>
-        </dl>
-      </div>
-      <a class="structure-link" href="/structures/pn-counter/">Open the PN-counter lesson</a>
-    </section>
+    <FamilyCard
+      slug="pn-counter"
+      name="PN-counter"
+      tagline="A counter that can go up or down."
+      family="CRDT"
+      updates="Increment and decrement"
+      rule="Keep each person's highest count in both tables"
+      remembers="Two numbers per person"
+      bestFor={["Totals that need corrections", "Offline work and unreliable delivery"]}
+    >
+      <p>
+        A PN-counter uses two G-counters. One records increases and the
+        other records decreases. The visible total is the increases minus
+        the decreases.
+      </p>
+    </FamilyCard>
 
-    <section aria-labelledby="shared-counter-title">
-      <header>
-        <div>
-          <StructureKindTag kind="DDS" />
-          <ComplexityBadge complexity={structureComplexity("shared-counter")} />
-          <h2 id="shared-counter-title">SharedCounter</h2>
-          <p>A counter that sends every change through a sequencer.</p>
-        </div>
-        <code>counter_kernel</code>
-      </header>
-      <div class="structure-body">
-        <div>
-          <p>
-            This is the first structure that needs the ranger station. Each
-            hiker sends every change there. The station numbers each change
-            and sends the same numbered list to every hiker. Each hiker applies
-            each number once, so a repeated note cannot count twice. Because
-            every change arrives through one list, each hiker keeps only the
-            total, not a count for every hiker.
-          </p>
-          <h3>Best for</h3>
-          <ul>
-            <li>Apps that already have a sequencer</li>
-            <li>Many writers, where a count for every writer would grow large</li>
-          </ul>
-        </div>
-        <dl>
-          <div><dt>Updates</dt><dd>Increment and decrement</dd></div>
-          <div><dt>How changes apply</dt><dd>Apply each numbered change once, in order</dd></div>
-          <div><dt>What it remembers</dt><dd>The total, the last applied number, and any changes still waiting</dd></div>
-        </dl>
-      </div>
-      <a class="structure-link" href="/structures/shared-counter/">Open the SharedCounter lesson</a>
+    <FamilyCard
+      slug="shared-counter"
+      name="SharedCounter"
+      tagline="A counter that sends every change through a sequencer."
+      family="DDS"
+      updates="Increment and decrement"
+      rule="Apply each numbered change once, in order"
+      remembers="The total, the last applied number, and any changes still waiting"
+      bestFor={["Apps that already have a sequencer", "Many writers, where a count for every writer would grow large"]}
+    >
+      <p>
+        This is the first structure that needs the ranger station. Each
+        hiker sends every change there. The station numbers each change
+        and sends the same numbered list to every hiker. Each hiker applies
+        each number once, so a repeated note cannot count twice. Because
+        every change arrives through one list, each hiker keeps only the
+        total, not a count for every hiker.
+      </p>
+    </FamilyCard>
+
+    <section class="family-comparison" aria-labelledby="counter-choice-title">
+      <h2 id="counter-choice-title">Choose how to keep the total</h2>
+      <table aria-label="Counter comparison">
+        <thead>
+          <tr><th scope="col">Need</th><th scope="col">Choose</th><th scope="col">Trade-off</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A total that only goes up</th><td>G-counter</td><td>One count per hiker, kept forever</td></tr>
+          <tr><th scope="row">A total that can also go down</th><td>PN-counter</td><td>Two counts per hiker</td></tr>
+          <tr><th scope="row">One total for many writers</th><td>SharedCounter</td><td>The ranger station must number every change</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <StructureNext />
   </article>
 </BaseLayout>
 
-<style>
-  .counter-family {
-    max-width: var(--measure-reading);
-    margin-inline: auto;
-  }
-
-  .page-intro {
-    margin-bottom: var(--space-7);
-  }
-
-  .page-intro > p:last-of-type {
-    font-size: 1.2rem;
-  }
-
-  .counter-family > section {
-    position: relative;
-    margin-top: var(--space-7);
-    padding: var(--space-5);
-    border: var(--rule-width) solid var(--line);
-    background: var(--clear);
-  }
-
-  section > header {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: var(--space-5);
-    padding-bottom: var(--space-4);
-    border-bottom: var(--rule-width) solid var(--line);
-  }
-
-  section h2,
-  section header p {
-    margin: 0;
-  }
-
-  section h2 {
-    margin-block: var(--space-1);
-  }
-
-  section header code {
-    color: var(--muted);
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
-
-  .structure-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 0.7fr);
-    gap: var(--space-6);
-    padding-block: var(--space-5);
-  }
-
-  .structure-body p,
-  .structure-body h3 {
-    margin-top: 0;
-  }
-
-  .structure-body h3 {
-    margin-bottom: var(--space-2);
-    font-size: 1rem;
-  }
-
-  .structure-body ul {
-    margin-bottom: 0;
-  }
-
-  dl {
-    margin: 0;
-    border-block: var(--rule-width) solid var(--line);
-  }
-
-  dl div {
-    padding-block: var(--space-3);
-  }
-
-  dl div + div {
-    border-top: var(--rule-width) solid var(--line-faint);
-  }
-
-  dt {
-    color: var(--muted);
-    font-family: var(--font-ui);
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
-  dd {
-    margin: var(--space-1) 0 0;
-  }
-
-  .structure-link {
-    display: inline-block;
-    font-family: var(--font-ui);
-    font-weight: 700;
-  }
-
-  @media (width < 42rem) {
-    .counter-family > section {
-      padding: var(--space-4);
-    }
-
-    section > header,
-    .structure-body {
-      grid-template-columns: 1fr;
-    }
-
-    section > header {
-      display: grid;
-      gap: var(--space-2);
-    }
-  }
-</style>

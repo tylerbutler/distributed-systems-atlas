@@ -15,7 +15,6 @@ export type RemainingStructure = {
   family: RemainingFamily;
   kind: "CRDT" | "DDS" | "OT";
   name: string;
-  module: string;
   tagline: string;
   rule: string;
   story: string;
@@ -45,7 +44,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "sequences",
     kind: "CRDT",
     name: "SequenceCrdt",
-    module: "sequence_kernel",
     tagline: "Alice and Bob add trail stops to the same route without losing either one.",
     rule: "Give each trail stop its own ID, so adding or moving other stops does not change which one a note means.",
     story: "Alice and Bob revise their inspection route, an ordered list of trail stops, before either receives the other's edit.",
@@ -91,7 +89,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "sequences",
     kind: "CRDT",
     name: "TextCrdt",
-    module: "text_kernel",
     tagline: "Alice, Bob, and Carol can type in one field note without losing concurrent edits.",
     rule: "Give each character its own ID, as SequenceCrdt does for trail stops, so an edit names the characters around it instead of a position that may have moved.",
     story: "Alice and Bob revise the same sentence while Carol reads an older copy of the field note.",
@@ -140,7 +137,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "coordination",
     kind: "DDS",
     name: "Claims",
-    module: "claims_kernel",
     tagline: "Choose one permanent claimant for a named responsibility.",
     rule: "The sequencer numbers claim requests. The first accepted claim fills that key permanently; later claims cannot replace or remove it.",
     story: "Alice, Bob, and Carol all volunteer to hold the only gate key.",
@@ -187,7 +183,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "coordination",
     kind: "DDS",
     name: "FifoWorkQueue",
-    module: "ordered_collection_kernel",
     tagline: "Dispatch trail jobs in the order they entered the queue.",
     rule: "A worker takes the oldest queued job. A release returns held work to the queue tail.",
     story: "Unlike a claim, a job can change hands. Every notebook holds the same queue of three jobs in arrival order: inspect the bridge, clear a fallen branch, and restock the first-aid cache. Alice, Bob, and Carol take work from it.",
@@ -241,7 +236,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "coordination",
     kind: "DDS",
     name: "TaskManager",
-    module: "task_manager_kernel",
     tagline: "Assign one active worker and keep ordered replacements ready.",
     rule: "The first connected volunteer owns the task. Leaving or disconnecting promotes the next volunteer.",
     story: "Someone must staff the dispatch desk throughout the storm. Claims would make one hiker its permanent owner; here, the next volunteer takes over if the first leaves. Alice, Bob, and Carol volunteer in order.",
@@ -292,7 +286,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "coordination",
     kind: "DDS",
     name: "PactMap",
-    module: "pact_map_kernel",
     tagline: "Keep the current plan until everyone connected at the proposal approves the replacement or leaves.",
     rule: "A numbered proposal copies the connected roster into its signer list. The replacement becomes readable after every hiker on that list signs off or leaves.",
     story: "TaskManager let the ranger pick one hiker. Here, every hiker must agree. The accepted plan sends hikers out by the north gate. Alice proposes ridge-pass instead, and every notebook keeps north-gate until each hiker who was connected when the proposal arrived has signed off or left.",
@@ -342,7 +335,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "maps",
     kind: "OT",
     name: "JsonOt",
-    module: "json_ot_kernel",
     tagline: "Keep concurrent changes to nested JSON paths and array positions.",
     rule: "Transform each operation past concurrent sequenced operations before applying it to the current document.",
     story: "Each notebook holds the same incident report: a site name, a nested gauge reading, and an ordered crew list. Alice and Bob both add a crew member at the front while Carol raises the gauge stage.",
@@ -394,7 +386,6 @@ export const remainingStructures: RemainingStructure[] = [
     family: "sequences",
     kind: "OT",
     name: "RichTextOt",
-    module: "rich_text_kernel",
     tagline: "Keep Alice's bold heading and Bob's new symbol in the same report.",
     rule: "OT for formatted text: each edit keeps, inserts, or deletes characters and can attach formatting, and each copy rewrites concurrent edits against the numbered history.",
     story: "Alice bolds the report heading while Bob appends the current trail symbol.",

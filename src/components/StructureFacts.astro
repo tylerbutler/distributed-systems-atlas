@@ -1,17 +1,9 @@
 ---
 import StructureKindTag from "./StructureKindTag.astro";
-import { ruleLabels, type StructureFamily } from "../lib/structure-demo/rule-labels";
+import { ruleLabels } from "../lib/structure-demo/rule-labels";
+import type { StructureFactsData } from "../lib/structure-demo/structure-facts";
 
-interface Props {
-  structure: string;
-  family: StructureFamily;
-  model: string;
-  updates: string;
-  merge: string;
-  delivery: string;
-  bestFor: string;
-  cost: string;
-}
+type Props = StructureFactsData;
 
 const { structure, family, model, updates, merge, delivery, bestFor, cost } = Astro.props;
 ---

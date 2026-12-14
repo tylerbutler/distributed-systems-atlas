@@ -1,0 +1,119 @@
+/* Family pages: an intro, one card per structure, then a comparison table. */
+.structure-family {
+  max-width: var(--measure-reading);
+  margin-inline: auto;
+}
+
+.structure-family .page-intro {
+  margin-bottom: var(--space-7);
+}
+
+.structure-family .page-intro > p:last-of-type {
+  font-size: 1.2rem;
+}
+
+.structure-family > section:not(.family-comparison, .family-card) > h2 {
+  margin-top: 0;
+}
+
+.family-card {
+  margin-top: var(--space-7);
+  padding: var(--space-5);
+  border: var(--rule-width) solid var(--line);
+  background: var(--clear);
+}
+
+.family-card > header {
+  padding-bottom: var(--space-4);
+  border-bottom: var(--rule-width) solid var(--line);
+}
+
+.family-card > header :is(h2, p) {
+  margin: 0;
+}
+
+.family-card > header h2 {
+  margin-block: var(--space-1);
+}
+
+.family-card .structure-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 0.7fr);
+  gap: var(--space-6);
+  padding-block: var(--space-5);
+}
+
+.family-card .structure-body :is(p, h3) {
+  margin-top: 0;
+}
+
+.family-card .structure-body h3 {
+  margin-bottom: var(--space-2);
+  font-size: 1rem;
+}
+
+.family-card .structure-body ul {
+  margin-bottom: 0;
+}
+
+.family-card dl {
+  margin: 0;
+  border-block: var(--rule-width) solid var(--line);
+}
+
+.family-card dl div {
+  padding-block: var(--space-3);
+}
+
+.family-card dl div + div {
+  border-top: var(--rule-width) solid var(--line-faint);
+}
+
+.family-card dt {
+  color: var(--muted);
+  font: 700 0.8rem/1.3 var(--font-ui);
+}
+
+.family-card dd {
+  margin: var(--space-1) 0 0;
+}
+
+.family-card .structure-link {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+
+.structure-family .family-comparison {
+  margin-top: var(--space-7);
+  overflow-x: auto;
+}
+
+.structure-family .family-comparison table {
+  width: 100%;
+  margin-block: var(--space-4);
+  border-collapse: collapse;
+}
+
+.structure-family .family-comparison :is(th, td) {
+  padding: var(--space-3);
+  border-block: var(--rule-width) solid var(--line);
+  /* Size columns to whole words; the section scrolls if they cannot fit. */
+  overflow-wrap: break-word;
+  text-align: left;
+  vertical-align: top;
+}
+
+.structure-family .family-comparison th {
+  font-family: var(--font-ui);
+}
+
+@media (width < 48rem) {
+  .family-card {
+    padding: var(--space-4);
+  }
+
+  .family-card .structure-body {
+    grid-template-columns: 1fr;
+  }
+}

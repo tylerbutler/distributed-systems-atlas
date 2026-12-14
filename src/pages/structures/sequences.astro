@@ -2,11 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StructureNext from "../../components/StructureNext.astro";
 import LessonIllustration from "../../components/LessonIllustration.astro";
-import StructureKindTag from "../../components/StructureKindTag.astro";
-import ComplexityBadge from "../../components/ComplexityBadge.astro";
-import { structureComplexity } from "../../lib/learning-complexity";
+import FamilyCard from "../../components/FamilyCard.astro";
+import { remainingStructureFacts } from "../../lib/structure-demo/structure-facts";
 import { remainingFamilies, structuresForFamily } from "../../lib/structure-demo/remaining-structures";
-import "../../styles/remaining-family.css";
+import "../../styles/structure-family.css";
 
 const family = remainingFamilies.sequences;
 const structures = structuresForFamily("sequences");
@@ -20,28 +19,29 @@ const structures = structuresForFamily("sequences");
       <p>{family.intro}</p>
       <LessonIllustration id="structures-sequences" />
     </header>
-    {structures.map((structure) => (
-      <section aria-labelledby={`${structure.id}-title`}>
-        <header>
-          <div>
-            <StructureKindTag kind={structure.kind} />
-            <ComplexityBadge complexity={structureComplexity(structure.id)} />
-            <h2 id={`${structure.id}-title`}>{structure.name}</h2>
-            <p>{structure.tagline}</p>
-          </div>
-          <code>{structure.module}</code>
-        </header>
-        <p class="structure-story">{structure.story}</p>
-        <p class="structure-rule"><strong>Rule:</strong> {structure.rule}</p>
-        <a class="structure-link" href={`/structures/${structure.id}/`}>Open the {structure.name} lesson</a>
-      </section>
-    ))}
+    {structures.map((structure) => {
+      const facts = remainingStructureFacts[structure.id];
+      return (
+        <FamilyCard
+          slug={structure.id}
+          name={structure.name}
+          tagline={structure.tagline}
+          family={facts.family}
+          updates={facts.updates}
+          rule={facts.merge}
+          remembers={facts.cost}
+          bestFor={[facts.bestFor]}
+        >
+          <p>{structure.story}</p>
+        </FamilyCard>
+      );
+    })}
 
     <section class="family-comparison" aria-labelledby="sequence-choice-title">
       <h2 id="sequence-choice-title">Choose how order survives</h2>
       <table aria-label="Sequence comparison">
         <thead>
-          <tr><th scope="col">Need</th><th scope="col">Choose</th><th scope="col">Cost</th></tr>
+          <tr><th scope="col">Need</th><th scope="col">Choose</th><th scope="col">Trade-off</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">An ordered list that merges in any delivery order</th><td>SequenceCrdt</td><td>An ID for each item</td></tr>
