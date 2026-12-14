@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { structureGroups } from "../src/lib/structure-demo/structure-navigation";
 import { firstTrail } from "../src/lib/atlas/trail";
+import { sheetStructureLessons } from "./sheet-source";
 
 test("lessons expose contextual reference sheets without JavaScript", async ({ browser, request }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -207,12 +208,13 @@ test("reference topics and long lesson lists work by keyboard without JavaScript
     });
     const lessons = history.locator(".article-lessons");
     const summary = lessons.locator("summary");
-    await expect(summary).toHaveText("Structure lessons (16)");
+    const historyLessons = sheetStructureLessons("local-history").length;
+    await expect(summary).toHaveText(`Structure lessons (${historyLessons})`);
     await expect(lessons.getByRole("link")).toHaveCount(0);
     await summary.focus();
     await expect(summary).toHaveCSS("outline-style", "solid");
     await page.keyboard.press("Enter");
-    await expect(lessons.getByRole("link")).toHaveCount(16);
+    await expect(lessons.getByRole("link")).toHaveCount(historyLessons);
     const counter = lessons.getByRole("link", { name: "G-counter", exact: true });
     await counter.focus();
     await page.keyboard.press("Enter");

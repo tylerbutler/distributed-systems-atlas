@@ -29,7 +29,7 @@ each task when its commit lands on `main`.
 - [x] 2.4 RichTextOt: add a mechanism section and an example that needs a
       transform.
 - [x] 2.5 SequenceCrdt: place the move/edit comparison after the result.
-- [ ] 2.6 Related reference sheets: point advanced lessons at sheets that
+- [x] 2.6 Related reference sheets: point advanced lessons at sheets that
       explain their mechanism.
 
 ## 3. Reference sheets
