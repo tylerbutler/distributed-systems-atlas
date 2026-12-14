@@ -21,8 +21,8 @@ each task when its commit lands on `main`.
 
 ## 2. Advanced lesson organization
 
-- [ ] 2.1 Reading order: Coordination before Sequences; JsonOt bridges into
-      SequenceCrdt.
+- [x] 2.1 Reading order: Coordination before Sequences. JsonOt stays in Maps,
+      so the family list and the story order still match.
 - [ ] 2.2 Later lessons: replace generic "Run the conflict" / "Read the
       result" headings with claim headings that fit each demo.
 - [ ] 2.3 Move the IDs-vs-transforms comparison from TextCrdt to RichTextOt.

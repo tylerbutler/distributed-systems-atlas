@@ -324,10 +324,9 @@ export const remainingStructures: RemainingStructure[] = [
       ],
     },
     next: {
-      lead: "To compare every structure you have met, read",
-      name: "CRDT, DDS, and OT",
-      href: "/structures/models/",
-      text: "which sets the three ways shared data can agree side by side.",
+      name: "SequenceCrdt",
+      href: "/structures/sequence-crdt/",
+      text: "returns to editing: Alice and Bob reorder their inspection route without the ranger station.",
     },
   },
   {
@@ -376,9 +375,9 @@ export const remainingStructures: RemainingStructure[] = [
       ],
     },
     next: {
-      name: "SequenceCrdt",
-      href: "/structures/sequence-crdt/",
-      text: "handles shifting positions without a sequencer: each item gets a stable ID.",
+      name: "Claims",
+      href: "/structures/claims/",
+      text: "opens the coordination family: decisions that cannot merge, such as who holds the only gate key.",
     },
   },
   {
@@ -424,9 +423,10 @@ export const remainingStructures: RemainingStructure[] = [
       ],
     },
     next: {
-      name: "Claims",
-      href: "/structures/claims/",
-      text: "leaves editing behind: the hikers need one owner for the gate key, and only the ranger can decide.",
+      lead: "To compare every structure you have met, read",
+      name: "CRDT, DDS, and OT",
+      href: "/structures/models/",
+      text: "which sets the three ways shared data can agree side by side.",
     },
   },
 ];

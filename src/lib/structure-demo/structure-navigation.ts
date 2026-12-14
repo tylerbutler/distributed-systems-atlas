@@ -50,7 +50,7 @@ export const structureGroups: StructureGroup[] = [
       ["JsonOt", "json-ot"],
     ],
   },
-  ...(["sequences", "coordination"] as const).map((family) => ({
+  ...(["coordination", "sequences"] as const).map((family) => ({
     title: remainingFamilies[family].name,
     href: `/structures/${family}/`,
     summary: remainingFamilies[family].tagline,

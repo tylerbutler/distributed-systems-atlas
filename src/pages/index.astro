@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import LandingSignal from "../components/LandingSignal.astro";
 ---
 
-<BaseLayout description="Compare counters, sets, registers, maps, sequences, and coordination structures. Run each demo, then open a reference sheet to see the mechanism behind the result.">
+<BaseLayout description="Compare counters, sets, registers, maps, coordination, and sequence structures. Run each demo, then open a reference sheet to see the mechanism behind the result.">
   <LandingSignal />
 
   <div class="landing-reading">
@@ -37,12 +37,12 @@ import LandingSignal from "../components/LandingSignal.astro";
           <dd>Each key composes one of those conflict rules into a larger state model.</dd>
         </div>
         <div>
-          <dt>Sequences</dt>
-          <dd>Concurrent inserts need stable positions, because a list index changes when someone else edits first.</dd>
-        </div>
-        <div>
           <dt>Coordination</dt>
           <dd>Some decisions cannot merge, so one central service picks the owner or the accepted value.</dd>
+        </div>
+        <div>
+          <dt>Sequences</dt>
+          <dd>Concurrent inserts need stable positions, because a list index changes when someone else edits first.</dd>
         </div>
       </dl>
     </section>
