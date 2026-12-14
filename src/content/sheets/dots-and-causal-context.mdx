@@ -257,17 +257,10 @@ run, the second rule's mistake might not be visible because the value remains:
 you need the live
 dots to distinguish a valid concurrent addition from a resurrected one.
 
-Retaining a permanent “camera was deleted” flag avoids that resurrection at the
-cost of forbidding a legitimate re-add. Recording the removed dot instead lets
-you reject the old `A:1` and accept a fresh addition of `camera`. The distinction
-is between events, even when the value text doesn't change.
-
-The lab doesn't offer a broken-algorithm switch. You can test the delayed-message
-case with the correct model: reset, add at A, duplicate the queued addition,
-and remove at A before delivering anything. Deliver the removal first, then
-the original addition and its duplicate. B keeps the observed addition removed
-because the removal record identifies its dot. Delivery of the old message
-cannot restore the addition.
+Recording the removed dot, rather than a permanent “camera was deleted” flag,
+rejects the old `A:1` while still accepting a fresh addition of `camera`. The
+[observed-remove sets](/atlas/observed-remove-sets/) sheet replays an old
+addition after its removal to test that record.
 
 Discarding causal metadata is tempting when the visible values already match.
 That comparison does not resolve the question raised at message delivery: is
@@ -330,10 +323,8 @@ rules must preserve those relationships; simply deleting this model's explicit
 removal records is not such an optimization.
 
 Local adds and removes here don't wait for the other hiker. Agreement still
-depends on delivering the queued information. No dot can force a broken
-connection to recover, and no convergence proof chooses the right conflict
-semantics for your application. Decide what an unseen concurrent addition
-should mean before choosing a set implementation.
+depends on delivering the queued information; no dot can force a broken
+connection to recover.
 
 </section>
 

@@ -38,7 +38,7 @@ each task when its commit lands on `main`.
 - [x] 3.2 Dots sheet: require Vector clocks; shorten the repeated vector
       comparison.
 - [x] 3.3 Dots sheet: rename confusing lab labels instead of explaining them.
-- [ ] 3.4 Give the Dots sheet, OR-set sheet, and OR-set lesson distinct jobs;
+- [x] 3.4 Give the Dots sheet, OR-set sheet, and OR-set lesson distinct jobs;
       cut repeated material.
 - [ ] 3.5 Paired lesson/sheet naming and complexity: explain or align.
 - [x] 3.6 Label placeholder sheets as outlines in the atlas.

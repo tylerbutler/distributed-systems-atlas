@@ -28,7 +28,6 @@ references:
 ---
 
 import CausalLab from "../../components/CausalLab.astro";
-import DotDiagram from "../../components/DotDiagram.astro";
 import TermCallout from "../../components/TermCallout.astro";
 
 <div class="sheet-opening">
@@ -40,9 +39,8 @@ seen, but it could not remove the old installation. A TwoPSet could retire it,
 but then Alice could not add its replacement under the same name. The
 observed-remove set must support the full story.
 
-In distributed-systems papers, each hiker holding local state is a *replica*,
-and each shared update is a *message* (or *delta*). Alice (A) first sends the
-old installation's `A:1` message to Bob (B) and Carol (C). Both merge it into
+Alice (A) first sends the old installation's `A:1` message to Bob (B) and
+Carol (C). Both merge it into
 their local state and record `1` as the highest dot counter seen. After the
 hikers lose contact, Alice removes the old installation while Bob reports its
 replacement. Carol makes no later change, so her replica remains a stale copy
@@ -57,37 +55,18 @@ partition the link manually, step through sparse add and remove deltas, and
 verify that replaying `A:1` does not resurrect the removed installation even
 while `camera` is already visible.
 
-The visible string cannot distinguish those cases. Both messages contain
-`camera`. Give each addition a unique <dfn><a href="/glossary/#dot">dot</a></dfn>,
-and have each removal target only the dots the replica observed. Then an old
-add and a new add receive different treatment even though their value text
-matches.
-
-<TermCallout
-  term="dot"
-  definition="A unique event identifier: a replica ID paired with a counter value that replica never reuses."
-  inlineOnly
-/>
-
-An **observed-remove set** uses that rule. Its **add-wins** result applies
+Both messages contain `camera`, so the visible string cannot tell them apart.
+The [Dots sheet](/atlas/dots-and-causal-context/) gives each addition a unique
+<dfn><a href="/glossary/#dot">dot</a></dfn> and has each removal target only
+the dots its replica observed. An **observed-remove set** uses that rule. Its **add-wins** result applies
 to an addition concurrent with a removal that did not observe it. It does
 not mean that a remove can never erase an addition or that the latest
 arrival must win.
 
 ## Retain the identity after membership changes
 
-In the general dot model, a pair `(replica, counter)` identifies each
-addition. Even when two replicas allocate counter `1` independently, their
-distinct replica IDs keep `(A, 1)` and `(B, 1)` separate:
-
-<DotDiagram />
-
-Different implementations can advance the counter differently while preserving
-that uniqueness guarantee. The Dots sheet increments a per-writer counter, so
-Bob's first addition is `B:1`. The kernel in the lab below uses a set-wide
-monotonic counter instead. Because Bob merged `A:1` before the partition, his
-replica already records counter `1`; his next local add increments that stored
-counter and creates `B:2`, even though it is Bob's first addition in this run.
+The lab below uses the set-wide counter the Dots sheet describes. Bob merged
+`A:1` before the partition, so his first addition here is `B:2`, not `B:1`.
 Partitioning blocks new deliveries; it does not reset the counter Bob already
 observed.
 
@@ -206,10 +185,8 @@ Camera was already visible, so checking only the list of strings misses the
 error. Inspect its live dots: the correct result contains only `B:2`.
 An extra `A:1` is a resurrected event, not another valid concurrent add.
 
-Deleting by the value string instead would make the opposite mistake:
-A's removal could erase `B:2` at B despite never observing it. The dots
-let you reject the stale addition and retain the concurrent one under the
-same rule.
+Deleting by the value string makes the opposite mistake: A's removal would
+erase `B:2`, which A never observed.
 
 The lab has no switch that deletes tombstones. Its correct kernel lets you
 test the distinction by replaying a copied delta and inspecting metadata.
@@ -232,17 +209,10 @@ dot does not supply every earlier addition payload. Reading dot maxima as
 a complete causal prefix would invent observations that the delta did not
 deliver.
 
-The replica IDs must identify unique allocators, and their counters must
-not repeat. A restart or restored snapshot needs an identity and state
-policy that prevents dot reuse. The teaching run has two fixed replicas
-and no disk recovery.
-
-The lab does not garbage-collect tombstones. A safe cleanup rule needs
-evidence about which old messages, snapshots, and returning replicas can
-still introduce a removed dot. Matching visible values or waiting for a
-timeout supplies no such proof. Compact OR-set designs can encode removal
-knowledge differently, but removing metadata without replacing its
-information changes the merge semantics.
+The lab does not garbage-collect tombstones. Removing one is safe only when no
+old message, snapshot, or returning replica can still carry its dot;
+[What causal metadata costs](/atlas/dots-and-causal-context/#what-causal-metadata-costs)
+covers how a system can know that, and what dot reuse after a restart breaks.
 
 Add-wins is also an application choice. A watch list may accept an
 independent re-add. Revoking an access permission may require a different
