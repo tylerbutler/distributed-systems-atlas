@@ -7,6 +7,7 @@ import LessonIllustration from "../components/LessonIllustration.astro";
 import SheetLinks from "../components/SheetLinks.astro";
 import { entryAnchor, sheetReferenceId, type SheetMeta, type SheetReference } from "../lib/atlas/graph";
 import { pairedLessonForSheet } from "../lib/atlas/trail";
+import { complexityLabels, structureComplexity } from "../lib/learning-complexity";
 import type { MarkdownHeading } from "astro";
 
 interface Props {
@@ -110,10 +111,10 @@ const pairedLesson = pairedLessonForSheet(entry.id);
     <footer class="sheet-end">
       {pairedLesson && (
         <p>
-          Prefer a focused simulation?{" "}
-          <a href={`/structures/${pairedLesson[0]}/`}>
-            Open the {pairedLesson[1].lesson} lesson and simulation
-          </a>.
+          Prefer a shorter walkthrough?{" "}
+          <a href={`/structures/${pairedLesson[0]}/`}>The {pairedLesson[1].lesson} lesson</a>
+          {" "}is an {complexityLabels[structureComplexity(pairedLesson[0])]}-level
+          {" "}version of this sheet with a guided simulation.
         </p>
       )}
       {entry.data.references.length > 0 && (

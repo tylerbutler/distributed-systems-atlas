@@ -1,5 +1,5 @@
 ---
-import { pairedSheets } from "../../lib/atlas/trail";
+import PairedSheetLink from "../../components/PairedSheetLink.astro";
 import RegisterStructureDemo from "../../components/RegisterStructureDemo.astro";
 import StructureFacts from "../../components/StructureFacts.astro";
 import StructureLessonLayout from "../../components/StructureLessonLayout.astro";
@@ -117,9 +117,7 @@ import "../../styles/set-lesson.css";
         messages to test both observed resolution and an unobserved concurrent
         write directly.
       </p>
-      <p class="lesson-entry">
-        <a href={`/atlas/${pairedSheets["multi-value-register"].sheet}/`}>Open the in-depth MvRegister sheet and lab</a>
-      </p>
+      <PairedSheetLink lesson="multi-value-register" />
     </section>
 
     <section aria-labelledby="limit-title">
@@ -154,9 +152,3 @@ import "../../styles/set-lesson.css";
 
 </StructureLessonLayout>
 
-<style>
-  .lesson-entry {
-    font-family: var(--font-ui);
-    font-weight: 700;
-  }
-</style>

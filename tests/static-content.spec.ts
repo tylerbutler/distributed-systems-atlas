@@ -309,11 +309,9 @@ test("atlas topics and paired lessons use the same destinations", async ({ page 
   }
   for (const [slug, pair] of Object.entries(pairedSheets)) {
     await page.goto(`/structures/${slug}/`);
-    await expect(page.getByRole("link", { name: `Open the in-depth ${pair.lesson} sheet and lab` }))
-      .toHaveAttribute("href", `/atlas/${pair.sheet}/`);
+    await expect(page.locator(`main a[href="/atlas/${pair.sheet}/"]`).first()).toBeVisible();
     await page.goto(`/atlas/${pair.sheet}/`);
-    await expect(page.getByRole("link", { name: `Open the ${pair.lesson} lesson and simulation` }))
-      .toHaveAttribute("href", `/structures/${slug}/`);
+    await expect(page.locator(`.sheet-end a[href="/structures/${slug}/"]`)).toBeVisible();
   }
 });
 

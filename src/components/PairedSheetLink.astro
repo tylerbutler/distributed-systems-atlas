@@ -1,0 +1,29 @@
+---
+import { getEntry } from "astro:content";
+import { pairedSheets } from "../lib/atlas/trail";
+import { complexityLabels } from "../lib/learning-complexity";
+
+interface Props {
+  lesson: keyof typeof pairedSheets;
+}
+
+const id = pairedSheets[Astro.props.lesson].sheet;
+// A build without the sheet, such as a test fixture, omits the link.
+const sheet = await getEntry("sheet", id);
+---
+
+{sheet && <p class="lesson-entry">
+  <a href={`/atlas/${id}/`}>Read the {sheet.data.title} sheet</a>, an
+  {" "}{complexityLabels[sheet.data.complexity]}-level version of this lesson
+  where you run the same race one message at a time.
+</p>}
+
+<style>
+  .lesson-entry {
+    font-family: var(--font-ui);
+  }
+
+  .lesson-entry a {
+    font-weight: 700;
+  }
+</style>

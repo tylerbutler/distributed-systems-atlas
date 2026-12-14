@@ -40,7 +40,7 @@ each task when its commit lands on `main`.
 - [x] 3.3 Dots sheet: rename confusing lab labels instead of explaining them.
 - [x] 3.4 Give the Dots sheet, OR-set sheet, and OR-set lesson distinct jobs;
       cut repeated material.
-- [ ] 3.5 Paired lesson/sheet naming and complexity: explain or align.
+- [x] 3.5 Paired lesson/sheet naming and complexity: explain or align.
 - [x] 3.6 Label placeholder sheets as outlines in the atlas.
 
 ## 4. Consistency sweep
