@@ -143,9 +143,7 @@ const operationNames = structure.operations.length === 1
           <a href={isTextCrdt ? "#text-crdt-demo-title" : "#route-result"}>
             {isTextCrdt ? "Try the shared editor" : "Read the result"}
           </a>
-          <a href={isTextCrdt ? "#text-mechanism-title" : "#sequence-move-title"}>
-            {isTextCrdt ? "Compare IDs and transforms" : "Compare move and edit"}
-          </a>
+          {isSequenceCrdt && <a href="#sequence-move-title">Compare move and edit</a>}
         </nav>
       )}
 
@@ -309,7 +307,6 @@ const operationNames = structure.operations.length === 1
           </section>
 
           <NaiveTextMergeDemo />
-          <TextMechanismComparison />
 
           <section aria-labelledby="grapheme-title">
             <h2 id="grapheme-title">Text is a sequence of graphemes</h2>
@@ -429,8 +426,9 @@ const operationNames = structure.operations.length === 1
             <p>
               The naive panel above had neither IDs nor a sequencer. A sequencer
               alone would not save it: it can put raw offsets in one order, but
-              the offsets are still stale against each author's local text. OT
-              fixes that by rewriting positions; the next lesson shows it.
+              the offsets are still stale against each author's local text. OT,
+              which JsonOt used for list positions, fixes that by rewriting
+              positions. The next lesson, RichTextOt, applies it to text.
             </p>
           </section>
         </>
@@ -700,7 +698,7 @@ const operationNames = structure.operations.length === 1
               between that reference and the new sequence number. It transforms
               the incoming path through that window before applying it.
             </p>
-            <div class="route-table-scroll">
+            <div class="route-table-scroll lesson-table">
               <table aria-label="Concurrent JsonOt list insert transformation">
                 <thead>
                   <tr>
@@ -776,6 +774,55 @@ const operationNames = structure.operations.length === 1
         </>
       )}
 
+      {isRichTextOt && (
+        <section aria-labelledby="rich-text-transform-title">
+          <h2 id="rich-text-transform-title">The ranger numbers; each copy rewrites</h2>
+          <p>
+            RichTextOt's client follows the same steps as{" "}
+            <a href="/structures/json-ot/">JsonOt</a>'s: show an edit at once,
+            send one edit at a time with the last number its author saw, hold
+            later edits, and rewrite incoming edits the author had not seen.
+            Only the edit format and the transform rules change.
+          </p>
+          <p>
+            A transform moves one edit's steps past another edit. Inserting or
+            deleting text changes its length, so it shifts the “keep” counts of
+            an edit numbered after it. Formatting leaves the length alone.
+          </p>
+          <div class="route-table-scroll lesson-table">
+            <table aria-label="How Bob's edit changes after an earlier numbered edit">
+              <thead>
+                <tr>
+                  <th scope="col">Earlier numbered edit</th>
+                  <th scope="col">Bob's edit after the transform</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Alice bolds “Eagle”: keep 5 with bold</td>
+                  <td>Keep 11, then insert ▲ (unchanged)</td>
+                </tr>
+                <tr>
+                  <td>Alice inserts “Upper ” at the start</td>
+                  <td>Keep 17, then insert ▲</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The demo below runs the first row, where bold never moves Bob's ▲.
+            The comparison after it runs a real shift: two inserts at the same
+            place in a sentence.
+          </p>
+          <p>
+            Formatting needs rules of its own. If Bob types inside the word
+            Alice bolds, the transform skips over his new text, so it stays
+            plain unless Bob's own edit made it bold. These are the rules of
+            the Quill editor's rich-text format, which this kernel follows.
+          </p>
+        </section>
+      )}
+
       {!isSequenceCrdt && !isTextCrdt && !isRichTextOt && !isClaims && !isFifoWorkQueue && !isTaskManager && !isPactMap && !isJsonOt && (
         <>
           <p>
@@ -785,25 +832,6 @@ const operationNames = structure.operations.length === 1
           <TermCallout term={structure.name} definition={structure.rule} />
         </>
       )}
-
-      <section>
-        <h2>Run the conflict</h2>
-        <p>
-          {isTextCrdt
-            ? "Type in any notebook, or run a worked conflict. Turn off Auto-deliver to compare local copies before the edits travel."
-            : isClaims
-              ? "Turn off Auto-deliver, submit concurrent claims, and inspect the pending requests. Turn Auto-deliver back on to let the sequencer choose the permanent value."
-              : isFifoWorkQueue
-                ? "Follow several jobs through queued, in progress, released, and done states."
-                : isTaskManager
-                  ? "Queue several volunteers, then compare promotion after departure with completion of the whole task."
-                  : isPactMap
-                    ? "Keep the accepted plan visible while signoffs and roster changes clear a pending replacement."
-                    : isJsonOt
-                      ? "Turn off Auto-deliver to compare three optimistic JSON documents. Turn it back on to watch same-index list operations transform and converge."
-            : "Alice and Bob act before either receives the other's note. Carol receives their notes too and checks that all three copies agree."}
-        </p>
-      </section>
 
       {isFifoWorkQueue
         ? <FifoWorkQueueDemo />
@@ -815,12 +843,13 @@ const operationNames = structure.operations.length === 1
               ? <JsonOtDemo />
         : <RemainingStructureDemo structure={structure} />}
 
-      {isSequenceCrdt && <SequenceMoveComparison />}
-
       <section aria-labelledby="route-result">
-        <h2 id="route-result">Read the result</h2>
+        <h2 id="route-result">{structure.resultTitle}</h2>
         <p>{structure.result}</p>
       </section>
+
+      {isSequenceCrdt && <SequenceMoveComparison />}
+      {isRichTextOt && <TextMechanismComparison />}
 
       {structure.limit && (
         <section aria-labelledby="limit-title">
@@ -967,24 +996,24 @@ const operationNames = structure.operations.length === 1
     font-size: 0.875rem;
   }
 
-  .claims-comparison {
+  :is(.claims-comparison, .lesson-table) {
     margin-block: var(--space-5);
   }
 
-  .claims-comparison table {
+  :is(.claims-comparison, .lesson-table) table {
     width: 100%;
     min-width: 34rem;
     border-collapse: collapse;
   }
 
-  .claims-comparison :is(th, td) {
+  :is(.claims-comparison, .lesson-table) :is(th, td) {
     padding: var(--space-3);
     border-block: var(--rule-width) solid var(--line);
     text-align: left;
     vertical-align: top;
   }
 
-  .claims-comparison th {
+  :is(.claims-comparison, .lesson-table) th {
     font-family: var(--font-ui);
   }
 
@@ -1060,12 +1089,12 @@ const operationNames = structure.operations.length === 1
       font-size: 0.875rem;
     }
 
-    .claims-comparison table {
+    :is(.claims-comparison, .lesson-table) table {
       min-width: 32rem;
       font-size: 0.875rem;
     }
 
-    :is(.text-order-example, .claims-comparison) :is(th, td) {
+    :is(.text-order-example, .claims-comparison, .lesson-table) :is(th, td) {
       padding-inline: var(--space-2);
     }
 

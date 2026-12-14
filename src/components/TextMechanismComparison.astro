@@ -63,10 +63,10 @@ const paths = [
     <details>
       <summary>Inspect the operations, IDs, and references</summary>
       <p>
-        The CRDT evidence includes each native operation's diagnostic index and
-        authoritative grapheme delta. The OT evidence includes the actual wire
-        reference and delta, then Carol's transformed operation from the native
-        ordered log. Delivery runs native remote-apply and local-ack paths.
+        The TextCrdt side lists each insert's character IDs beside the
+        position its author typed at. The RichTextOt side lists each insert
+        with the last numbered edit its author saw, then the rewritten insert
+        that Carol applies.
       </p>
       <div data-evidence><p>Stage the inserts to inspect the native operations.</p></div>
     </details>

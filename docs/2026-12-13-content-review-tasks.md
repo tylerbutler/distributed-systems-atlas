@@ -23,12 +23,12 @@ each task when its commit lands on `main`.
 
 - [x] 2.1 Reading order: Coordination before Sequences. JsonOt stays in Maps,
       so the family list and the story order still match.
-- [ ] 2.2 Later lessons: replace generic "Run the conflict" / "Read the
+- [x] 2.2 Later lessons: replace generic "Run the conflict" / "Read the
       result" headings with claim headings that fit each demo.
-- [ ] 2.3 Move the IDs-vs-transforms comparison from TextCrdt to RichTextOt.
-- [ ] 2.4 RichTextOt: add a mechanism section and an example that needs a
+- [x] 2.3 Move the IDs-vs-transforms comparison from TextCrdt to RichTextOt.
+- [x] 2.4 RichTextOt: add a mechanism section and an example that needs a
       transform.
-- [ ] 2.5 SequenceCrdt: place the move/edit comparison after the result.
+- [x] 2.5 SequenceCrdt: place the move/edit comparison after the result.
 - [ ] 2.6 Related reference sheets: point advanced lessons at sheets that
       explain their mechanism.
 

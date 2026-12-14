@@ -33,7 +33,7 @@ const hasSequencer = isTextCrdt || isCoordination;
             ? "Edit the inspection route"
             : isTextCrdt
               ? "Write the field note together"
-              : isClaims ? "Claim one shared key" : `${structure.name} at Eagle Creek`}
+              : isClaims ? "Claim one shared key" : "Bold the heading while Bob adds a symbol"}
         </h2>
         <p>
           {structure.id === "sequence-crdt"
@@ -42,7 +42,7 @@ const hasSequencer = isTextCrdt || isCoordination;
               ? "Type in any notebook. Turn off Auto-deliver to hold edits locally, then turn it on to watch every copy converge."
               : isClaims
                 ? "Each client can submit one request for gate-key. Turn off Auto-deliver to inspect the pending requests before the sequencer accepts them."
-                : structure.story}
+                : "Alice bolds the first word while Bob appends ▲. Turn off Auto-deliver to compare the copies before the edits travel."}
         </p>
       </div>
       <p class="remaining-rule">

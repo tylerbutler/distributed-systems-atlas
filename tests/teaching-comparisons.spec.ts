@@ -46,11 +46,10 @@ test("native move/field composition retains target in both orders; stale-positio
 });
 
 test("matched native text paths share inputs, converge, expose transformed log, and reset", async ({ page }) => {
-  await page.goto("/structures/text-crdt/");
+  await page.goto("/structures/rich-text-ot/");
   const demo = page.getByTestId("text-mechanism-comparison");
   await expect(demo).toHaveAttribute("data-ready", "true");
-  await expect(page.getByTestId("naive-text-merge-demo")).toBeVisible();
-  await expect(page.getByTestId("text-crdt-demo")).toBeVisible();
+  await expect(page.getByTestId("rich-text-ot-demo")).toBeVisible();
   await expect(demo.locator("[data-input]")).toHaveText([
     "The weir is clear.", 'Alice: insert(4, "still ")', 'Bob: insert(4, "calm ")',
   ]);
@@ -80,7 +79,7 @@ test("matched native text paths share inputs, converge, expose transformed log, 
 test("both comparisons have readable static states and disabled controls without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const [route, id] of [["sequence-crdt", "sequence-move-comparison"], ["text-crdt", "text-mechanism-comparison"]]) {
+  for (const [route, id] of [["sequence-crdt", "sequence-move-comparison"], ["rich-text-ot", "text-mechanism-comparison"]]) {
     await page.goto(`/structures/${route}/`);
     const demo = page.getByTestId(id);
     await expect(demo).not.toHaveAttribute("data-ready");
@@ -94,7 +93,7 @@ test("both comparisons have readable static states and disabled controls without
 
 for (const example of [
   { route: "sequence-crdt", id: "sequence-move-comparison", result: '[data-path="native"] [data-value]', expected: Array(3).fill(["blocked", "open", "open"]).flat() },
-  { route: "text-crdt", id: "text-mechanism-comparison", result: "[data-value]", expected: Array(6).fill("The still calm weir is clear.") },
+  { route: "rich-text-ot", id: "text-mechanism-comparison", result: "[data-value]", expected: Array(6).fill("The still calm weir is clear.") },
 ]) {
   test(`${example.id} agrees before hydration and after reset, with a two-action result`, async ({ browser, page }) => {
     const staticContext = await browser.newContext({ javaScriptEnabled: false });
@@ -132,7 +131,7 @@ for (const example of [
 }
 
 test("a rejected native action shows an alert without replacing the last valid view", async ({ page }) => {
-  for (const [route, id] of [["sequence-crdt", "sequence-move-comparison"], ["text-crdt", "text-mechanism-comparison"]]) {
+  for (const [route, id] of [["sequence-crdt", "sequence-move-comparison"], ["rich-text-ot", "text-mechanism-comparison"]]) {
     await page.goto(`/structures/${route}/`);
     const demo = page.getByTestId(id);
     await expect(demo).toHaveAttribute("data-ready", "true");
@@ -157,7 +156,7 @@ test("desktop and mobile comparison instruments stay within the viewport", async
   for (const [width, reducedMotion] of [[1440, "no-preference"], [390, "reduce"]] as const) {
     await page.emulateMedia({ reducedMotion });
     await page.setViewportSize({ width, height: 900 });
-    for (const [route, id] of [["sequence-crdt", "sequence-move-comparison"], ["text-crdt", "text-mechanism-comparison"]]) {
+    for (const [route, id] of [["sequence-crdt", "sequence-move-comparison"], ["rich-text-ot", "text-mechanism-comparison"]]) {
       await page.goto(`/structures/${route}/`);
       const demo = page.getByTestId(id);
       await expect(demo).toHaveAttribute("data-ready", "true");

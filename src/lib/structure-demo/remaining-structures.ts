@@ -31,6 +31,7 @@ export type RemainingStructure = {
   local: Record<"A" | "B" | "C", string>;
   evidence: Record<"A" | "B" | "C", string>;
   result: string;
+  resultTitle: string;
   limit?: { title: string; paragraphs: string[] };
   next?: { name: string; href: string; text: string; lead?: string };
 };
@@ -71,6 +72,7 @@ export const remainingStructures: RemainingStructure[] = [
       C: "No note in this race",
     },
     result: "Both new trail stops target the gap before Weir. Falls has ID A:4, and Marsh has ID B:4. Every notebook compares those IDs the same way, placing Falls before Marsh.",
+    resultTitle: "Every notebook keeps both stops",
     limit: {
       title: "Concurrent stops follow ID order",
       paragraphs: [
@@ -119,6 +121,7 @@ export const remainingStructures: RemainingStructure[] = [
       C: "No note in this race",
     },
     result: "Alice and Bob target the same place before “weir.” Both words remain after delivery because TextCrdt identifies the nearby symbols instead of relying on one changing character offset.",
+    resultTitle: "Every notebook keeps both words",
     limit: {
       title: "Every character carries an ID",
       paragraphs: [
@@ -165,6 +168,7 @@ export const remainingStructures: RemainingStructure[] = [
       C: "Carol's claim · awaits a number",
     },
     result: "The sequencer accepts Alice's claim first. Every replica records Alice as the permanent owner, and later claims for gate-key are rejected.",
+    resultTitle: "The first numbered claim owns the key",
     limit: {
       title: "A claim can never be released",
       paragraphs: [
@@ -218,6 +222,7 @@ export const remainingStructures: RemainingStructure[] = [
       C: "Carol's request · awaits a number",
     },
     result: "Alice gets the oldest job, and Bob gets the next one. When Alice releases the bridge inspection, it returns behind the first-aid job. Carol therefore gets the first-aid job next. Bob's completed branch job leaves the queue; the demo records it in a separate session history.",
+    resultTitle: "A released job waits behind the others",
     limit: {
       title: "A job can run twice",
       paragraphs: [
@@ -268,6 +273,7 @@ export const remainingStructures: RemainingStructure[] = [
       C: "volunteer Carol · place in line pending",
     },
     result: "Alice is assigned first, with Bob and Carol waiting in order. When Alice disconnects, Bob is promoted without a new election. When Bob completes the task, TaskManager clears the whole volunteer line instead of promoting Carol.",
+    resultTitle: "The next volunteer takes over",
     limit: {
       title: "Failover moves the duty, not the work",
       paragraphs: [
@@ -317,6 +323,7 @@ export const remainingStructures: RemainingStructure[] = [
       C: "Carol signs off",
     },
     result: "North-gate remains readable while ridge-pass is pending. Alice and Bob sign off. When Carol leaves the roster, the signer list is empty, so ridge-pass becomes the accepted plan.",
+    resultTitle: "The plan changes when the last signer clears",
     limit: {
       title: "Agreement covers only who was connected",
       paragraphs: [
@@ -368,6 +375,7 @@ export const remainingStructures: RemainingStructure[] = [
       C: "number add · path /gauge/stage · +1",
     },
     result: "All three reports contain Cy and Dot in one deterministic crew order, and the nested gauge stage is 25. Bob's insertion path shifts when it is transformed past Alice's earlier sequenced insertion.",
+    resultTitle: "Bob's insert shifts past Alice's",
     limit: {
       title: "Every pair of edits needs a transform",
       paragraphs: [
@@ -391,7 +399,7 @@ export const remainingStructures: RemainingStructure[] = [
     rule: "OT for formatted text: each edit keeps, inserts, or deletes characters and can attach formatting, and each copy rewrites concurrent edits against the numbered history.",
     story: "Alice bolds the report heading while Bob appends the current trail symbol.",
     storyTitle: "Two hikers edit one report heading",
-    localVisibility: "Alice sees the bold heading as soon as she edits it; Bob sees his own addition too. They keep later edits aside and adjust each new note against work already in the report. The ranger's numbered reply confirms each edit.",
+    localVisibility: "Alice sees the bold heading as soon as she edits it, and Bob sees his ▲. Each edit stays pending until the ranger's numbered reply confirms it.",
     raceLabel: "Race formatting and insertion",
     recordLabel: "Report page",
     messageLabel: "Edit note",
@@ -415,11 +423,12 @@ export const remainingStructures: RemainingStructure[] = [
       B: "add ▲ after the first 11 characters",
       C: "No note in this race",
     },
-    result: "The heading keeps its formatting and Bob's insertion remains.",
+    result: "Every copy shows Eagle in bold and a plain ▲ at the end. Whichever edit the ranger numbers second, each copy rewrites it against the first. Bold leaves the text the same length, so ▲ still lands after 11 characters.",
+    resultTitle: "The bold heading keeps Bob's symbol",
     limit: {
       title: "Formatting adds transform rules",
       paragraphs: [
-        "Like JsonOt, RichTextOt needs the ranger station to order edits and a correct transform rule for every pair of edit types. Formatting adds questions the rules must answer, such as whether text inserted inside a bold range becomes bold.",
+        "Like JsonOt, RichTextOt needs the ranger station to order edits and a correct transform rule for every pair of edit types. Formatting adds rules beyond shifting positions, and an editor may want different answers than the kernel's, such as bolding text typed inside a bold word.",
       ],
     },
     next: {
