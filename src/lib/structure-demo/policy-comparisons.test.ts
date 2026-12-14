@@ -13,8 +13,8 @@ test("whole totals lose an increment while G-counter components keep both exactl
   expect(delivered.left).toEqual(three(["3"]));
   expect(delivered.right).toEqual(three(["10"]));
   expect(policyFrame("counter", 3).right).toEqual(delivered.right);
-  expect(delivered.rightEvidence).toContain('"count":7');
-  expect(delivered.rightEvidence).toContain('"count":3');
+  expect(delivered.rightEvidence).toContain("A 7, B 3");
+  expect(delivered.rightEvidence).not.toContain("{");
 });
 
 test("the same reports produce one LWW winner and two concurrent MV identities", () => {
@@ -25,8 +25,8 @@ test("the same reports produce one LWW winner and two concurrent MV identities",
   expect(delivered.left).toEqual(three(["Trail closed"]));
   expect(delivered.right).toEqual(three(["Trail closed", "Trail open"]));
   expect(delivered.leftEvidence).toContain("timestamp: 2");
-  expect(delivered.rightEvidence).toContain('"replicaId":"A"');
-  expect(delivered.rightEvidence).toContain('"replicaId":"B"');
+  expect(delivered.rightEvidence).toContain("A:1, B:1");
+  expect(delivered.rightEvidence).not.toContain("{");
 });
 
 test("a new addition after an observed removal is distinct from concurrent add", () => {
@@ -45,7 +45,8 @@ test("replaying the original addition only resurrects the membership-only toy", 
   const replayed = policyFrame("replay", 2);
   expect(replayed.left).toEqual(three(["Eagle Creek"]));
   expect(replayed.right).toEqual(three([]));
-  expect(replayed.rightEvidence).toContain('"replicaId":"A","counter":1');
+  expect(replayed.rightEvidence).toContain("Eagle Creek A:1");
+  expect(replayed.rightEvidence).not.toContain("{");
   expect(policyFrame("replay", 0).right).toEqual(three(["Eagle Creek"]));
 });
 

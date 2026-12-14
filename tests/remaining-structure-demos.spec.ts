@@ -423,12 +423,9 @@ test("Claims explains its write-once shared-map mechanics", async ({ page }) => 
   await expect(comparison).toContainText("Last numbered change");
   await expect(page.getByRole("heading", { name: "Alternative perspective" })).toBeVisible();
   await expect(lesson).toContainText("G-counters and GSets are CRDTs");
-  await expect(lesson).toContainText("TaskManager retains an ordered volunteer queue");
-  await expect(lesson).toContainText("no waiting queue, release, or promotion");
   await expect(page.getByRole("heading", {
     name: "From three pending claims to one permanent entry",
   })).toBeVisible();
-  await expect(lesson).toContainText("claim_once");
   await expect(lesson).toContainText("Reset button creates a new demo room");
   await expect(lesson).not.toContainText("slip");
   await expect(page.getByTestId("claims-demo").getByRole("heading", {

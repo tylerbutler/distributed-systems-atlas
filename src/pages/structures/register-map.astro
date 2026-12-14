@@ -38,7 +38,7 @@ import "../../styles/set-lesson.css";
         A <dfn><a href="/glossary/#registermap">RegisterMap</a></dfn>
         {" "}stores a register under each key. A trail application can keep
         <code>trail-status</code>, <code>radio-channel</code>, and
-        <code>gate-code</code> in one structure while the kernel resolves
+        <code>gate-code</code> in one structure while RegisterMap resolves
         writes for each key separately.
       </p>
       <TermCallout {...registerMapTerm} />
@@ -60,7 +60,7 @@ import "../../styles/set-lesson.css";
         <dfn><a href="/glossary/#reference-sequence-number">reference sequence number</a></dfn>:
         the last accepted
         sequence number that the writer had observed. The sequencer then gives
-        the write its own sequence number. These two numbers let the kernel
+        the write its own sequence number. These two numbers let RegisterMap
         distinguish a newer informed write from a later-arriving stale write.
       </p>
       <figure class="sequence-example">
@@ -97,7 +97,7 @@ import "../../styles/set-lesson.css";
         After Carol has observed sequence <code>3</code>, she can submit
         <code>Inspect bridge</code> for <code>trail-status</code>. Her
         reference covers the current atomic winner, so the write at sequence
-        <code>4</code> becomes both the atomic and latest value. The kernel
+        <code>4</code> becomes both the atomic and latest value. RegisterMap
         also removes the older versions that Carol had observed.
       </p>
     </section>

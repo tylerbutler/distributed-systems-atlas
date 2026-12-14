@@ -787,7 +787,7 @@ const hasSequencer = isTextCrdt || isCoordination;
         alert.textContent = `The change failed: ${message}`;
       }
       const status = this.querySelector<HTMLElement>("[data-status]");
-      if (status) status.textContent = "The last valid kernel state is unchanged.";
+      if (status) status.textContent = "The last valid state is unchanged.";
       this.renderControls();
     }
 

@@ -51,5 +51,5 @@ each task when its commit lands on `main`.
 - [x] 4.4 Family pages: one card layout and one comparison-table column name.
 - [x] 4.5 Small copy fixes: TaskManager line/queue, PactMap lab title and
       limit, "Add 1 crates", JsonOt path notation, trailing periods.
-- [ ] 4.6 Move Watershed internals out of lesson prose into Sources and
+- [x] 4.6 Move Watershed internals out of lesson prose into Sources and
       implementation.

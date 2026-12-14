@@ -5,7 +5,16 @@ import {
   stageRegisterDemoRace, updateMapRoom, updateSetRoom, write,
   type GCounter, type MvRegister, type Operation, type OrSet, type Result,
 } from "@atlas/toolkit";
-import { REPLICA_IDS } from "./replicas";
+import { demoReplicaName, REPLICA_IDS } from "./replicas";
+
+type Dot = { replicaId: string; counter: number };
+
+const dotLabel = ({ replicaId, counter }: Dot) => `${replicaId}:${counter}`;
+
+/** One "Alice: …; Bob: …; Carol: …" summary, one entry per hiker's copy. */
+function perCopy(values: readonly string[]): string {
+  return values.map((text, index) => `${demoReplicaName(REPLICA_IDS[index]!)}: ${text || "none"}`).join("; ");
+}
 
 export const policyExamples = {
   counter: {
@@ -100,7 +109,8 @@ function counterFrame(step: number): PolicyFrame {
     }),
     right: counters.map(total),
     leftEvidence: `The same bird-count key stores whole totals. Delivered sequence: ${mapView.sequenceNumber}.`,
-    rightEvidence: `Per-writer components: ${JSON.stringify(counters.map(({ counts }) => counts))}`,
+    rightEvidence: `Count per hiker in each copy. ${perCopy(counters.map(({ counts }) =>
+      counts.map(({ replicaId, count }) => `${replicaId} ${count}`).join(", ")))}`,
   };
 }
 
@@ -123,7 +133,8 @@ function registerFrame(step: number): PolicyFrame {
     left: view.replicas.map(({ values }) => values),
     right: registers.map(({ entries }) => entries.map(({ value }) => value).sort()),
     leftEvidence: `Winning timestamp: ${view.timestamp}; writer: ${view.winnerAuthor || "none"}.`,
-    rightEvidence: `Current write identities: ${JSON.stringify(registers.map(({ entries }) => entries.map(({ tag }) => tag)))}`,
+    rightEvidence: `Dots of the writes each copy keeps. ${perCopy(registers.map(({ entries }) =>
+      entries.map(({ tag }) => dotLabel(tag)).join(", ")))}`,
   };
 }
 
@@ -172,7 +183,9 @@ function replayFrame(step: number): PolicyFrame {
     left: toys.map((set) => [...set]),
     right: sets.map(({ entries }) => entries.filter(({ tags }) => tags.length).map(({ value }) => value)),
     leftEvidence: "Intentional toy: remember only current membership; a delayed add is accepted again.",
-    rightEvidence: `Saved operation tags: ${JSON.stringify(original.operation.delta.entries)}; retained removals: ${JSON.stringify(sets.map(({ tombstones }) => tombstones))}`,
+    rightEvidence: `Saved note: ${original.operation.delta.entries.map(({ value, tags }) =>
+      `${value} ${tags.map(dotLabel).join(", ")}`).join("; ")}. Removed dots each copy keeps. ${perCopy(sets.map(({ tombstones }) =>
+      tombstones.map(dotLabel).join(", ")))}`,
   };
 }
 

@@ -284,9 +284,9 @@ const operationNames = structure.operations.length === 1
                 but the delta is the authoritative payload.
               </li>
               <li>
-                <strong>Number and deliver the operation.</strong> Watershed's
-                text kernel sends each edit through a sequencer, the ranger
-                station in the story, which numbers it. The author uses the
+                <strong>Number and deliver the operation.</strong> TextCrdt
+                sends each edit through a sequencer, the ranger station in the
+                story, which numbers it. The author uses the
                 number to confirm its pending edit, and the other replicas merge
                 the delta. The merge does not depend on that order: the IDs
                 decide where each character goes.
@@ -485,8 +485,7 @@ const operationNames = structure.operations.length === 1
               </li>
               <li>
                 <strong>Reject later claims.</strong> After the key is filled,
-                <code>claim_once</code> returns <code>AlreadyClaimed</code>.
-                Starting again requires a new key, a new claim namespace, or a
+                every later claim on it is rejected. Starting again requires a new key, a new claim namespace, or a
                 new Claims state.
               </li>
             </ol>
@@ -515,9 +514,9 @@ const operationNames = structure.operations.length === 1
               <p>
                 <a href="/structures/task-manager/">TaskManager</a> is closer in
                 purpose because it also assigns one client to a named task.
-                TaskManager retains an ordered volunteer queue and can promote
+                TaskManager keeps an ordered volunteer line and can promote
                 the next connected client when the active worker leaves. Claims
-                retains only the permanent winner; it has no waiting queue,
+                keeps only the permanent winner; it has no waiting line,
                 release, or promotion.
               </p>
             </div>
@@ -664,17 +663,17 @@ const operationNames = structure.operations.length === 1
               </li>
               <li>
                 <strong>Buffer later edits.</strong> If the author edits again,
-                the kernel composes the new work into a buffer instead of
+                the client composes the new work into a buffer instead of
                 sending a second operation with an unsafe context.
               </li>
               <li>
-                <strong>Rebase on remote work.</strong> The kernel transforms
+                <strong>Rebase on remote work.</strong> The client transforms
                 both the incoming operation and its own pending work so the
                 optimistic document does not jump backward.
               </li>
               <li>
                 <strong>Release after acknowledgement.</strong> When the
-                in-flight operation returns with a sequence number, the kernel
+                in-flight operation returns with a sequence number, the client
                 sends the buffered work against the new confirmed version.
               </li>
             </ol>
@@ -736,7 +735,7 @@ const operationNames = structure.operations.length === 1
             Formatting needs rules of its own. If Bob types inside the word
             Alice bolds, the transform skips over his new text, so it stays
             plain unless Bob's own edit made it bold. These are the rules of
-            the Quill editor's rich-text format, which this kernel follows.
+            the Quill editor's rich-text format, which RichTextOt follows.
           </p>
         </section>
       )}

@@ -77,12 +77,11 @@ const clients = [{ id: "A", name: "Alice" }, { id: "B", name: "Bob" }, { id: "C"
     <p role="alert" data-error hidden></p>
     <p data-enhancement>Enable JavaScript to stage and deliver the changes. The native composition keeps Weir blocked in either delivery order.</p>
     <details>
-      <summary>Inspect native identities and operations</summary>
+      <summary>Inspect the IDs and operations</summary>
       <p>
-        <code>sequence_kernel.p2p_move</code> preserves the sequence item identity.
-        Application IDs link the sequence to map fields. In this pinned kernel,
-        <code>p2p_replace</code> is DELETE + INSERT: it does not preserve item
-        identity and is not an in-place field edit.
+        A move keeps the item's sequence ID. Application IDs link the sequence
+        to map fields. A replace is a delete plus an insert: the new item gets
+        a new ID, so it is not an edit in place.
       </p>
       <div data-evidence><p>Run the comparison to inspect native summaries and authored operations.</p></div>
     </details>

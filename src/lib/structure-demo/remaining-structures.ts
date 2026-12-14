@@ -419,7 +419,7 @@ export const remainingStructures: RemainingStructure[] = [
     limit: {
       title: "Formatting adds transform rules",
       paragraphs: [
-        "Like JsonOt, RichTextOt needs the ranger station to order edits and a correct transform rule for every pair of edit types. Formatting adds rules beyond shifting positions, and an editor may want different answers than the kernel's, such as bolding text typed inside a bold word.",
+        "Like JsonOt, RichTextOt needs the ranger station to order edits and a correct transform rule for every pair of edit types. Formatting adds rules beyond shifting positions, and an editor may want different answers than Quill's, such as bolding text typed inside a bold word.",
       ],
     },
     next: {
