@@ -14,7 +14,7 @@ import "../../styles/set-lesson.css";
       bridge notes. Bob makes a folder by the same name before he sees
       Alice's, while Carol has notes from another trail to file.
     </Fragment>
-    <StructureFacts structure="SharedDirectory" family="DDS" model="Sequenced hierarchical map" updates="Make or remove folders; add or remove their notes" merge="Keep old notes with the old folder, even if its name is reused." delivery="One server-ordered operation stream" bestFor="Shared folders whose names can be reused" cost="A distinct ID for each folder and its entries" />
+    <StructureFacts structure="SharedDirectory" family="DDS" model="Sequenced hierarchical map" updates="Make or remove folders; add or remove their notes" merge="A create joins a live folder at its path; after a removal, it starts a new folder." delivery="One server-ordered operation stream" bestFor="Shared folders whose names can be reused" cost="A distinct ID for each folder and its entries" />
     <section aria-labelledby="folder-title">
       <h2 id="folder-title">Give each trail its own folder</h2>
       <p>
@@ -34,9 +34,11 @@ import "../../styles/set-lesson.css";
         Alice can use her new folder and see the notes she adds or removes
         while she waits for the ranger's number. Bob also makes
         <code>/eagle-creek</code> before he sees Alice's folder. The
-        ranger numbers both creates, so all three hikers end up with one
-        shared folder. The ranger also numbers changes to the entries
-        inside it, as in SharedMap.
+        ranger numbers both creates. A create for a path that already has
+        a folder joins the folder that is already there, so Bob becomes a
+        second creator instead of making a duplicate, and all three hikers
+        end up with one shared folder. The ranger also numbers changes to
+        the entries inside it, as in SharedMap.
       </p>
       <figure><table aria-label="SharedDirectory concurrent folder creation"><thead><tr><th scope="col">Hiker</th><th scope="col">Action</th><th scope="col">After sharing</th></tr></thead><tbody><tr><th scope="row">Alice</th><td>Make /eagle-creek</td><td rowspan="2">One shared /eagle-creek folder</td></tr><tr><th scope="row">Bob</th><td>Make /eagle-creek</td></tr></tbody></table><figcaption>Both hikers' notebooks refer to the same folder.</figcaption></figure>
       <p>
@@ -52,9 +54,12 @@ import "../../styles/set-lesson.css";
         Later, Alice removes <code>/eagle-creek</code> when that survey
         ends. Bob still has a delayed change to a note in the old folder.
         Carol makes a fresh <code>/eagle-creek</code> for a new survey.
-        The ranger gives the new folder its own identity even though its
-        path is the same. When Bob's note arrives, it cannot change
-        Carol's new folder. She does not find an old survey note in it.
+        Because the old folder is gone, her create starts a new folder,
+        and the ranger's number for that create gives it its own identity
+        even though its path is the same. Bob wrote his note before he saw
+        Carol's create, so it addresses the old folder. When it arrives, it
+        cannot change Carol's new folder, and she does not find an old
+        survey note in it.
       </p>
       <p>
         This is the{" "}

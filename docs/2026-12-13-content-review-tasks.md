@@ -14,8 +14,10 @@ each task when its commit lands on `main`.
       move comparison.
 - [x] 1.4 OR-map: say that removal decides listing, not the tally (why 8,
       not 3).
-- [ ] 1.5 SharedDirectory: state when a create joins an existing folder and
+- [x] 1.5 SharedDirectory: state when a create joins an existing folder and
       when it makes a new identity.
+  - [ ] Follow-up: the lab still cannot show a delayed note missing a reused
+        folder; it needs notes inside folders in the toolkit demo.
 
 ## 2. Advanced lesson organization
 

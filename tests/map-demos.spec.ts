@@ -207,7 +207,9 @@ test("SharedDirectory explains folder entries and reused names", async ({ browse
     const folders = page.getByRole("region", { name: "Give each trail its own folder" });
     await expect(folders.getByRole("link", { name: "SharedMap" }))
       .toHaveAttribute("href", "/structures/shared-map/");
+    await expect(folders).toContainText("joins the folder that is already there");
     const reused = page.getByRole("region", { name: "A new folder can reuse an old name" });
+    await expect(reused).toContainText("starts a new folder");
     await expect(reused.getByRole("link", { name: "observed-remove set" }))
       .toHaveAttribute("href", "/structures/observed-remove-set/");
   } finally {
