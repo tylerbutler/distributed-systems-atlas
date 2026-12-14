@@ -83,12 +83,12 @@ describe("causal engine", () => {
     const added = dispatch(engine, { type: "add", replica: "B", value: "camera" });
     expect(added.messages).toEqual([
       {
-        id: "m1:B:A", from: "B", to: "A", kind: "delta",
+        id: "m1:B:A", from: "B", to: "A", kind: "state",
         observation: "dots", clock: { A: 0, B: 1, C: 0 },
         dots: [{ replica: "B", counter: 1 }], context: { A: 0, B: 1, C: 0 },
       },
       {
-        id: "m1:B:C", from: "B", to: "C", kind: "delta",
+        id: "m1:B:C", from: "B", to: "C", kind: "state",
         observation: "dots", clock: { A: 0, B: 1, C: 0 },
         dots: [{ replica: "B", counter: 1 }], context: { A: 0, B: 1, C: 0 },
       },

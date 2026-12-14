@@ -79,7 +79,8 @@ export type MessageView<O extends Observation = Observation> = O & {
   readonly id: MessageId;
   readonly from: ReplicaId;
   readonly to: ReplicaId;
-  readonly kind: "delta" | "event";
+  /** "state" carries the sender's full causal state; "delta" carries only one change. */
+  readonly kind: "state" | "delta" | "event";
 };
 
 export interface TraceFrame<O extends Observation = Observation> {

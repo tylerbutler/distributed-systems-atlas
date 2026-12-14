@@ -4,7 +4,7 @@ summary: Track one event and the exact history that has observed it.
 territory: mechanisms
 status: published
 complexity: advanced
-requires: []
+requires: [vector-clocks]
 structureLessons: [multi-value-register, observed-remove-set, or-map, sequence-crdt, text-crdt]
 introduces:
   - dot
@@ -119,20 +119,15 @@ A version vector has one such component for each tracked replica.
 
 To merge two vector summaries, take the maximum for each replica. Neither peer
 forgets knowledge that the other has acquired. But a summary is not a bag of
-value payloads. This lab includes the sender's accumulated addition and
-removed-dot records for every value with each update. The queue labels these
-messages **delta**, but they include a full causal-state snapshot, not just
-the latest operation. Delivery merges those records along with the vector.
+value payloads. Each message in this lab carries the sender's addition and
+removed-dot records for every value, not just the latest operation, so the
+queue labels it **state**. Delivery merges those records along with the vector.
 
 That accompanying state matters when the network delivers messages out of order. Add twice
 at A, then deliver only the second message to B: B learns both `A:1` and `A:2`.
 A removal at B can now remove both additions. Delivering the first message
 later cannot restore either dot. The same rule applies when an update concerns
 a different value or passes through another replica.
-
-The lab's **Clock** and **Causal context** fields show the same vector summary.
-They aren't two independent clocks. Use the explicit records to identify which
-additions contribute to membership and which have been removed.
 
 A protocol that sends smaller deltas needs another way to preserve causal
 dependencies, such as buffering updates until their predecessors are delivered.
@@ -150,13 +145,8 @@ knowledge of an earlier addition without enough information to remove it.
   <figcaption>The same notation answers two different questions. Read the field label.</figcaption>
 </figure>
 
-Read a comparison one component at a time. A vector is **before** another when
-none of its components is greater and at least one is smaller. Reverse that
-test for **after**. Matching components mean **equal**; a greater component on
-each side means **concurrent**.
-
-Here, A knows `A:1`. B knows `A:1` and its own `B:1`. Compare the A entries,
-then the B entries:
+Compare two contexts as the [Vector clocks](/atlas/vector-clocks/) sheet
+compares vectors. Here, A knows `A:1`, and B knows `A:1` and its own `B:1`:
 
 <VectorComparison left={{ A: 1, B: 0 }} right={{ A: 1, B: 1 }} />
 
@@ -181,12 +171,8 @@ Use this order to reproduce the concurrent add/remove case:
 4. Choose **Deliver m2 from A to B**, then **Deliver m3 from B to A**.
    Now compare the live dots, contexts, and invariant checks.
 
-The state panels and history come from the engine's trace. **Back** and
-**Forward** let you inspect recorded states; return to the latest frame before
-issuing another operation. **Play** visits existing frames every 900 ms without
-creating actions or delivering messages. **Pause** or any manual control stops
-playback. With reduced motion, **Next recorded frame** advances once per press.
-You still decide when to deliver a message.
+**Back**, **Forward**, and **Play** replay the steps you have taken; they
+never add or deliver anything. Return to the latest step before you act again.
 
 For a second run, reset and follow the same actions but reverse the last two
 deliveries. You can also duplicate a queued message before delivering it.

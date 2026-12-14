@@ -160,7 +160,8 @@ test("a sheet exposes its reading context without a prescribed next step", async
   await expect(page.locator(".sheet-header [data-complexity]"))
     .toHaveText(/Complexity\s+Advanced/);
   await expect(page.locator(".sheet-header")).toContainText("Lab available");
-  await expect(page.locator(".sheet-header")).toContainText("No background sheet listed");
+  await expect(page.getByRole("navigation", { name: "Helpful background", exact: true }).getByRole("link"))
+    .toHaveAttribute("href", "/atlas/vector-clocks/");
   await expect(page.locator(".sheet-header")).not.toContainText("Structure-first trail");
   await expect(page.getByRole("heading", { name: "Field notes", exact: true })).toBeVisible();
   const related = page.getByRole("navigation", { name: "Related sheets", exact: true });

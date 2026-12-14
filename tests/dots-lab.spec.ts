@@ -245,7 +245,7 @@ test("steps through concurrent add and remove", async ({ page }) => {
   await lab.getByRole("button", { name: "Add camera at B", exact: true }).click();
   await lab.getByRole("button", { name: "Heal A and B", exact: true }).click();
 
-  // Heal restores the link; it does not deliver either queued delta.
+  // Heal restores the link; it does not deliver either queued update.
   await expect(a.getByText("Empty set", { exact: true })).toBeVisible();
   await expect(b.getByText("A:1, B:1", { exact: true }).first()).toBeVisible();
   await expect(lab.getByRole("button", { name: /^Deliver / })).toHaveCount(2);
@@ -257,7 +257,7 @@ test("steps through concurrent add and remove", async ({ page }) => {
   for (const replica of [a, b]) {
     await expect(replica.getByText("camera", { exact: true })).toBeVisible();
     await expect(replica.getByText("B:1", { exact: true })).toBeVisible();
-    await expect(replica.getByText("A:1, B:1", { exact: true })).toHaveCount(2);
+    await expect(replica.getByText("A:1, B:1", { exact: true })).toHaveCount(1);
   }
   await expect(lab.getByText("The new B dot survives", { exact: true })).toBeVisible();
   await expect(lab.getByText("Converged: yes", { exact: true })).toBeVisible();
@@ -277,17 +277,17 @@ test("reordered additions cannot survive a causally later observed removal", asy
   for (const id of ["A", "B"]) {
     const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
     await expect(replica.locator("dd")).toHaveText([
-      "Empty set", "No live dots", "A:2, B:0", "A:2, B:0",
+      "Empty set", "No live dots", "A:2, B:0",
     ]);
   }
   await expect(lab.getByRole("region", { name: "Queued messages" })).toContainText("No queued messages");
   await expect(lab.getByRole("region", { name: "Invariant checks" })).toContainText("Converged: yes");
   await lab.getByRole("button", { name: "Frame 2: add camera at A", exact: true }).click();
   await expect(lab.getByRole("region", { name: replicaLabel("A"), exact: true }).locator("dd")).toHaveText([
-    "camera", "A:1, A:2", "A:2, B:0", "A:2, B:0",
+    "camera", "A:1, A:2", "A:2, B:0",
   ]);
   await expect(lab.getByRole("region", { name: replicaLabel("B"), exact: true }).locator("dd")).toHaveText([
-    "Empty set", "No live dots", "A:0, B:0", "A:0, B:0",
+    "Empty set", "No live dots", "A:0, B:0",
   ]);
 });
 
@@ -341,7 +341,7 @@ test("static initial state agrees with the live initial presentation", async ({ 
       await expect(lab.getByRole("region", { name: "Queued messages" })).toContainText("No queued messages");
       for (const id of ["A", "B"]) {
         const replica = lab.getByRole("region", { name: replicaLabel(id), exact: true });
-        await expect(replica.locator("dd")).toHaveText(["Empty set", "No live dots", "A:0, B:0", "A:0, B:0"]);
+        await expect(replica.locator("dd")).toHaveText(["Empty set", "No live dots", "A:0, B:0"]);
         await expect(replica.locator("dd").first()).toHaveCSS("font-family", /Azeret Mono Variable/);
         await expect(replica).toHaveAttribute("data-station-shape", id === "A" ? "circle" : "diamond");
       }

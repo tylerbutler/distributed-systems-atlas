@@ -121,7 +121,7 @@ export function createCausalEngine(config: CausalScenario): SimulationEngine<Dot
         id: message.id,
         from: message.from,
         to: message.to,
-        kind: "delta" as const,
+        kind: "state" as const,
         observation: "dots" as const,
         clock: { ...message.context },
         dots: sortDots(message.elements.flatMap((element) =>

@@ -118,7 +118,6 @@ describe("presentFrame", () => {
     expect(presented.replicas[1].details).toEqual([
       { label: "Visible value", value: "Empty set" },
       { label: "Live dots", value: "A:2, A:10, B:1" },
-      { label: "Clock", value: "A:2, B:10" },
       { label: "Causal context", value: "A:0, B:0" },
     ]);
     expect(presented.replicas[1].emptyLabel).toBe("No events observed");
@@ -127,7 +126,7 @@ describe("presentFrame", () => {
       action: { type: "remove", replica: "B", value: "camera" }, reason: "No camera is visible at this replica.",
     });
     expect(presented.replicas[2].details.map(({ value }) => value))
-      .toEqual(["Empty set", "No live dots", "Empty vector", "Empty vector"]);
+      .toEqual(["Empty set", "No live dots", "Empty vector"]);
     expect(presented.messages[0]).toMatchObject({
       from: "B", to: "A",
       id: "m1:B:A:copy2", routeLabel: "m1 copy2 from B to A", blocked: true,
@@ -157,7 +156,7 @@ describe("presentFrame", () => {
     const initial = engine.current();
     const presented = presentFrame(initial);
     expect(presented.replicas[0].details.map(({ value }) => value))
-      .toEqual(["camera", "A:1", "A:1, B:0", "A:1, B:0"]);
+      .toEqual(["camera", "A:1", "A:1, B:0"]);
     expect(presented.replicas[0].emptyLabel).toBeNull();
     expect(presented.controls).toContainEqual({
       kind: "action", label: "Remove camera at A",
@@ -173,7 +172,7 @@ describe("presentFrame", () => {
     expect(added.messages[0].details).toContainEqual({ label: "Live dots", value: "A:1, B:1" });
     engine.dispatch({ type: "remove", replica: "A", value: "camera" });
     expect(presentFrame(engine.current()).messages[1]).toMatchObject({
-      payloadLabel: "delta; live dots: No live dots; causal context: A:1, B:0",
+      payloadLabel: "state; live dots: No live dots; causal context: A:1, B:0",
     });
   });
 

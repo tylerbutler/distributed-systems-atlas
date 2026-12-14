@@ -96,7 +96,6 @@ function observationDetails(record: Observation, target: "replica" | "message"):
     case "dots":
       return [
         { label: "Live dots", value: dotsLabel(record.dots) },
-        ...(target === "replica" ? [{ label: "Clock", value: vectorLabel(record.clock) }] : []),
         { label: "Causal context", value: vectorLabel(record.context) },
       ];
     case "mv-register":

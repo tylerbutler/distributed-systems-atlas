@@ -131,7 +131,7 @@ for (const lesson of lessons) {
       await expect(page.locator(".sheet-terms dt")).toHaveText([...lesson.terms]);
       await expect(page.locator(".sheet-references a").first())
         .toHaveAttribute("href", `/bibliography/#${lesson.reference}`);
-      if (["local-history", "dots-and-causal-context"].includes(lesson.id)) {
+      if (lesson.id === "local-history") {
         await expect(page.locator(".sheet-header")).toContainText("No background sheet listed");
       } else {
         expect(await page.getByRole("navigation", { name: "Helpful background", exact: true })
