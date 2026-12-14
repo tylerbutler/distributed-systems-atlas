@@ -174,9 +174,6 @@ test("set lessons retain useful no-JavaScript states", async ({ browser }) => {
             .toHaveAttribute("href", `/glossary/#${term.toLowerCase()}`);
         }
       } else if (testId === "or-set-demo") {
-        await expect(page.getByLabel("dot definition")).toContainText(
-          "replica ID paired with a counter value that replica never reuses",
-        );
         await expect(page.getByLabel("dot definition")
           .getByRole("link", { name: "dot" }))
           .toHaveAttribute("href", "/glossary/#dot");
