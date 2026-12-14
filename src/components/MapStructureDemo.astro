@@ -1,4 +1,5 @@
 ---
+import { ruleLabels, type StructureFamily } from "../lib/structure-demo/rule-labels";
 import DemoTransportControls from "./DemoTransportControls.astro";
 import StationMark from "./StationMark.astro";
 import {
@@ -15,11 +16,12 @@ interface Props {
   kind: MapKind;
   title: string;
   description: string;
+  family: StructureFamily;
   rule: string;
   raceLabel: string;
 }
 
-const { kind, title, description, rule, raceLabel } = Astro.props;
+const { kind, title, description, family, rule, raceLabel } = Astro.props;
 const initial = createMapDemo(kind);
 const statusByReplica: Record<ReplicaId, string> = {
   A: "Trail open",
@@ -85,7 +87,7 @@ function raceSlip(replica: ReplicaId): { body: string; evidence: string } {
         <h2 id={`${kind}-demo-title`}>{title}</h2>
         <p>{description}</p>
       </div>
-      <p class="merge-rule">How they agree <strong>{rule}</strong></p>
+      <p class="merge-rule">{ruleLabels[family]} <strong>{rule}</strong></p>
     </header>
 
     <div class="map-network">

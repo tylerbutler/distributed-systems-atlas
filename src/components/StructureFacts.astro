@@ -1,9 +1,10 @@
 ---
 import StructureKindTag from "./StructureKindTag.astro";
+import { ruleLabels, type StructureFamily } from "../lib/structure-demo/rule-labels";
 
 interface Props {
   structure: string;
-  family: "CRDT" | "OT" | "DDS";
+  family: StructureFamily;
   model: string;
   updates: string;
   merge: string;
@@ -25,7 +26,7 @@ const { structure, family, model, updates, merge, delivery, bestFor, cost } = As
     <dl>
       <div><dt>Model</dt><dd>{model}</dd></div>
       <div><dt>Updates</dt><dd>{updates}</dd></div>
-      <div><dt>Merge rule</dt><dd>{merge}</dd></div>
+      <div><dt>{ruleLabels[family]}</dt><dd>{merge}</dd></div>
       <div><dt>Delivery</dt><dd>{delivery}</dd></div>
       <div><dt>Best for</dt><dd>{bestFor}</dd></div>
       <div><dt>Metadata cost</dt><dd>{cost}</dd></div>

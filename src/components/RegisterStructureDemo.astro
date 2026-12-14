@@ -1,4 +1,5 @@
 ---
+import { ruleLabels, type StructureFamily } from "../lib/structure-demo/rule-labels";
 import DemoTransportControls from "./DemoTransportControls.astro";
 import StationMark from "./StationMark.astro";
 import {
@@ -13,11 +14,12 @@ interface Props {
   kind: RegisterKind;
   title: string;
   description: string;
+  family: StructureFamily;
   rule: string;
   raceLabel: string;
 }
 
-const { kind, title, description, rule, raceLabel } = Astro.props;
+const { kind, title, description, family, rule, raceLabel } = Astro.props;
 const initial = createRegisterDemo(kind);
 const operationByReplica: Record<ReplicaId, { key: string; value: string }> = {
   A: { key: "trail-status", value: "Trail open" },
@@ -64,7 +66,7 @@ function raceNote(replica: ReplicaId): { body: string; evidence: string } {
         <p>{description}</p>
       </div>
       <p class="merge-rule">
-        Conflict rule
+        {ruleLabels[family]}
         <strong>{rule}</strong>
       </p>
     </header>

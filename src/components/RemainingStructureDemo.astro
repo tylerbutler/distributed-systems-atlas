@@ -1,4 +1,5 @@
 ---
+import { ruleLabels, type StructureFamily } from "../lib/structure-demo/rule-labels";
 import DemoTransportControls from "./DemoTransportControls.astro";
 import StationMark from "./StationMark.astro";
 import { demoReplicaName, REPLICA_IDS } from "../lib/structure-demo/replicas";
@@ -8,9 +9,10 @@ import "../styles/structure-demo-shell.css";
 
 interface Props {
   structure: RemainingStructure;
+  family: StructureFamily;
 }
 
-const { structure } = Astro.props;
+const { structure, family } = Astro.props;
 const trailStopChoices = ["Falls", "Marsh", "Ridge", "Lookout"];
 const isTextCrdt = structure.id === "text-crdt";
 const isClaims = structure.id === "claims";
@@ -46,7 +48,7 @@ const hasSequencer = isTextCrdt || isCoordination;
         </p>
       </div>
       <p class="remaining-rule">
-        <span>{isCoordination ? "Coordination rule" : "Merge rule"}</span>
+        <span>{ruleLabels[family]}</span>
         <strong>{structure.rule}</strong>
       </p>
     </header>

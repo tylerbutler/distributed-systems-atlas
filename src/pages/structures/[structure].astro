@@ -841,7 +841,7 @@ const operationNames = structure.operations.length === 1
             ? <PactMapDemo />
             : isJsonOt
               ? <JsonOtDemo />
-        : <RemainingStructureDemo structure={structure} />}
+        : <RemainingStructureDemo structure={structure} family={facts.family} />}
 
       <section aria-labelledby="route-result">
         <h2 id="route-result">{structure.resultTitle}</h2>

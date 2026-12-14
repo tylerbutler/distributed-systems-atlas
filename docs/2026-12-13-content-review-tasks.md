@@ -45,8 +45,8 @@ each task when its commit lands on `main`.
 
 ## 4. Consistency sweep
 
-- [ ] 4.1 Quick facts: rename the "Merge rule" row for DDS and OT lessons.
-- [ ] 4.2 Labs: use one label for the rule panel per model.
+- [x] 4.1 Quick facts: rename the "Merge rule" row for DDS and OT lessons.
+- [x] 4.2 Labs: use one label for the rule panel per model.
 - [ ] 4.3 Terminology: "sequencer" or "ranger station", not "server".
 - [ ] 4.4 Family pages: one card layout and one comparison-table column name.
 - [ ] 4.5 Small copy fixes: TaskManager line/queue, PactMap lab title and
