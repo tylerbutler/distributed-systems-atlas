@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { replicaLabel } from "../src/lib/lab/present-frame";
 import { firstTrail } from "../src/lib/atlas/trail";
+import { publishedSheets } from "./sheet-source";
 
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
@@ -274,7 +275,9 @@ test("reference articles remain single-column rows with usable links at each wid
     const chart = page.getByTestId("territory-chart");
     const mechanisms = page.getByTestId("territory-mechanisms");
     const articles = mechanisms.getByRole("listitem");
-    await expect(articles).toHaveCount(5);
+    await expect(articles).toHaveCount(
+      publishedSheets().filter(({ territory }) => territory === "mechanisms").length,
+    );
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const first = await articles.nth(0).boundingBox();
     const second = await articles.nth(1).boundingBox();

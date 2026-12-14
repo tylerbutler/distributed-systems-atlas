@@ -8,8 +8,8 @@ import { promisify } from "node:util";
 import { remainingStructures } from "../src/lib/structure-demo/remaining-structures";
 import { firstTrail, pairedSheets } from "../src/lib/atlas/trail";
 import { structureGroups, structureBrowseLinks } from "../src/lib/structure-demo/structure-navigation";
-import { complexityLabels, structureComplexity } from "../src/lib/learning-complexity";
-import { sheetHeadings } from "./sheet-source";
+import { complexityLabels, complexityLevels, structureComplexity } from "../src/lib/learning-complexity";
+import { publishedSheets, sheetHeadings } from "./sheet-source";
 
 const trailTitles = [
   "Multi-value registers",
@@ -654,14 +654,13 @@ test("landing page works without client JavaScript", async ({ browser }) => {
 
 test("atlas exposes populated territories and published sheets without dead links", async ({ page, request }) => {
   await page.goto("/atlas/");
-  for (const name of ["Mechanisms", "Structures", "Systems"]) {
+  for (const name of ["Mechanisms", "Structures", "Failure modes", "Systems"]) {
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   }
   for (const title of trailTitles) {
     await expect(page.getByTestId("territory-chart").getByRole("heading", { name: title, exact: true })
       .getByRole("link")).toBeVisible();
   }
-  await expect(page.getByTestId("territory-failures")).toHaveCount(0);
   const nav = page.getByRole("navigation", { name: "Primary" });
   await expect(nav.getByRole("link")).toHaveCount(4);
   await expect(nav.getByRole("link", { name: "Structures", exact: true })).toHaveAttribute(
@@ -686,28 +685,32 @@ test("the atlas presents published article rows without JavaScript", async ({ br
     const chart = page.getByTestId("territory-chart");
     await expect(chart).toBeVisible();
     await expect(chart.getByRole("heading", { level: 2 })).toHaveText([
-      "Structures", "Mechanisms", "Systems",
+      "Structures", "Mechanisms", "Failure modes", "Systems",
     ]);
-    const mechanisms = page.getByTestId("territory-mechanisms");
-    await expect(mechanisms.getByRole("heading", { level: 3 })).toHaveText([
-      "Dots and causal context", "Lamport clocks", "Local history", "Partial order", "Vector clocks",
-    ]);
-    await expect(page.getByTestId("territory-structures").getByRole("heading", { level: 3 }))
-      .toHaveText(["Multi-value registers", "Observed-remove sets"]);
-    await expect(chart.getByRole("listitem")).toHaveCount(8);
+    for (const territory of await chart.locator(".atlas-territory").all()) {
+      const ranks = await territory.locator(".reference-article").evaluateAll((rows, levels) =>
+        rows.map((row) => row.querySelector(".outline-status")
+          ? levels.length
+          : levels.indexOf(row.querySelector("[data-complexity]")?.getAttribute("data-complexity") ?? "")),
+      [...complexityLevels] as string[]);
+      expect(ranks.every((rank) => rank >= 0)).toBe(true);
+      expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    }
+    const published = publishedSheets();
+    await expect(chart.getByRole("listitem")).toHaveCount(published.length);
     for (const title of trailTitles) {
       const station = chart.getByRole("listitem").filter({ has: page.getByRole("heading", { name: title, exact: true }) });
       await expect(station.getByRole("link", { name: title, exact: true })).toBeVisible();
     }
     await expect(page.getByRole("navigation", { name: "Causal evidence trail", exact: true }))
       .toHaveCount(0);
-    await expect(chart.getByRole("heading", { level: 3 }).getByRole("link")).toHaveCount(8);
+    await expect(chart.getByRole("heading", { level: 3 }).getByRole("link")).toHaveCount(published.length);
     await expect(chart.getByRole("heading", { name: "How multiplayer rooms work", exact: true }).getByRole("link"))
       .toHaveAttribute("href", "/atlas/multiplayer-rooms/");
-    const published = chart.getByRole("heading", { name: "Dots and causal context", exact: true }).getByRole("link");
-    await expect(published).toHaveAttribute("href", "/atlas/dots-and-causal-context/");
-    await published.focus();
-    await expect(published).toHaveCSS("outline-style", "solid");
+    const dots = chart.getByRole("heading", { name: "Dots and causal context", exact: true }).getByRole("link");
+    await expect(dots).toHaveAttribute("href", "/atlas/dots-and-causal-context/");
+    await dots.focus();
+    await expect(dots).toHaveCSS("outline-style", "solid");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/atlas\/dots-and-causal-context\/$/);
   } finally {

@@ -34,14 +34,14 @@ each task when its commit lands on `main`.
 
 ## 3. Reference sheets
 
-- [ ] 3.1 Atlas index: order entries by complexity, not title.
+- [x] 3.1 Atlas index: order entries by complexity, not title.
 - [ ] 3.2 Dots sheet: require Vector clocks; shorten the repeated vector
       comparison.
 - [ ] 3.3 Dots sheet: rename confusing lab labels instead of explaining them.
 - [ ] 3.4 Give the Dots sheet, OR-set sheet, and OR-set lesson distinct jobs;
       cut repeated material.
 - [ ] 3.5 Paired lesson/sheet naming and complexity: explain or align.
-- [ ] 3.6 Label placeholder sheets as outlines in the atlas.
+- [x] 3.6 Label placeholder sheets as outlines in the atlas.
 
 ## 4. Consistency sweep
 

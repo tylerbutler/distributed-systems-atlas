@@ -56,6 +56,7 @@ const sheet = defineCollection({
     complexity: z.enum(complexityLevels),
     showCorrectnessWarning: z.boolean().default(true),
     showIllustration: z.boolean().default(true),
+    outline: z.boolean().default(false),
     requires: z.array(sheetReference).default([]),
     structureLessons: z.array(z.string().refine(
       (slug) => structureLessonSlugs.has(slug),

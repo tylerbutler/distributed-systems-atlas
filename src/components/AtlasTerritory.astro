@@ -6,7 +6,7 @@ interface Props {
   id: Territory;
   title: string;
   summary: string;
-  sheets: (Pick<SheetMeta, "id" | "title" | "summary" | "complexity"> & {
+  sheets: (Pick<SheetMeta, "id" | "title" | "summary" | "complexity" | "outline"> & {
     prerequisites: Pick<SheetMeta, "id" | "title" | "status">[];
     lessons: { title: string; href: string }[];
   })[];
@@ -26,7 +26,9 @@ const { id, title, summary, sheets } = Astro.props;
       <li class="reference-article">
         <div class="article-heading">
           <h3><a href={`/atlas/${sheet.id}/`}>{sheet.title}</a></h3>
-          <ComplexityBadge complexity={sheet.complexity} />
+          {sheet.outline
+            ? <span class="status outline-status">Outline</span>
+            : <ComplexityBadge complexity={sheet.complexity} />}
         </div>
         <p class="article-summary">{sheet.summary}</p>
         {sheet.prerequisites.length > 0 && (

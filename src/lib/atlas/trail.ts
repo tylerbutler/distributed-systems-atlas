@@ -1,3 +1,4 @@
+import { complexityLevels } from "../learning-complexity";
 import type { SheetMeta, Territory } from "./graph";
 
 export interface TrailStep {
@@ -28,9 +29,13 @@ export function pairedLessonForSheet(id: string) {
 
 export type TrailEntry = Pick<
   SheetMeta,
-  "id" | "title" | "summary" | "territory" | "status" | "complexity" | "requires"
+  "id" | "title" | "summary" | "territory" | "status" | "complexity" | "outline" | "requires"
 >;
 
+/** Written pages before outlines, then simpler topics first, then by title. */
 export function buildAtlasEntries(entries: SheetMeta[]): TrailEntry[] {
-  return [...entries].sort((a, b) => a.title.localeCompare(b.title, "en"));
+  return [...entries].sort((a, b) =>
+    Number(a.outline ?? false) - Number(b.outline ?? false)
+    || complexityLevels.indexOf(a.complexity) - complexityLevels.indexOf(b.complexity)
+    || a.title.localeCompare(b.title, "en"));
 }

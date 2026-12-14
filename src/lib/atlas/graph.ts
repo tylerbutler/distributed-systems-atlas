@@ -24,6 +24,8 @@ export interface SheetMeta {
   territory: Territory;
   status: PublicationStatus;
   complexity: LearningComplexity;
+  /** A published page that holds only a scope outline, not a written lesson. */
+  outline?: boolean;
   requires: SheetReference[];
   introduces: string[];
   related: SheetReference[];

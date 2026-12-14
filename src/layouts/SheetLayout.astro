@@ -67,7 +67,9 @@ const pairedLesson = pairedLessonForSheet(entry.id);
       )}
       <p class="sheet-summary">{entry.data.summary}</p>
       <p class="sheet-reading-meta">
-        <ComplexityBadge complexity={entry.data.complexity} />
+        {entry.data.outline
+          ? <span class="status">Outline</span>
+          : <ComplexityBadge complexity={entry.data.complexity} />}
         <span>{readingMinutes} min read</span>
         <span>{entry.data.scenarios.length > 0 ? "Lab available" : "No embedded lab"}</span>
       </p>
